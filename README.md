@@ -55,6 +55,15 @@ English, plus Spanish, Portuguese, German, French and Italian in progress (`src/
 `src/i18n/ui.ts`. A language goes live when it is added to `LIVE` in `src/i18n/locales.ts`; until then the
 language menu shows it as "coming soon". The how-to-play guides stay English only.
 
+Work in progress lives on the `localization` branch:
+
+- `src/app/_[locale]/` is the route for `/es`, `/pt`, `/de`, `/fr` and `/it`. The leading `_` keeps it out of
+  the build (a static export can't have a route with no pages); rename it to `src/app/[locale]/` when the first
+  language goes live.
+- `src/i18n/content/<code>.tsx` holds each language's page text (titles, descriptions, articles, FAQs), registered
+  in `src/i18n/content/index.ts`.
+- To go live: write the language's pages, add it to `LIVE` in `src/i18n/locales.ts`, and add its pages to the sitemap.
+
 ## Adding a variant page
 
 1. Add `src/games/<game>/` (logic.ts + board).
