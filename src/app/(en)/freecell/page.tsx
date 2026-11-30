@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "FreeCell – Play Free Online Solitaire",
   description: DESCRIPTION,
   alternates: alternates("en", "/freecell"),
-  openGraph: { url: "/freecell", title: "FreeCell – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/freecell", { title: "FreeCell – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

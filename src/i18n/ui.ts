@@ -1072,7 +1072,7 @@ const it: Ui = {
     name: (n, suit) => `${n} di ${suit}`,
   },
   cards: {
-    ranks: ["", "Asso", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Donna", "Re"],
+    ranks: ["", "Asso", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Fante", "Donna", "Re"],
     suits: { S: "picche", H: "cuori", D: "quadri", C: "fiori" },
     name: (rank, suit) => `${rank} di ${suit}`,
   },

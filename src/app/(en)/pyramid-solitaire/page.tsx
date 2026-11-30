@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Pyramid Solitaire – Play Free Online",
   description: DESCRIPTION,
   alternates: alternates("en", "/pyramid-solitaire"),
-  openGraph: { url: "/pyramid-solitaire", title: "Pyramid Solitaire – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/pyramid-solitaire", { title: "Pyramid Solitaire – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

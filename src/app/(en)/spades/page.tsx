@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Spades – Play Free Online Card Game",
   description: DESCRIPTION,
   alternates: alternates("en", "/spades"),
-  openGraph: { url: "/spades", title: "Spades – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/spades", { title: "Spades – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

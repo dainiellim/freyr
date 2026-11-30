@@ -16,7 +16,7 @@ export type Translation = (typeof TRANSLATIONS)[number];
  * The languages that are live: built, linked from the language menu and listed in hreflang.
  * The others show in the menu as "coming soon". Add a language here once its pages are written.
  */
-export const LIVE: readonly Locale[] = ["en"];
+export const LIVE: readonly Locale[] = ["en", "es", "pt", "de", "fr", "it"];
 export const isLive = (locale: Locale) => LIVE.includes(locale);
 
 export const isTranslation = (value: string): value is Translation => (TRANSLATIONS as readonly string[]).includes(value);
@@ -66,3 +66,22 @@ export const languageUrls = (path: string, url: (p: string) => string = (p) => p
  */
 export const alternates = (locale: Locale, path: string) =>
   isTranslated(path) ? { canonical: localePath(locale, path), languages: languageUrls(path) } : { canonical: path };
+
+/** The one sharing picture for every page and language: the AZ mark and "Zolitaire.io" on felt (public/og.png). */
+export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Zolitaire.io" };
+
+/**
+ * Metadata `openGraph` for a page. A page's openGraph replaces its layout's rather than merging
+ * with it, so every page needs the site name, type and locale, not just its title. Translated
+ * pages also list the page's other live languages (og:locale:alternate).
+ */
+export const openGraph = (locale: Locale, path: string, og: { title: string; description: string; type?: "website" | "article" }) => ({
+  siteName: "Zolitaire",
+  type: og.type ?? "website",
+  url: localePath(locale, path),
+  title: og.title,
+  description: og.description,
+  locale: OG_LOCALE[locale],
+  images: [OG_IMAGE],
+  ...(isTranslated(path) ? { alternateLocale: LIVE.filter((l) => l !== locale).map((l) => OG_LOCALE[l]) } : {}),
+});

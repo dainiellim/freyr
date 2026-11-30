@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: "Solitaire – Play Free Klondike Online (Turn 1) | Zolitaire" },
   description: DESCRIPTION,
   alternates: alternates("en", "/"),
-  openGraph: { url: "/", title: "Solitaire – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/", { title: "Solitaire – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

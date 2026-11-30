@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Mahjong Solitaire – Play Free Online",
   description: DESCRIPTION,
   alternates: alternates("en", "/mahjong"),
-  openGraph: { url: "/mahjong", title: "Mahjong Solitaire – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/mahjong", { title: "Mahjong Solitaire – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

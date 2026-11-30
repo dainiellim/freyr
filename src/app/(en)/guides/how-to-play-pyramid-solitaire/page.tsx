@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GuideArticle from "@/components/GuideArticle";
 import GuideFigure from "@/components/GuideFigure";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: alternates("en", PATH),
-  openGraph: { url: PATH, type: "article", title: TITLE, description: DESCRIPTION },
+  openGraph: openGraph("en", PATH, { type: "article", title: TITLE, description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [

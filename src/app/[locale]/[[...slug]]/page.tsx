@@ -13,7 +13,7 @@ import Hearts from "@/games/hearts/Hearts";
 import Mahjong from "@/games/mahjong/Mahjong";
 import { GUIDE_PAGES } from "@/lib/games";
 import { CONTENT, PATHS } from "@/i18n/content";
-import { OG_LOCALE, TRANSLATIONS, alternates, isLive, isTranslation, localePath } from "@/i18n/locales";
+import { TRANSLATIONS, alternates, isLive, isTranslation, openGraph } from "@/i18n/locales";
 import type { Translation } from "@/i18n/locales";
 import { UI } from "@/i18n/ui";
 
@@ -47,13 +47,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const path = pathOf(slug);
   const page = isTranslation(locale) ? CONTENT[locale][path] : undefined;
   if (!isTranslation(locale) || !page) return {};
-  const url = localePath(locale, path);
   const guide = path.startsWith("/guides/");
   return {
     title: path === "/" ? { absolute: `${page.title} | Zolitaire` } : page.title,
     description: page.description,
     alternates: alternates(locale, path),
-    openGraph: { url, title: page.title, description: page.description, locale: OG_LOCALE[locale], ...(guide ? { type: "article" } : {}) },
+    openGraph: openGraph(locale, path, { title: page.title, description: page.description, type: guide ? "article" : "website" }),
   };
 }
 

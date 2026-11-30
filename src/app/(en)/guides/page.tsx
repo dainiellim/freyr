@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import { GuideHub } from "@/components/GameLists";
 
 const DESCRIPTION =
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "How to Play: Card Game Guides",
   description: DESCRIPTION,
   alternates: alternates("en", "/guides"),
-  openGraph: { url: "/guides", title: "How to Play: Card Game Guides", description: DESCRIPTION },
+  openGraph: openGraph("en", "/guides", { title: "How to Play: Card Game Guides", description: DESCRIPTION }),
 };
 
 export default function Page() {

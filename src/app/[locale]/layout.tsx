@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import RootShell from "@/components/RootShell";
 import { SITE } from "@/lib/site";
-import { OG_LOCALE, TRANSLATIONS, isLive, isTranslation } from "@/i18n/locales";
+import { OG_IMAGE, OG_LOCALE, TRANSLATIONS, isLive, isTranslation } from "@/i18n/locales";
 import { CONTENT } from "@/i18n/content";
 
 type Params = Promise<{ locale: string }>;
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     metadataBase: new URL(SITE.url),
     title: { default: `${home.title} | ${SITE.name}`, template: `%s | ${SITE.name}` },
     description: home.description,
-    openGraph: { siteName: SITE.name, type: "website", locale: OG_LOCALE[locale] },
-    twitter: { card: "summary_large_image" },
+    openGraph: { siteName: SITE.name, type: "website", locale: OG_LOCALE[locale], images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
     robots: { index: true, follow: true },
   };
 }

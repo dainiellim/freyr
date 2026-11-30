@@ -1,0 +1,1036 @@
+import Link from "next/link";
+import GuideFigure from "@/components/GuideFigure";
+import ContactForm from "@/components/ContactForm";
+import { withRef } from "@/lib/ref";
+import { localePath } from "../locales";
+import type { Content } from "./types";
+
+/**
+ * Spanish pages. Written for how Spanish speakers search, not word for word from English:
+ * "solitario" (not "Klondike") on the home page, "Solitario Spider", FreeCell with its old
+ * Windows name "Carta Blanca", Spades as "Picas" and Hearts as "Corazones". Neutral Spanish
+ * with tú, and the card terms used in i18n/ui.ts: mazo, descarte, bases, columnas, palos, bazas.
+ */
+const p = (path: string) => localePath("es", path);
+
+export const es: Content = {
+  "/": {
+    title: "Solitario Clásico Gratis (Solitaire Klondike)",
+    description:
+      "Juega gratis al Solitario clásico (Solitaire Klondike) robando de una en una, a pantalla completa: deshacer ilimitado, pistas y sin descargas ni registro.",
+    name: "Solitario (Klondike, 1 carta)",
+    faq: [
+      {
+        q: "¿El Solitario es lo mismo que el Klondike?",
+        a: "Sí. Cuando la mayoría de la gente dice Solitario se refiere al Klondike: siete columnas, un mazo y cuatro bases. Solitario también es el nombre general de cualquier juego de cartas para una sola persona, por eso el Spider, el FreeCell y la Pirámide también se llaman solitarios.",
+      },
+      {
+        q: "¿Qué significa robar de 1 en 1?",
+        a: "Que del mazo se pasa una sola carta cada vez al descarte. Así puedes alcanzar todas las cartas del mazo, por lo que es la forma más fácil y relajada de jugar. En el Solitario de 3 cartas se pasan tres a la vez y solo se puede jugar la de encima.",
+      },
+      {
+        q: "¿Se pueden ganar todas las partidas de Solitario?",
+        a: "No. Algunas partidas no se pueden ganar por bien que juegues, porque una carta que necesitas queda enterrada bajo otras que no se pueden mover. Robar de una en una con vueltas ilimitadas al mazo, como aquí, te da la mejor oportunidad.",
+      },
+      {
+        q: "¿Cuántas veces puedo pasar por el mazo?",
+        a: "Todas las que quieras. Cuando se acabe el mazo, haz clic en su hueco vacío para dar la vuelta al descarte y empezar de nuevo.",
+      },
+      {
+        q: "¿Puedo poner cualquier carta en una columna vacía?",
+        a: "No. Solo un Rey, o una escalera que empiece por un Rey, puede ir a una columna vacía.",
+      },
+      {
+        q: "¿Hay botón de deshacer?",
+        a: "Sí, y es ilimitado. Puedes deshacer todos los movimientos hasta el principio de la partida. También funciona Ctrl+Z (o Cmd+Z en Mac).",
+      },
+      {
+        q: "¿Puedo repetir la misma partida?",
+        a: "Sí. Reiniciar vuelve a empezar la partida actual con las cartas en los mismos sitios, para que pruebes otra estrategia.",
+      },
+      {
+        q: "¿Tengo que descargar algo o registrarme?",
+        a: "No. El Solitario funciona en el navegador del ordenador, la tablet o el móvil, sin instalar nada y sin crear una cuenta.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Solitario gratis online</h1>
+        <p className="lead">
+          El Solitario (Solitaire en inglés), también llamado Klondike, es el juego de cartas que millones de personas aprendieron en su
+          primer ordenador. Esta es la versión clásica robando de una en una: una carta cada vez del mazo, vueltas
+          ilimitadas y deshacer ilimitado, en una mesa que ocupa toda la pantalla.
+        </p>
+        <p>
+          Arrastra una carta para moverla o haz clic en ella para mandarla al mejor sitio posible. Cuando el mazo se
+          acabe y todas las cartas estén boca arriba, pulsa <strong>Terminar solo</strong> y el resto subirán solas a
+          las bases. ¿Quieres más dificultad? Pásate al <Link href={p("/solitaire-turn-3")}>Solitario de 3 cartas</Link>.
+        </p>
+
+        <h2>Cómo jugar al Solitario</h2>
+        <h3>Objetivo</h3>
+        <p>
+          Lleva las 52 cartas a las cuatro <strong>bases</strong> de arriba a la derecha. Cada base es de un palo y se
+          construye en orden, del As al Rey. Ganas cuando las cuatro bases están completas.
+        </p>
+        <h3>Preparación</h3>
+        <p>
+          Las cartas se reparten en siete <strong>columnas</strong>. La primera tiene una carta, la segunda dos, y así
+          hasta siete. Solo la última carta de cada columna está boca arriba. Las 24 cartas restantes forman el{" "}
+          <strong>mazo</strong>, arriba a la izquierda.
+        </p>
+        <GuideFigure name="solitaire-layout" locale="es" />
+        <h3>Reglas</h3>
+        <ul>
+          <li>En las columnas, se baja en orden <strong>descendente</strong> y <strong>alternando colores</strong>: un 7 rojo sobre un 8 negro, un 6 negro sobre ese 7 rojo.</li>
+          <li>Puedes mover una carta boca arriba o una escalera entera, siempre que su primera carta encaje donde la pones.</li>
+          <li>Al quitar las cartas que tapan una carta boca abajo, esta se da la vuelta.</li>
+          <li>Solo un Rey (o una escalera que empiece por un Rey) puede ocupar una columna vacía.</li>
+          <li>Haz clic en el mazo para pasar una carta al <strong>descarte</strong>. La carta de encima del descarte se puede jugar en las columnas o en una base.</li>
+          <li>Cuando el mazo se vacía, haz clic en él para dar la vuelta al descarte. Las vueltas son ilimitadas.</li>
+          <li>Las bases suben <strong>por palo</strong>, empezando por el As. También puedes recuperar una carta de una base si la necesitas en las columnas.</li>
+        </ul>
+        <h3>Controles</h3>
+        <ul>
+          <li><strong>Nueva partida</strong> reparte cartas nuevas. <strong>Reiniciar</strong> vuelve a empezar esta misma partida.</li>
+          <li><strong>Deshacer</strong> anula el último movimiento, tantas veces como quieras (Ctrl+Z / Cmd+Z).</li>
+          <li><strong>Pista</strong> te señala un movimiento útil cuando no sabes qué hacer.</li>
+          <li>El icono del altavoz activa y desactiva el sonido.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Destapa primero las cartas boca abajo.</strong> Si dos jugadas parecen iguales, elige la que descubre una carta.</li>
+          <li><strong>No vacíes una columna sin un Rey para ocuparla.</strong> Solo un Rey puede llenar ese hueco.</li>
+          <li><strong>No subas cartas a las bases con prisa.</strong> Las cartas altas pueden ser más útiles en las columnas.</li>
+          <li><strong>Usa Deshacer para explorar.</strong> Prueba una opción y deshazla si no lleva a nada.</li>
+        </ol>
+
+        <h2>Solitario de 1 carta o de 3 cartas</h2>
+        <table className="compare">
+          <thead>
+            <tr><th></th><th>1 carta</th><th>3 cartas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cartas que se pasan del mazo</td><td>Una cada vez</td><td>Tres a la vez, solo se juega la de encima</td></tr>
+            <tr><td>Cartas del mazo a tu alcance</td><td>Todas</td><td>Una de cada tres, hasta que juegas alguna</td></tr>
+            <tr><td>Dificultad</td><td>Más fácil y relajado</td><td>Más difícil, exige planificar</td></tr>
+            <tr><td>Ideal para</td><td>Principiantes y partidas rápidas</td><td>Jugadores con experiencia y el reto clásico</td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/solitaire-turn-3": {
+    title: "Solitario 3 Cartas (Turn 3) – Juega Gratis",
+    description:
+      "Juega gratis al Solitario de 3 cartas (Solitaire Turn 3 o Draw 3): la forma clásica y más difícil de jugar, con deshacer ilimitado y sin registro.",
+    name: "Solitario 3 cartas (Klondike robando tres)",
+    faq: [
+      {
+        q: "¿Qué es el Solitario de 3 cartas?",
+        a: "Es el Solitario clásico (Klondike) en el que el mazo se pasa al descarte de tres en tres. Solo se puede jugar la carta de encima, así que las de debajo quedan fuera de tu alcance hasta que juegas la que las tapa.",
+      },
+      {
+        q: "¿Es más difícil que robar de una en una?",
+        a: "Sí, bastante. Robando de una en una puedes alcanzar todas las cartas del mazo. Con 3 cartas solo alcanzas una de cada tres en cada vuelta, salvo que al jugar una carta cambie el orden. Por eso más partidas se atascan y hay que planificar con más antelación.",
+      },
+      {
+        q: "¿Robar 3 es lo mismo que Solitario de 3 cartas?",
+        a: "Sí. Solitario de 3 cartas, robar 3, Klondike de 3 y, en inglés, Turn 3 o Draw 3 son nombres distintos para la misma regla: se pasan tres cartas del mazo cada vez.",
+      },
+      {
+        q: "¿Cuántas vueltas al mazo puedo dar?",
+        a: "Ilimitadas. Cuando el mazo se vacía, haz clic en su hueco para dar la vuelta al descarte y volver a recorrerlo.",
+      },
+      {
+        q: "¿Por qué ha cambiado el orden de las cartas del mazo?",
+        a: "Porque has jugado una carta del descarte. Cada carta que sacas cambia qué cartas quedan arriba en la siguiente vuelta. Esa es la clave del Solitario de 3 cartas: jugar una carta del descarte puede poner a tu alcance otra distinta la próxima vez.",
+      },
+      {
+        q: "¿El Solitario de Windows era de 1 o de 3 cartas?",
+        a: "El Solitario original de Windows robaba 3 cartas por defecto, con la opción de robar 1. Por eso mucha gente considera el de 3 cartas el Solitario «de verdad».",
+      },
+      {
+        q: "¿Puedo deshacer movimientos?",
+        a: "Sí. Deshacer es ilimitado, también al pasar cartas del mazo, así que puedes volver atrás y probar otro camino. También funciona Ctrl+Z o Cmd+Z.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Solitario de 3 cartas online</h1>
+        <p className="lead">
+          El Solitario de 3 cartas (Solitaire Turn 3 o Draw 3, en inglés) es la forma tradicional de jugar: el mazo se pasa de tres en tres y solo se puede
+          jugar la carta de encima. Es la versión con la que mucha gente creció en Windows, y la que premia la
+          paciencia y la planificación.
+        </p>
+        <p>
+          La mesa, las reglas y los controles son los mismos que en el{" "}
+          <Link href={p("/")}>Solitario de 1 carta</Link>. Solo cambia el mazo, pero la diferencia es enorme.
+        </p>
+
+        <h2>Cómo jugar al Solitario de 3 cartas</h2>
+        <h3>Objetivo</h3>
+        <p>Completa las cuatro bases por palo, del As al Rey, con las 52 cartas.</p>
+        <h3>Preparación</h3>
+        <p>
+          Siete columnas de una a siete cartas, con solo la última de cada una boca arriba. Las otras 24 cartas forman
+          el mazo.
+        </p>
+        <h3>Reglas</h3>
+        <ul>
+          <li>Haz clic en el mazo para pasar <strong>tres cartas</strong> al descarte. Se abren en abanico para que veas las tres, pero solo se puede jugar la de encima (la de la derecha).</li>
+          <li>Al jugar la carta de encima, la de debajo pasa a estar disponible, y así sucesivamente.</li>
+          <li>Si quedan menos de tres cartas en el mazo, se pasan las que haya.</li>
+          <li>Cuando el mazo se vacía, haz clic en él para dar la vuelta al descarte. Las vueltas son ilimitadas.</li>
+          <li>Todo lo demás es el Klondike clásico: en las columnas se baja alternando colores, solo los Reyes van a columnas vacías y las bases suben por palo desde el As.</li>
+        </ul>
+        <GuideFigure name="solitaire-turn-3-waste" locale="es" />
+
+        <h2>Estrategia para el Solitario de 3 cartas</h2>
+        <ol>
+          <li><strong>Memoriza el mazo en la primera vuelta.</strong> Fíjate en qué cartas quedan arriba de cada grupo de tres. Si el orden no cambia, saldrán las mismas la próxima vez.</li>
+          <li><strong>Jugar del descarte cambia el orden.</strong> Cada carta que sacas del descarte desplaza los grupos de tres en la siguiente vuelta. Eso puede subir una carta enterrada que necesitas, o esconder otra que te hacía falta.</li>
+          <li><strong>Cuenta antes de jugar.</strong> Si la carta que buscas es la segunda de su grupo, jugar una carta del descarte antes en esa vuelta puede dejarla arriba.</li>
+          <li><strong>Destapa primero las columnas.</strong> Como en el de 1 carta, descubrir cartas boca abajo suele valer más que cualquier otra jugada.</li>
+          <li><strong>Deja opciones en las columnas.</strong> Guardar una carta en las columnas en lugar de subirla a la base puede dar sitio a una carta del descarte, lo que además reordena el mazo.</li>
+          <li><strong>Deshacer es tu aliado.</strong> Con 3 cartas, los pequeños errores se pagan caros. Prueba un camino y vuelve atrás si te atascas.</li>
+        </ol>
+
+        <h2>¿Es muy difícil el Solitario de 3 cartas?</h2>
+        <p>
+          Es un salto claro respecto al de 1 carta. En cada vuelta, dos de cada tres cartas del mazo quedan ocultas, así
+          que puedes atascarte aunque la carta que necesitas esté en el mazo. Ganarás menos partidas que robando de una
+          en una, y cada victoria se sentirá merecida. Es el mismo rompecabezas con menos información y más
+          planificación.
+        </p>
+
+        <h2>3 cartas frente a 1 carta</h2>
+        <table className="compare">
+          <thead>
+            <tr><th></th><th>3 cartas</th><th>1 carta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cartas que se pasan del mazo</td><td>Tres, se juega la de encima</td><td>Una</td></tr>
+            <tr><td>Cartas del mazo a tu alcance</td><td>Una de cada tres, y cambia al jugar</td><td>Todas</td></tr>
+            <tr><td>Dificultad</td><td>Difícil</td><td>Más fácil</td></tr>
+            <tr><td>Jugar</td><td>Estás aquí</td><td><Link href={p("/")}>Solitario de 1 carta</Link></td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/spider-solitaire": {
+    title: "Solitario Spider (Spider Solitaire) Gratis",
+    description:
+      "Juega gratis al Solitario Spider (Spider Solitaire) online: el clásico de 1 palo, y también 2 y 4 palos. Escaleras del Rey al As, deshacer y pistas.",
+    name: "Solitario Spider",
+    faq: [
+      {
+        q: "¿Es fácil el Spider de 1 palo?",
+        a: "Es la versión más fácil del Spider. Las 104 cartas son de picas, así que toda carta que encaja por número es también del palo correcto, y la mayoría de las partidas se pueden ganar jugando con cuidado.",
+      },
+      {
+        q: "¿Cómo se gana al Solitario Spider?",
+        a: "Formando en las columnas ocho escaleras completas, del Rey al As. Cada escalera terminada sale de la mesa, y cuando han salido las ocho, ganas.",
+      },
+      {
+        q: "¿Por qué no puedo repartir más cartas?",
+        a: "Todas las columnas necesitan al menos una carta antes de repartir del mazo. Mueve una carta o una escalera a la columna vacía y luego reparte.",
+      },
+      {
+        q: "¿Puede ir cualquier carta a una columna vacía?",
+        a: "Sí. A diferencia del Solitario clásico, en el Spider puedes poner cualquier carta o escalera en una columna vacía, no solo un Rey.",
+      },
+      {
+        q: "¿Se puede deshacer sin límite?",
+        a: "Sí. Deshacer anula tantos movimientos como quieras, también los repartos del mazo. Ctrl+Z (o Cmd+Z) también funciona.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Solitario Spider gratis online</h1>
+        <p className="lead">
+          El Solitario Spider (Spider Solitaire) se juega con dos barajas y diez columnas. Forma escaleras del Rey al As y cada escalera
+          completa sale volando de la mesa. Esta es la versión de 1 palo, la mejor para empezar. ¿Quieres más? Prueba
+          con <Link href={p("/spider-solitaire-2-suits")}>2 palos</Link> o{" "}
+          <Link href={p("/spider-solitaire-4-suits")}>4 palos</Link>.
+        </p>
+
+        <h2>Cómo jugar al Solitario Spider</h2>
+        <h3>Objetivo</h3>
+        <p>Forma ocho escaleras completas, del Rey al As de un mismo palo. Despeja las ocho y ganas.</p>
+        <h3>Preparación</h3>
+        <p>
+          Se reparten 104 cartas en diez columnas: seis cartas en cada una de las cuatro primeras y cinco en las demás,
+          con solo la de arriba boca arriba. Las otras 50 cartas esperan en el mazo, en cinco repartos de diez.
+        </p>
+        <GuideFigure name="spider-layout" locale="es" />
+        <h3>Reglas</h3>
+        <ul>
+          <li>Pon cualquier carta sobre otra de un valor más alto: un 6 sobre un 7.</li>
+          <li>Una escalera solo se mueve entera si es toda del mismo palo y está en orden. En el Spider de 1 palo, todas lo cumplen.</li>
+          <li>Cualquier carta o escalera puede ir a una columna vacía.</li>
+          <li>Cuando una carta boca abajo queda al descubierto, se da la vuelta.</li>
+          <li>¿Sin movimientos? Haz clic en el mazo para repartir una carta en cada columna. Antes, todas las columnas necesitan una carta.</li>
+          <li>Una escalera completa del Rey al As sale de la mesa automáticamente.</li>
+        </ul>
+        <h3>Controles</h3>
+        <ul>
+          <li>Arrastra una carta o una escalera, o haz clic en ella para mandarla al mejor sitio.</li>
+          <li><strong>Deshacer</strong> es ilimitado, <strong>Pista</strong> te muestra una buena jugada y <strong>Reiniciar</strong> repite la misma partida.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Destapa primero las cartas ocultas.</strong> Son las que te bloquean.</li>
+          <li><strong>Vacía una columna pronto.</strong> Es el espacio más valioso del juego.</li>
+          <li><strong>Ordena antes de cada reparto.</strong> Las cartas nuevas caen sobre todas las columnas, así que termina antes tus jugadas.</li>
+        </ol>
+
+        <h2>¿1 palo, 2 palos o 4 palos?</h2>
+        <p>
+          Las reglas no cambian; solo cambia el número de palos. Con 1 palo, toda carta que encaja es también del palo
+          correcto. Con 2 o 4 palos puedes seguir poniendo una carta sobre cualquier otra más alta, pero solo las
+          escaleras de un mismo palo se mueven juntas y salen de la mesa, así que tienes que ir separando los palos.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th></th><th>1 palo</th><th>2 palos</th><th>4 palos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dificultad</td><td>Fácil a media</td><td>Exigente</td><td>Difícil</td></tr>
+            <tr><td>Jugar</td><td>Esta página</td><td><Link href={p("/spider-solitaire-2-suits")}>Spider 2 palos</Link></td><td><Link href={p("/spider-solitaire-4-suits")}>Spider 4 palos</Link></td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/spider-solitaire-2-suits": {
+    title: "Spider 2 Palos (2 Suits) – Solitario Gratis",
+    description:
+      "Juega gratis al Solitario Spider de 2 palos (Spider Solitaire 2 Suits): picas y corazones, dos barajas y escaleras del Rey al As. Deshacer y pistas.",
+    name: "Solitario Spider 2 palos",
+    faq: [
+      {
+        q: "¿Qué es el Spider de 2 palos?",
+        a: "Es el Spider jugado solo con picas y corazones: 52 cartas de cada palo. Las reglas son las del Spider de 1 palo, pero solo las escaleras de un mismo palo se mueven juntas y salen de la mesa.",
+      },
+      {
+        q: "¿Es mucho más difícil que el de 1 palo?",
+        a: "Sí. La mitad de las veces, la carta que encaja por número es del palo equivocado, así que las escaleras se mezclan y hay que ordenarlas. Para muchos jugadores, 2 palos es el nivel más satisfactorio: difícil, pero muy ganable.",
+      },
+      {
+        q: "¿Puedo poner un corazón sobre una pica?",
+        a: "Sí, cualquier carta puede ir sobre otra de un valor más alto. Pero una escalera mezclada no se puede mover entera, y solo sale de la mesa una escalera del Rey al As de un solo palo.",
+      },
+      {
+        q: "¿Cuántas escaleras necesito para ganar?",
+        a: "Ocho: cuatro escaleras completas de picas y cuatro de corazones.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Solitario Spider de 2 palos</h1>
+        <p className="lead">
+          El Spider de 2 palos (Spider Solitaire 2 Suits) es el siguiente paso después del de 1 palo: picas y corazones, dos barajas y diez columnas. Puedes seguir
+          poniendo cualquier carta sobre otra de un valor más alto, pero solo las escaleras del mismo palo se mueven
+          juntas, así que el juego consiste en mantener los palos ordenados.
+        </p>
+
+        <h2>Cómo jugar al Spider de 2 palos</h2>
+        <h3>Objetivo</h3>
+        <p>Forma ocho escaleras del Rey al As, cada una toda de picas o toda de corazones. Cada escalera completa sale de la mesa.</p>
+        <h3>Preparación</h3>
+        <p>
+          Se reparten 104 cartas (52 picas y 52 corazones) en diez columnas: 54 en la mesa, con la carta de arriba de
+          cada columna boca arriba, y 50 en el mazo para cinco repartos de diez.
+        </p>
+        <h3>Reglas</h3>
+        <ul>
+          <li>Pon cualquier carta sobre otra de un valor más alto, sea del palo que sea.</li>
+          <li>Solo puedes mover una escalera si es de un mismo palo y está en orden.</li>
+          <li>Cualquier carta o escalera puede ir a una columna vacía.</li>
+          <li>Reparte del mazo cuando te atasques; antes, todas las columnas necesitan una carta.</li>
+          <li>Una escalera completa del Rey al As de un solo palo sale de la mesa automáticamente.</li>
+        </ul>
+
+        <h2>Consejos para 2 palos</h2>
+        <ol>
+          <li><strong>Construye en el mismo palo siempre que puedas.</strong> Un corazón sobre un corazón se podrá volver a mover; un corazón sobre una pica no se mueve como parte de una escalera.</li>
+          <li><strong>Usa las columnas vacías para ordenar.</strong> Aparca cartas en una columna vacía para deshacer una escalera mezclada.</li>
+          <li><strong>Acepta una jugada mezclada si destapa una carta.</strong> Descubrir cartas ocultas suele compensar una escalera desordenada.</li>
+          <li><strong>Deshaz sin miedo.</strong> Explora una jugada y vuelve atrás si no sale bien.</li>
+        </ol>
+
+        <h2>Otros Spider</h2>
+        <p>
+          ¿Nuevo en el Spider? Empieza con <Link href={p("/spider-solitaire")}>1 palo</Link>. ¿Quieres la versión más
+          difícil? Prueba el <Link href={p("/spider-solitaire-4-suits")}>Solitario Spider de 4 palos</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/spider-solitaire-4-suits": {
+    title: "Spider 4 Palos (4 Suits) – Solitario Gratis",
+    description:
+      "Juega gratis al Solitario Spider de 4 palos (Spider Solitaire 4 Suits), el más difícil: los cuatro palos y dos barajas. Deshacer ilimitado y pistas.",
+    name: "Solitario Spider 4 palos",
+    faq: [
+      {
+        q: "¿Qué dificultad tiene el Spider de 4 palos?",
+        a: "Es la versión habitual más difícil del Spider. Casi siempre, la carta que encaja por número es de otro palo, así que las escaleras se bloquean. Los jugadores expertos ganan una buena parte de las partidas, pero ni mucho menos todas.",
+      },
+      {
+        q: "¿Se pueden ganar todas las partidas de Spider de 4 palos?",
+        a: "No. Algunas partidas no tienen solución, aunque con deshacer ilimitado se pueden ganar muchas más de las que imaginas.",
+      },
+      {
+        q: "¿En qué se diferencia del Spider de 1 palo?",
+        a: "Solo en las cartas. El Spider de 4 palos usa dos barajas normales; el de 1 palo usa 104 picas. Las reglas son las mismas, pero solo las escaleras de un mismo palo se mueven juntas y salen de la mesa.",
+      },
+      {
+        q: "¿Cuántas escaleras necesito para ganar?",
+        a: "Ocho escaleras completas, dos de cada palo.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Solitario Spider de 4 palos</h1>
+        <p className="lead">
+          El Spider de 4 palos (Spider Solitaire 4 Suits) es el reto completo: dos barajas normales, los cuatro palos y diez columnas. Cada movimiento cuenta, y ganar una
+          partida de Spider de 4 palos es para estar orgulloso.
+        </p>
+
+        <h2>Cómo jugar al Spider de 4 palos</h2>
+        <h3>Objetivo</h3>
+        <p>Forma ocho escaleras del Rey al As, cada una de un solo palo. Cada escalera completa sale de la mesa.</p>
+        <h3>Preparación</h3>
+        <p>
+          Dos barajas mezcladas: 54 cartas en diez columnas con la de arriba boca arriba, y 50 en el mazo para cinco
+          repartos de diez.
+        </p>
+        <h3>Reglas</h3>
+        <ul>
+          <li>Pon cualquier carta sobre otra de un valor más alto, sea del palo que sea.</li>
+          <li>Solo puedes mover una escalera si es de un mismo palo y está en orden.</li>
+          <li>Cualquier carta o escalera puede ir a una columna vacía.</li>
+          <li>Reparte del mazo cuando te atasques; antes, todas las columnas necesitan una carta.</li>
+          <li>Una escalera completa del Rey al As de un solo palo sale de la mesa automáticamente.</li>
+        </ul>
+
+        <h2>Consejos para 4 palos</h2>
+        <ol>
+          <li><strong>Las columnas vacías lo son todo.</strong> Con cuatro palos las necesitarás para deshacer escaleras mezcladas. Consigue una pronto y úsala como espacio de trabajo.</li>
+          <li><strong>Prioriza el mismo palo.</strong> Si dos cartas encajan, elige siempre la del mismo palo.</li>
+          <li><strong>No repartas demasiado pronto.</strong> Cada reparto entierra tus columnas bajo diez cartas nuevas. Haz antes todas las jugadas útiles.</li>
+          <li><strong>Piensa varias jugadas por delante y deshaz.</strong> Con deshacer ilimitado, el Spider de 4 palos deja de ser cuestión de suerte y se convierte en un rompecabezas.</li>
+        </ol>
+
+        <h2>Otros Spider</h2>
+        <p>
+          ¿Buscas algo más suave? Juega con <Link href={p("/spider-solitaire-2-suits")}>2 palos</Link> o al clásico{" "}
+          <Link href={p("/spider-solitaire")}>Spider de 1 palo</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell": {
+    title: "Carta Blanca (FreeCell) – Solitario Gratis",
+    description:
+      "Juega gratis a Carta Blanca (FreeCell), el solitario de Windows: 52 cartas boca arriba, cuatro celdas libres y casi todas las partidas ganables. Sin registro.",
+    name: "Carta Blanca (FreeCell)",
+    faq: [
+      {
+        q: "¿Carta Blanca y FreeCell son el mismo juego?",
+        a: "Sí. Carta Blanca es el nombre que tenía el FreeCell en las versiones en español de Windows. Las reglas son exactamente las mismas.",
+      },
+      {
+        q: "¿Se pueden ganar todas las partidas de FreeCell?",
+        a: "Casi todas. Prácticamente cualquier partida se puede ganar con el plan adecuado; de las 32.000 partidas originales de Microsoft, solo una no se ha resuelto nunca.",
+      },
+      {
+        q: "¿Cuántas cartas puedo mover a la vez?",
+        a: "Tantas como podrías mover una a una usando las celdas libres y columnas vacías: (celdas libres + 1) × 2 por cada columna vacía. Zolitaire te deja arrastrar la escalera entera cuando cabe.",
+      },
+      {
+        q: "¿Qué va en una celda libre?",
+        a: "Cualquier carta suelta. Las celdas libres son aparcamientos temporales: usa una para llegar a la carta de debajo y luego juega la carta aparcada.",
+      },
+      {
+        q: "¿Por qué suben solas las cartas a las bases?",
+        a: "Las cartas se suben automáticamente cuando ya no pueden hacer falta en las columnas. Te ahorra clics sin costarte nunca una jugada.",
+      },
+      {
+        q: "¿El FreeCell es lo mismo que el Solitario?",
+        a: "Es un solitario, pero distinto del Klondike: todas las cartas están boca arriba, no hay mazo y tienes cuatro celdas libres. Depende casi por completo de la habilidad.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega a Carta Blanca (FreeCell) gratis online</h1>
+        <p className="lead">
+          Carta Blanca (FreeCell), como se llamaba en Windows, es el solitario en el que no hay nada oculto. Las 52
+          cartas se reparten boca arriba y cuatro celdas libres te dan margen de maniobra. Casi todas las partidas se
+          pueden ganar, así que cada una es un rompecabezas con solución.
+        </p>
+
+        <h2>Cómo jugar al FreeCell</h2>
+        <h3>Objetivo</h3>
+        <p>Lleva las 52 cartas a las cuatro bases, por palo y del As al Rey.</p>
+        <h3>Preparación</h3>
+        <p>
+          Todas las cartas se reparten boca arriba en ocho columnas, siete en las cuatro primeras y seis en las demás.
+          Las cuatro celdas libres y las cuatro bases empiezan vacías.
+        </p>
+        <GuideFigure name="freecell-layout" locale="es" />
+        <h3>Reglas</h3>
+        <ul>
+          <li>En las columnas se baja alternando colores: un 8 rojo sobre un 9 negro.</li>
+          <li>Cualquier carta suelta puede ir a una celda libre vacía.</li>
+          <li>Cualquier carta o escalera puede ir a una columna vacía.</li>
+          <li>Las bases suben por palo, del As al Rey.</li>
+          <li>Puedes mover una escalera de golpe si tienes suficientes celdas libres y columnas vacías para moverla carta a carta.</li>
+        </ul>
+        <h3>Controles</h3>
+        <ul>
+          <li>Arrastra las cartas o haz clic en una para mandarla al mejor sitio.</li>
+          <li><strong>Deshacer</strong> es ilimitado, <strong>Pista</strong> sugiere una jugada y <strong>Reiniciar</strong> repite la partida.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Mira antes de mover.</strong> Localiza los Ases y planea cómo sacarlos.</li>
+          <li><strong>Mantén las celdas libres vacías.</strong> Cada celda ocupada reduce a la mitad las escaleras que puedes mover.</li>
+          <li><strong>Vacía una columna.</strong> Vale más que dos celdas libres.</li>
+        </ol>
+
+        <h2>¿Es difícil el FreeCell?</h2>
+        <p>
+          El FreeCell se aprende enseguida y tiene de las mejores probabilidades de victoria de todos los solitarios:
+          casi todas las partidas se pueden ganar. Lo difícil es planificar. Una jugada descuidada al principio puede
+          llenarte las celdas y dejarte sin salida. Si te gusta ese tipo de reto, prueba después el{" "}
+          <Link href={p("/spider-solitaire-2-suits")}>Spider de 2 palos</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/pyramid-solitaire": {
+    title: "Solitario Pirámide (Pyramid) – Juega Gratis",
+    description:
+      "Juega gratis al Solitario Pirámide (Pyramid Solitaire): forma parejas que sumen 13 para despejar la pirámide, con 1, 3 o infinitas vueltas al mazo.",
+    name: "Solitario Pirámide",
+    faq: [
+      {
+        q: "¿Qué cartas suman 13?",
+        a: "As (1) y Reina (12), 2 y Jota (11), 3 y 10, 4 y 9, 5 y 8, 6 y 7. El Rey vale 13 por sí solo y se retira sin pareja.",
+      },
+      {
+        q: "¿Cuántas vueltas al mazo puedo dar?",
+        a: "Tú eliges: 1 vuelta, 3 vueltas (la regla habitual) o ilimitadas, con las pestañas de encima de la mesa.",
+      },
+      {
+        q: "¿Tengo que vaciar el mazo para ganar?",
+        a: "No. Ganas en cuanto desaparecen las 28 cartas de la pirámide.",
+      },
+      {
+        q: "¿Es difícil el Solitario Pirámide?",
+        a: "Es uno de los solitarios más duros, sobre todo con una sola vuelta. Con vueltas ilimitadas se pueden ganar muchas más partidas.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Solitario Pirámide gratis online</h1>
+        <p className="lead">
+          El Solitario Pirámide (Pyramid Solitaire) es rápido, sencillo y sorprendentemente traicionero: retira parejas de cartas que sumen
+          13 hasta hacer desaparecer la pirámide. Elige 1, 3 o infinitas vueltas al mazo.
+        </p>
+
+        <h2>Cómo jugar al Solitario Pirámide</h2>
+        <h3>Objetivo</h3>
+        <p>Retira las 28 cartas de la pirámide.</p>
+        <h3>Preparación</h3>
+        <p>
+          Se reparten 28 cartas boca arriba en una pirámide de siete filas, cada carta montada sobre dos de la fila de
+          abajo. Las otras 24 cartas forman el mazo.
+        </p>
+        <GuideFigure name="pyramid-layout" locale="es" />
+        <h3>Reglas</h3>
+        <ul>
+          <li>Retira dos cartas libres que sumen 13. El As vale 1, la Jota 11 y la Reina 12.</li>
+          <li>El Rey vale 13, así que se retira solo.</li>
+          <li>Una carta de la pirámide está libre cuando ya no hay ninguna carta encima.</li>
+          <li>Haz clic en el mazo para pasar una carta al descarte. La carta de encima del descarte puede emparejarse con una carta libre de la pirámide.</li>
+          <li>Cuando se acaba el mazo, da la vuelta al descarte si te quedan vueltas.</li>
+        </ul>
+        <h3>Controles</h3>
+        <ul>
+          <li>Haz clic en dos cartas para emparejarlas, o arrastra una sobre la otra. Haz clic en un Rey para retirarlo.</li>
+          <li><strong>Deshacer</strong> es ilimitado y <strong>Pista</strong> te muestra una pareja.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Elige parejas que liberen cartas nuevas.</strong> Una pareja de la pirámide vale más que una del descarte.</li>
+          <li><strong>Trabaja los dos lados.</strong> Cada carta está sujeta por dos de debajo.</li>
+          <li><strong>Recuerda el mazo.</strong> Sale en el mismo orden en cada vuelta.</li>
+        </ol>
+
+        <h2>Parejas que suman 13</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>Carta</th><th>Se empareja con</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>As (1)</td><td>Reina (12)</td></tr>
+            <tr><td>2</td><td>Jota (11)</td></tr>
+            <tr><td>3</td><td>10</td></tr>
+            <tr><td>4</td><td>9</td></tr>
+            <tr><td>5</td><td>8</td></tr>
+            <tr><td>6</td><td>7</td></tr>
+            <tr><td>Rey (13)</td><td>Se retira solo</td></tr>
+          </tbody>
+        </table>
+        <p>
+          ¿Te gusta emparejar? Prueba el <Link href={p("/mahjong")}>Mahjong Solitario</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/spades": {
+    title: "Spades (Picas) – Juego de Cartas Gratis",
+    description:
+      "Juega gratis al Spades (Picas) online con un compañero contra dos rivales del ordenador. Apuesta, gana bazas y juega a 250 o 500 puntos. Sin registro.",
+    name: "Spades (Picas)",
+    faq: [
+      {
+        q: "¿Spades y Picas son el mismo juego?",
+        a: "Sí. Spades es el nombre original en inglés y significa «picas», el palo que siempre es triunfo. En español se conoce con los dos nombres.",
+      },
+      {
+        q: "¿Qué significa apostar 0?",
+        a: "Apostar 0 (llamado Nil) es comprometerte a no ganar ninguna baza. Si lo consigues, tu equipo suma 100; si ganas aunque sea una, pierde 100.",
+      },
+      {
+        q: "¿Qué son las bazas de más?",
+        a: "Las bazas que gana tu equipo por encima de lo apostado (en inglés, bags). Cada una vale 1 punto, pero cada 10 bazas de más le cuestan a tu equipo 100 puntos.",
+      },
+      {
+        q: "¿Quién es mi compañero?",
+        a: "El jugador sentado enfrente. Con el botón Personajes puedes elegir quién se sienta en cada sitio.",
+      },
+      {
+        q: "¿Puedo salir con una pica?",
+        a: "Solo cuando las picas ya se han roto (alguien ha jugado una pica sobre otro palo), o cuando solo te quedan picas.",
+      },
+      {
+        q: "¿Puedo jugar contra otras personas?",
+        a: "Todavía no. Juegas con un compañero del ordenador contra dos rivales del ordenador.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Spades (Picas) gratis online</h1>
+        <p className="lead">
+          El Spades (Picas) es el clásico juego de cartas por parejas: apuesta cuántas bazas vais a ganar tu compañero y tú, y
+          cúmplelo. Las picas siempre son triunfo. Juega con un compañero del ordenador contra dos rivales, a 250 o 500
+          puntos.
+        </p>
+
+        <h2>Cómo jugar al Spades</h2>
+        <h3>Objetivo</h3>
+        <p>Ser el primer equipo en llegar a 500 puntos (o 250 en una partida rápida) cumpliendo vuestras apuestas.</p>
+        <h3>La apuesta</h3>
+        <ul>
+          <li>Cada jugador recibe 13 cartas y apuesta cuántas bazas cree que ganará, de 0 a 13.</li>
+          <li>Tu apuesta y la de tu compañero se suman y forman el contrato del equipo.</li>
+          <li>Apostar 0 (Nil) es comprometerte a no ganar ninguna baza: +100 si lo consigues, −100 si no.</li>
+        </ul>
+        <h3>El juego</h3>
+        <ul>
+          <li>Sigue el palo de salida si puedes. Si no puedes, juega cualquier carta, incluida una pica.</li>
+          <li>La pica más alta gana la baza; si no se ha jugado ninguna pica, la gana la carta más alta del palo de salida.</li>
+          <li>No se puede salir con picas hasta que se hayan roto, salvo que solo tengas picas.</li>
+        </ul>
+        <h3>Puntuación</h3>
+        <ul>
+          <li>Si cumples tu apuesta: 10 puntos por baza apostada, +1 por cada baza de más.</li>
+          <li>Si no la cumples: −10 puntos por baza apostada.</li>
+          <li>Cada 10 bazas de más: −100.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Cuenta tus bazas seguras.</strong> Ases, Reyes bien protegidos y picas altas.</li>
+          <li><strong>Ayuda a tu compañero.</strong> Si apuesta alto, no le robes las bazas; si apuesta 0, cúbrelo.</li>
+          <li><strong>Escóndete cuando ya hayas cumplido.</strong> Las bazas extra se convierten en bazas de más.</li>
+        </ol>
+        <p>
+          ¿Prefieres que cada uno juegue por su cuenta? Juega a <Link href={p("/hearts")}>Corazones</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/hearts": {
+    title: "Corazones (Hearts) – Juego de Cartas Gratis",
+    description:
+      "Juega gratis a Corazones (Hearts) contra tres jugadores del ordenador. Pasa tres cartas, evita los corazones y la Reina de picas, o llévatelo todo.",
+    name: "Corazones (Hearts)",
+    faq: [
+      {
+        q: "¿Cómo se gana a Corazones?",
+        a: "Teniendo la puntuación más baja cuando alguien llega al límite (100 puntos, o 50 en una partida corta). Cada corazón que te llevas vale 1 punto y la Reina de picas, 13.",
+      },
+      {
+        q: "¿Qué es llevárselo todo?",
+        a: "Ganar los 13 corazones y la Reina de picas en una misma mano (en inglés, shoot the moon). Tú sumas 0 y todos los demás suman 26.",
+      },
+      {
+        q: "¿Hacia dónde paso las cartas?",
+        a: "A la izquierda, luego a la derecha, luego enfrente, luego no se pasa, y vuelta a empezar.",
+      },
+      {
+        q: "¿Quién sale primero?",
+        a: "Quien tenga el 2 de tréboles después del pase, y tiene que salir con él.",
+      },
+      {
+        q: "¿Cuándo se puede salir con corazones?",
+        a: "Cuando ya se ha jugado un corazón sobre otro palo, o cuando solo te quedan corazones.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega a Corazones gratis online</h1>
+        <p className="lead">
+          Corazones (Hearts) es el juego de bazas en el que ganarlas es mala noticia. Evita los corazones y la Reina de
+          picas, o llévatelos todos de golpe. Juega contra tres jugadores del ordenador, a 100 o 50 puntos.
+        </p>
+
+        <h2>Cómo jugar a Corazones</h2>
+        <h3>Objetivo</h3>
+        <p>Tener la puntuación más baja cuando alguien llegue al límite.</p>
+        <h3>El pase</h3>
+        <p>
+          En cada mano, elige tres cartas para pasar: a la izquierda, luego a la derecha, luego enfrente, y luego no se
+          pasa. Pasa las cartas que te pueden hacer daño, como la Reina de picas o los corazones altos.
+        </p>
+        <h3>El juego</h3>
+        <ul>
+          <li>El 2 de tréboles sale en la primera baza.</li>
+          <li>Sigue el palo si puedes; si no, juega cualquier carta.</li>
+          <li>La carta más alta del palo de salida gana la baza. No hay triunfo.</li>
+          <li>En la primera baza no se juegan puntos, salvo que no tengas otra opción.</li>
+          <li>No se puede salir con corazones hasta que se hayan roto.</li>
+        </ul>
+        <h3>Puntuación</h3>
+        <ul>
+          <li>Cada corazón: 1 punto. La Reina de picas: 13 puntos.</li>
+          <li>Si te lo llevas todo (los 26 puntos), los demás suman 26 cada uno en tu lugar.</li>
+        </ul>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Pasa las picas altas</strong> salvo que tengas muchas picas bajas para protegerlas.</li>
+          <li><strong>Quédate sin un palo corto</strong> para poder soltar puntos en las bazas de los demás.</li>
+          <li><strong>Frena a quien quiera llevárselo todo</strong> ganando tú un corazón.</li>
+        </ol>
+        <p>
+          ¿Quieres jugar con compañero? Prueba el <Link href={p("/spades")}>Spades</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/mahjong": {
+    title: "Mahjong Solitario (Solitaire) Gratis Online",
+    description:
+      "Juega gratis al Mahjong Solitario (Mahjong Solitaire) online. Empareja fichas libres iguales hasta vaciar el tablero; todas las partidas tienen solución.",
+    name: "Mahjong Solitario",
+    faq: [
+      {
+        q: "¿Qué fichas puedo coger?",
+        a: "Las fichas libres: las que no tienen otra ficha encima y tienen libre el lado izquierdo o el derecho.",
+      },
+      {
+        q: "¿Se pueden ganar todas las partidas?",
+        a: "Sí. Cada partida está preparada para que se pueda despejar, aunque si quitas las parejas en mal orden aún puedes quedarte atascado.",
+      },
+      {
+        q: "¿Y si no quedan parejas?",
+        a: "Deshaz para probar otro orden, o pulsa Mezclar para recolocar las fichas restantes en una disposición que todavía se pueda resolver.",
+      },
+      {
+        q: "¿Es lo mismo que el Mahjong tradicional?",
+        a: "No. El Mahjong tradicional es un juego para cuatro personas. El Mahjong Solitario usa las mismas fichas en un rompecabezas de parejas para un solo jugador.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Juega al Mahjong Solitario gratis online</h1>
+        <p className="lead">
+          El Mahjong Solitario (Mahjong Solitaire o Mahjong de parejas) es un relajante juego de emparejar fichas: encuentra parejas de fichas libres iguales y
+          vacía el tablero capa a capa. Aquí todas las partidas tienen solución.
+        </p>
+
+        <h2>Cómo jugar al Mahjong Solitario</h2>
+        <h3>Objetivo</h3>
+        <p>Retira del tablero las 136 fichas por parejas iguales.</p>
+        <h3>Reglas</h3>
+        <ul>
+          <li>Haz clic en dos fichas libres idénticas para retirarlas.</li>
+          <li>Una ficha está libre cuando no tiene nada encima y su lado izquierdo o derecho está despejado.</li>
+          <li>Las fichas tienen que ser exactamente iguales: el mismo número y palo, o el mismo viento o dragón.</li>
+          <li>¿Atascado? Deshaz, pide una pista o mezcla las fichas que quedan.</li>
+        </ul>
+        <h3>Las fichas</h3>
+        <p>
+          Tres palos numerados del 1 al 9 (círculos, bambú y caracteres), cuatro vientos y tres dragones, cuatro de
+          cada una: 136 fichas en total.
+        </p>
+
+        <h2>Consejos rápidos</h2>
+        <ol>
+          <li><strong>Libera primero las pilas altas.</strong> Las fichas de debajo están bloqueadas hasta que desaparecen.</li>
+          <li><strong>Ataca las filas largas por los dos extremos.</strong></li>
+          <li><strong>Si hay tres fichas iguales libres, piénsalo.</strong> Elige la pareja que deje la cuarta a tu alcance.</li>
+        </ol>
+        <p>
+          ¿Te gusta emparejar? Prueba el <Link href={p("/pyramid-solitaire")}>Solitario Pirámide</Link>, donde las
+          cartas se emparejan sumando 13.
+        </p>
+      </>
+    ),
+  },
+
+  "/all-games": {
+    title: "Todos los Juegos – Solitarios y Cartas Gratis",
+    description:
+      "Todos los juegos gratis de Zolitaire: Solitario de 1 y 3 cartas, Spider, FreeCell, Pirámide, Spades, Corazones y Mahjong. Sin descargas y sin registro.",
+    h1: "Todos los juegos",
+    lede: "Todos los juegos son gratis y se juegan en el navegador, sin descargas y sin registro.",
+  },
+
+  "/about": {
+    title: "Acerca de",
+    description:
+      "Qué es Zolitaire, nuestros otros sitios de juegos gratis, quién los ha creado y cómo ponerte en contacto con nosotros mediante el formulario.",
+    body: (
+      <div className="page page-wide">
+        <h1>Acerca de</h1>
+        <div className="about-columns">
+          <div>
+            <p>
+              Zolitaire es un sitio de solitarios y juegos de cartas gratis construido en torno a una idea: lo primero
+              es el juego. Cada página se abre con una mesa a pantalla completa, lista para jugar, sin descargas, sin
+              cuenta y sin ventanas emergentes. Empieza por el <Link href={p("/")}>Solitario</Link> o mira{" "}
+              <Link href={p("/all-games")}>todos los juegos</Link>.
+            </p>
+            <p>
+              Queremos que se sienta como jugar con una baraja de verdad, no como un juego de recreativa. La mesa es de
+              tapete verde y las cartas son las tradicionales. Todo se mantiene lo más parecido posible al juego
+              físico: solo el juego, como lo jugarías en la mesa de la cocina.
+            </p>
+            <p>
+              Zolitaire está pensado para jugadores adultos: quienes crecieron con una baraja sobre la mesa y cualquiera
+              que prefiera una partida tranquila y realista a una llamativa y recargada. Cartas claras, un ritmo
+              pausado y nada que te distraiga de la siguiente jugada.
+            </p>
+            <p>Otros sitios parecidos son los siguientes:</p>
+
+            <h2>Los sitios</h2>
+            <ul>
+              <li><a href={withRef("https://justplaycards.net", "about")}>justplaycards.net</a>: solitarios, Corazones y más juegos de cartas con un estilo de dibujos animados alegre y colorido</li>
+              <li><a href={withRef("https://justplay2048.com", "about")}>justplay2048.com</a>: el 2048 y sus variantes</li>
+              <li><a href={withRef("https://justplaysnake.net", "about")}>justplaysnake.net</a>: el clásico juego de la serpiente</li>
+              <li><a href={withRef("https://playwords.org", "about")}>playwords.org</a>: juegos de palabras como el ahorcado y la sopa de letras</li>
+            </ul>
+
+            <h2>Información sobre el propietario y desarrollador</h2>
+            <p>Dainiel Lim, ingeniero de software, ha creado y gestiona varios sitios de juegos.</p>
+
+            <h3>Datos de contacto del propietario</h3>
+            <address>
+              Dainiel Lim
+              <br />
+              Sukuran St, Poblacion
+              <br />
+              Bongao, Tawi-Tawi
+              <br />
+              PH 7500
+            </address>
+
+            <h2>Créditos</h2>
+            <p>
+              Las caras de las cartas son de Vector Playing Cards, de Byron Knoll, publicadas en el dominio público.
+            </p>
+            <p>Los avatares de los personajes de las mesas de cartas son del pack Spring Avatars de Flaticon.</p>
+          </div>
+
+          <div>
+            <h2 className="about-contact-title">Contacto</h2>
+            <p>
+              Envía un mensaje con el <a href="#contact-form">formulario de contacto</a> o escribe a la dirección que
+              aparece en los datos de contacto del propietario.
+            </p>
+            <p>
+              No hay campo de correo electrónico y el nombre es opcional, así que puedes escribir sin decir quién eres.
+              Eso también significa que no hay forma de responderte directamente.
+            </p>
+            <div id="contact-form">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+
+  "/privacy": {
+    title: "Política de Privacidad",
+    description:
+      "Qué datos recoge Zolitaire: sin cuentas ni correo. Datos de juego en tu navegador, registros del servidor, Cloudflare, Google Analytics, contacto y AdSense.",
+    body: (
+      <div className="page">
+        <h1>Política de privacidad</h1>
+        <p><em>Última actualización: noviembre de 2026</em></p>
+
+        <h2>Lo que este sitio no hace</h2>
+        <p>
+          No hay cuentas, ni registro, ni se recogen direcciones de correo en ninguna parte del sitio. Nada de lo que
+          haces en la mesa de juego se envía a ningún sitio.
+        </p>
+
+        <h2>Tus datos de juego</h2>
+        <p>
+          Cuántas partidas has jugado y ganado, si el sonido está activado, el reverso de tus cartas y quién se sienta
+          contigo en las mesas de Spades y Corazones se guardan en el almacenamiento local de tu propio navegador, para
+          que sigan ahí la próxima vez que vuelvas. Nunca salen de tu dispositivo, y al borrar los datos del navegador se
+          eliminan. Otros ajustes (como robar 1 o 3 cartas) y la partida en curso no se guardan: duran mientras navegas
+          por el sitio y, al recargar la página, se empieza de nuevo.
+        </p>
+
+        <h2>El formulario de contacto</h2>
+        <p>
+          Si envías un mensaje con el <Link href={p("/about") + "#contact-form"}>formulario de contacto</Link>, el
+          mensaje y el nombre que escribas, si escribes alguno, se entregan a través de un servicio de Google Apps Script
+          a la cuenta de Google del propietario del sitio. El formulario no pide dirección de correo y el nombre es
+          opcional, así que tú decides si dices quién eres. Los mensajes solo se leen; nunca se venden ni se comparten.
+        </p>
+
+        <h2>Información que se recoge de los visitantes</h2>
+        <p>
+          Como la mayoría de los sitios web, el proveedor de alojamiento guarda registros estándar del servidor, como la
+          dirección IP, el tipo de navegador, la página de procedencia y la hora de la visita, para hacer funcionar el
+          sitio y protegerlo.
+        </p>
+        <p>
+          Este sitio usa{" "}
+          <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>{" "}
+          para ver el tráfico agregado, como qué páginas se visitan y con qué frecuencia. No usa cookies ni sigue a las
+          personas por otros sitios.
+        </p>
+        <p>
+          Este sitio también usa{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Analytics</a>
+          , que usa cookies para contar las visitas y ver cómo se usa el sitio. Puedes desactivarlo con el{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">complemento de inhabilitación</a> de Google.
+        </p>
+
+        <h2>Publicidad</h2>
+        <p>
+          Este sitio muestra anuncios de Google AdSense. Google, como proveedor externo, usa cookies para mostrar
+          anuncios basados en las visitas anteriores de cada persona a este y a otros sitios web. Puedes desactivar la
+          publicidad personalizada en la{" "}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">configuración de anuncios de Google</a>, o
+          desactivar en general las cookies de proveedores externos en{" "}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          Aparte de las cookies de analítica y publicidad descritas arriba, este sitio no crea cookies propias. Tu
+          navegador también puede guardar cookies de tu proveedor de alojamiento o CDN para funciones básicas.
+        </p>
+
+        <h2>Cambios en esta política</h2>
+        <p>Si alguna vez cambia lo que recoge este sitio, esta página se actualizará para reflejarlo.</p>
+      </div>
+    ),
+  },
+
+  "/terms": {
+    title: "Términos de Uso",
+    description:
+      "Las condiciones para usar los solitarios y juegos de cartas gratis de Zolitaire: uso personal, anuncios de terceros y ausencia de garantías.",
+    body: (
+      <div className="page">
+        <h1>Términos de uso</h1>
+        <p><em>Última actualización: noviembre de 2026</em></p>
+        <p>Al usar este sitio aceptas estos términos. Si no estás de acuerdo, te pedimos que no lo uses.</p>
+
+        <h2>Uso del sitio</h2>
+        <p>
+          Los juegos de este sitio se pueden usar gratis para jugar de forma personal y no comercial. No hay cuentas. Te
+          pedimos que no intentes interrumpir el sitio, sobrecargarlo con peticiones automáticas ni interferir en su
+          funcionamiento para otros visitantes.
+        </p>
+
+        <h2>Los juegos</h2>
+        <p>
+          El Solitario, el Spider, el FreeCell, la Pirámide, el Spades, Corazones y el Mahjong Solitario son juegos
+          tradicionales que comparten muchos sitios y aplicaciones. El código, los gráficos y los textos de este sitio
+          son obra original, salvo el material acreditado más abajo, y no se pueden copiar ni volver a publicar sin
+          permiso.
+        </p>
+
+        <h2>Créditos</h2>
+        <p>
+          Las caras de las cartas son de Vector Playing Cards, de Byron Knoll, publicadas en el dominio público. Los
+          avatares de los personajes de las mesas de cartas son del pack Spring Avatars de Flaticon. Consulta la página{" "}
+          <Link href={p("/about")}>Acerca de</Link>.
+        </p>
+
+        <h2>Tu progreso</h2>
+        <p>
+          Tus estadísticas y preferencias (como el reverso de las cartas) se guardan en tu propio navegador. Se pueden
+          perder si borras los datos del navegador o usas una ventana privada, y el sitio no puede recuperarlas.
+        </p>
+
+        <h2>Contenido de terceros</h2>
+        <p>
+          Este sitio muestra anuncios de Google AdSense. Ese contenido procede de Google y está sujeto a sus propias
+          condiciones y políticas. Los enlaces a otros sitios se ofrecen por comodidad; este sitio no es responsable de
+          su contenido.
+        </p>
+
+        <h2>Mensajes que envías</h2>
+        <p>
+          Si envías un mensaje con el <Link href={p("/about") + "#contact-form"}>formulario de contacto</Link>, no
+          incluyas nada ilegal ni nada que no quieras que se lea. Las sugerencias que envíes se pueden usar para mejorar
+          el sitio.
+        </p>
+
+        <h2>Sin garantía</h2>
+        <p>
+          El sitio se ofrece tal cual, sin garantías de ningún tipo. En la medida en que la ley lo permita, el
+          propietario del sitio no se hace responsable de ninguna pérdida derivada de su uso.
+        </p>
+
+        <h2>Cambios</h2>
+        <p>
+          Estos términos pueden actualizarse de vez en cuando. La fecha de arriba indica cuándo cambiaron por última vez,
+          y seguir usando el sitio supone aceptar la versión vigente. El tratamiento de los datos de los visitantes se
+          explica por separado en la <Link href={p("/privacy")}>política de privacidad</Link>.
+        </p>
+      </div>
+    ),
+  },
+};

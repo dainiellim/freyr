@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/i18n/locales";
+import { alternates, openGraph } from "@/i18n/locales";
 import Link from "next/link";
 import GamePage from "@/components/GamePage";
 import type { Faq } from "@/components/GamePage";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Spider Solitaire 4 Suits – Play Free Online",
   description: DESCRIPTION,
   alternates: alternates("en", "/spider-solitaire-4-suits"),
-  openGraph: { url: "/spider-solitaire-4-suits", title: "Spider Solitaire 4 Suits – Play Free Online", description: DESCRIPTION },
+  openGraph: openGraph("en", "/spider-solitaire-4-suits", { title: "Spider Solitaire 4 Suits – Play Free Online", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [
