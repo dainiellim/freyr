@@ -1,0 +1,22 @@
+{
+  "solitaire-layout": {
+    "width": 1096,
+    "height": 576
+  },
+  "solitaire-turn-3-waste": {
+    "width": 1096,
+    "height": 576
+  },
+  "spider-layout": {
+    "width": 1091,
+    "height": 404
+  },
+  "freecell-layout": {
+    "width": 1092,
+    "height": 663
+  },
+  "pyramid-layout": {
+    "width": 1096,
+    "height": 737
+  }
+}

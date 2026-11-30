@@ -1,0 +1,71 @@
+# Zolitaire (zolitaire.io)
+
+Free solitaire, game first. Every page opens on a full-screen table. The SEO article (how to play,
+strategy, difficulty, Turn 1 vs Turn 3, FAQ, more games) starts below the table, so you scroll to reach it.
+The layout follows solitaired.com, solitairex.io and solitairen.com.
+
+Independent of `../freya`: the card engine and the Klondike logic were copied in, not shared.
+
+## Stack
+
+A single Next.js 15 app with a static export (`out/`), plain CSS and no Turborepo, served by Cloudflare Workers static assets.
+
+```
+src/app/(en)/            English pages, one folder per keyword page: / (Turn 1), /solitaire-turn-3, /guides, /about…
+src/i18n/                languages: locales.ts (paths, hreflang), ui.ts (interface text), LocaleProvider
+src/components/GamePage  shared page layout: game, then article + FAQ (FAQPage JSON-LD) + more games
+src/components/GameTable full-screen table: title (h1), variant tabs, buttons, status, felt
+src/games/<game>/        logic.ts (pure rules, tested) + board component
+src/cards/               card engine (deck, drag, undo, sizing, sounds; card art paths in art.ts)
+src/lib/games.ts         list of game pages (ready / coming soon) for nav, footer, links, sitemap
+public/_redirects        /solitaire-draw-3 and /klondike-turn-3 → /solitaire-turn-3 (301)
+```
+
+## Run
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test
+npm run build    # → out/
+npx wrangler deploy
+npm run guides   # with dev running: re-take the labelled table pictures in public/guides
+```
+
+## Deploy (Cloudflare Workers Builds)
+
+`next build` writes plain HTML to `out/`; `wrangler.jsonc` serves it as Workers static assets.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
+| Build variable | `NEXT_PUBLIC_SITE_URL=https://zolitaire.io` (no trailing slash; canonical URLs, sitemap, structured data) |
+| Build variable | `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` (Google Analytics 4 measurement ID for zolitaire.io) |
+| Build variable (later) | `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_AD_SLOT_RAIL` (AdSense; ads render nothing until set) |
+
+Node comes from `.node-version`. Build variables apply to every branch, so Google Analytics only loads
+when `WORKERS_CI_BRANCH` is `main` (`src/components/GoogleAnalytics.tsx`). Also turn on Cloudflare Web
+Analytics in the Worker's settings; the privacy policy describes both.
+
+## Languages
+
+English, plus Spanish, Portuguese, German, French and Italian in progress (`src/i18n/`). Interface text is in
+`src/i18n/ui.ts`. A language goes live when it is added to `LIVE` in `src/i18n/locales.ts`; until then the
+language menu shows it as "coming soon". The how-to-play guides stay English only.
+
+## Adding a variant page
+
+1. Add `src/games/<game>/` (logic.ts + board).
+2. Add `src/app/<keyword-slug>/page.tsx` using `GamePage`, with its own title, description, article and FAQ.
+3. Set `ready: true` in `src/lib/games.ts`.
+
+## To do
+
+- [ ] **Character avatars:** the owner will download 8 avatars from Flaticon's Spring Avatars pack
+  (https://www.flaticon.com/packs/spring-avatars-12) as 512px PNGs. None are in use yet: all 8
+  characters keep their drawn portraits until then (one is ready at `public/characters/daniel.webp`,
+  not wired in). To add one: resize to a 192px WebP in `public/characters/`, then
+  set `image:` on that character in `src/components/Faces.tsx`. Add the pack author to the Flaticon
+  credit on the About page.

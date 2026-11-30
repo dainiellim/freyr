@@ -1,0 +1,9 @@
+// Cloudflare Workers static assets: serves the static export in out/. No Worker code.
+{
+  "name": "zolitaire",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "out",
+    "not_found_handling": "404-page"
+  }
+}

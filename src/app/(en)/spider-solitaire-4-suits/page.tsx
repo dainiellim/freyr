@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { alternates } from "@/i18n/locales";
+import Link from "next/link";
+import GamePage from "@/components/GamePage";
+import type { Faq } from "@/components/GamePage";
+import Spider from "@/games/spider/Spider";
+
+const DESCRIPTION =
+  "Play Spider Solitaire 4 Suits free online: the hardest Spider, with all four suits and two decks. Unlimited undo and hints, no download or sign-up.";
+
+export const metadata: Metadata = {
+  title: "Spider Solitaire 4 Suits – Play Free Online",
+  description: DESCRIPTION,
+  alternates: alternates("en", "/spider-solitaire-4-suits"),
+  openGraph: { url: "/spider-solitaire-4-suits", title: "Spider Solitaire 4 Suits – Play Free Online", description: DESCRIPTION },
+};
+
+const FAQ: Faq[] = [
+  {
+    q: "How hard is 4 suit Spider Solitaire?",
+    a: "It's the hardest common version of Spider. Most of the time the card that fits by rank is the wrong suit, so runs get blocked. Expert players win a fair share of games, but far from all of them.",
+  },
+  {
+    q: "Is every 4 suit Spider game winnable?",
+    a: "No. Some deals can't be won, though with unlimited undo many more can be won than you might expect.",
+  },
+  {
+    q: "What's the difference between 4 suit Spider and 1 suit?",
+    a: "Only the cards. 4 suit Spider uses two ordinary decks; 1 suit uses 104 spades. The rules are the same, but only single-suit runs move together and leave the table.",
+  },
+  {
+    q: "How many runs do I need to win?",
+    a: "Eight complete runs, two of each suit.",
+  },
+];
+
+export default function Page() {
+  return (
+    <GamePage path="/spider-solitaire-4-suits" name="Spider Solitaire 4 Suits" description={DESCRIPTION} faq={FAQ} game={<Spider suits={4} />}>
+      <h1>Spider Solitaire 4 Suits</h1>
+      <p className="lead">
+        The full challenge: two ordinary decks, all four suits, ten columns. Every move counts, and a win at 4 suit
+        Spider is something to be proud of.
+      </p>
+
+      <h2>How to play Spider Solitaire 4 Suits</h2>
+      <h3>Objective</h3>
+      <p>Build eight runs from King down to Ace, each in a single suit. Every complete run leaves the table.</p>
+      <h3>Setup</h3>
+      <p>
+        Two shuffled decks: 54 cards in ten columns with the top card face up, and 50 in the stock for five deals of ten.
+      </p>
+      <h3>Rules</h3>
+      <ul>
+        <li>Put any card on a card one rank higher, whatever its suit.</li>
+        <li>Pick up a run only if it&apos;s one suit and in order.</li>
+        <li>Any card or run can go into an empty column.</li>
+        <li>Deal from the stock when you&apos;re stuck; every column needs a card first.</li>
+        <li>A complete King-to-Ace run of one suit is removed automatically.</li>
+      </ul>
+
+      <h2>Tips for 4 suits</h2>
+      <ol>
+        <li><strong>Empty columns are everything.</strong> With four suits you&apos;ll need them to take mixed runs apart. Get one early and use it as a workspace.</li>
+        <li><strong>Prefer suit matches.</strong> When two cards fit, always choose the same suit.</li>
+        <li><strong>Don&apos;t deal too soon.</strong> Each deal buries your columns under ten new cards. Make every useful move first.</li>
+        <li><strong>Think a few moves ahead, then undo.</strong> Unlimited undo turns 4 suits from a guessing game into a puzzle.</li>
+      </ol>
+
+      <h2>Other Spider games</h2>
+      <p>
+        Want something gentler? Play <Link href="/spider-solitaire-2-suits">2 suits</Link> or the classic{" "}
+        <Link href="/spider-solitaire">1 suit Spider</Link>.
+      </p>
+    </GamePage>
+  );
+}

@@ -1,0 +1,881 @@
+@import "../cards/cards.css";
+
+:root {
+  --felt: #13704a;
+  --felt-dark: #0a4a30;
+  /* Grain for the felt: fine fractal noise, tiled. Drawn once by the browser, no download. */
+  --felt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bar: #0b2e1b;
+  --ink: #1d2320;
+  --muted: #5b655f;
+  --paper: #fbfaf6;
+  --line: #e2e0d8;
+  /* Ivory, like the card paper: the one accent on the felt. Brass is only for the logo. */
+  --accent: #f3ecd9;
+  --accent-rgb: 243,236,217;
+  --brass: #d4b46a;
+  --link: #0b6b3a;
+  --header-h: 44px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+a { color: var(--link); }
+button { font: inherit; }
+
+/* ---------- Site header: one slim bar, so the table gets the screen ---------- */
+.site-header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  background: var(--bar);
+  color: #fff;
+}
+.brand {
+  font-family: "Poppins", system-ui, sans-serif; /* the brand font, also on the card backs */
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.brand { display: inline-flex; align-items: center; gap: 7px; }
+.brand-mark { display: block; }
+.brand-name span { color: var(--brass); }
+.brand small { font-size: 11px; font-weight: 700; color: #9fc2ad; margin-left: 1px; letter-spacing: 0; }
+.site-nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.site-nav a {
+  font-family: "Poppins", system-ui, sans-serif; /* same bold face as the logo */
+  font-weight: 700;
+  color: #e6efe9;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a[aria-current="page"] { color: var(--brass); }
+
+/* ---------- The table: the whole first screen ---------- */
+.table-frame {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header-h));
+  min-height: 420px;
+  color: #fff;
+  /*
+   * Card-table felt, top layer first: the light from above (brighter in the middle, darker at
+   * the edges), grain, a fine diagonal weave like speed cloth, and the cloth's colour.
+   */
+  background:
+    radial-gradient(ellipse 75% 65% at 45% 40%, rgba(255,255,255,.10), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 45%, transparent 55%, rgba(0,0,0,.38)),
+    var(--felt-grain),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    var(--felt);
+  background-blend-mode: normal, normal, soft-light, normal, normal, normal;
+}
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 12px;
+  background: rgba(0,0,0,.22);
+  box-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.game-title { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.variant-tabs { display: flex; background: rgba(0,0,0,.25); border-radius: 8px; padding: 2px; }
+.variant-tabs a {
+  color: #cfe3d6; text-decoration: none; font-size: 13px; font-weight: 600;
+  padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+}
+.variant-tabs button { background: none; border: 0; cursor: pointer; }
+.variant-tabs button {
+  color: #cfe3d6; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+}
+.variant-tabs a[aria-current="page"], .variant-tabs button[aria-pressed="true"] { background: #fff; color: var(--felt-dark); }
+/* Positioning helpers the boards use. */
+.absolute { position: absolute; }
+.relative { position: relative; }
+.cursor-pointer { cursor: pointer; }
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 14px; font-weight: 600;
+  padding: 5px 11px; border-radius: 8px; cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn-primary { background: var(--accent); color: var(--felt-dark); border-color: transparent; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.btn-primary:hover:not(:disabled) { background: #fff; }
+/* Hint: an ivory outline, the colour of the glow it puts on the cards. */
+.btn-hint { border-color: rgba(var(--accent-rgb),.8); color: var(--accent); background: rgba(var(--accent-rgb),.08); }
+.btn-hint:hover:not(:disabled) { background: rgba(var(--accent-rgb),.2); }
+.btn .icon { font-size: 15px; line-height: 1; }
+.hud-end { margin-left: auto; display: flex; align-items: center; color: #d7e6dc; }
+.sound-toggle { display: inline-flex; padding: 3px; background: none; border: 0; color: inherit; cursor: pointer; }
+
+.game-main { position: relative; flex: 1; min-height: 0; display: flex; }
+/* The bottom padding is the strip the floating stats sit in; the board sizes itself to fit above it. */
+.game-felt { position: relative; flex: 1; min-width: 0; overflow: hidden; padding: 12px 16px 46px; }
+/* The strip under the table: (stats) (How to play ⌄). */
+.game-foot { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; z-index: 1400; display: flex; align-items: center; gap: 8px; }
+.game-stats {
+  display: flex; gap: 18px; padding: 6px 16px; border-radius: 999px;
+  background: rgba(0,0,0,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+  font-size: 13px; color: #cfe3d6; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.game-felt.no-stats { padding-bottom: 12px; }
+.game-stats b { color: #fff; font-weight: 700; margin-left: 3px; }
+/* The table sits on the left; the ad column takes the right (solitaired's layout). */
+.board { max-width: 1400px; }
+.ad-rail { display: none; }
+@media (min-width: 1100px) {
+  .ad-rail { display: block; flex: 0 0 316px; padding: 12px 16px 12px 0; }
+}
+.back-picker { max-width: 420px; }
+.back-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.back-choice { border: 3px solid transparent; border-radius: 9px; padding: 2px; background: none; cursor: pointer; }
+.back-choice img { display: block; width: 100%; height: auto; }
+.back-choice[aria-pressed="true"] { border-color: var(--felt); }
+.back-choice:hover { border-color: #ccc; }
+
+.notice {
+  position: absolute; left: 50%; bottom: 50px; translate: -50% 0; z-index: 1500;
+  background: rgba(0,0,0,.7); padding: 6px 14px; border-radius: 8px; font-size: 14px; margin: 0;
+}
+.overlay {
+  position: absolute; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(0,0,0,.4);
+}
+.overlay.see-through { background: rgba(0,0,0,.25); }
+.dialog {
+  position: relative; background: #fff; color: var(--ink);
+  border-radius: 14px; padding: 22px 26px; text-align: center; max-width: 360px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.dialog .btn { color: var(--ink); border-color: var(--line); background: #f3f2ee; }
+.dialog .btn-primary { background: var(--felt); color: #fff; }
+.dialog-title { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
+.dialog-close { position: absolute; top: 6px; right: 10px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+.dialog-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+
+/* The cue that there's more below the table. */
+/* "How to play ⌄": a pill beside the stats, styled like them. */
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(0,0,0,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+  color: #cfe3d6; font-size: 11.5px; text-decoration: none; white-space: nowrap;
+}
+.scroll-cue span[aria-hidden] { font-size: 13px; line-height: 1; translate: 0 -2px; }
+.game-foot .scroll-cue { opacity: .9; }
+@media (max-width: 600px) {
+  .scroll-cue .cue-text { display: none; }
+  .game-foot .scroll-cue { padding: 6px 11px; }
+  .game-stats { gap: 7px; padding: 6px 9px; font-size: 12px; }
+  .game-foot { gap: 6px; }
+}
+/* On the narrowest phones, a fifth counter (Mahjong's Undos) doesn't fit beside How to play. */
+@media (max-width: 420px) {
+  .game-stats span:nth-child(n + 5) { display: none; }
+}
+.scroll-cue.in-corner { position: absolute; right: 12px; bottom: 8px; z-index: 1450; }
+.scroll-cue:hover { color: #fff; background: rgba(0,0,0,.5); }
+
+.sol-waste-card { transition: left 260ms cubic-bezier(.25,.8,.35,1); }
+@keyframes hint-glow { to { box-shadow: 0 0 0 2px #fff, 0 0 24px 8px rgba(255,255,255,.5); } }
+/* The see-through copy of hinted cards that slides to where they go (showGhost in GameTable). */
+.hint-ghost { position: absolute; inset: 0; z-index: 1600; pointer-events: none; }
+.hint-ghost .fc-card { filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+@media (prefers-reduced-motion: reduce) { .sol-waste-card { transition: none; } }
+
+/* Phones: icons only, and the stats line drops under the buttons. */
+@media (max-width: 640px) {
+  .btn .label { display: none; }
+  .btn { padding: 6px 10px; }
+  .game-title { font-size: 15px; }
+  .game-felt { padding: 8px 4px 42px; }
+  /* Two rows: name, tabs and sound; then the buttons, icons only except New game. */
+  .hud-end { order: 1; }
+  .toolbar { order: 2; width: 100%; flex-wrap: nowrap; }
+  .btn-primary .label { display: none; }
+  .switch-label { display: none; }
+  .game-stats { gap: 12px; padding: 5px 12px; }
+}
+
+/* ---------- Below the fold: the article ---------- */
+.article { max-width: 780px; margin: 0 auto; padding: 40px 20px 56px; }
+.article h2 { font-size: 26px; line-height: 1.25; margin: 44px 0 12px; letter-spacing: -0.01em; }
+.article h1 { font-size: 32px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.015em; }
+.article h2:first-child { margin-top: 0; }
+.article h3 { font-size: 19px; margin: 26px 0 8px; }
+.article p, .article li { font-size: 17px; }
+.article ul, .article ol { padding-left: 22px; }
+.article li { margin: 4px 0; }
+.lead { font-size: 19px !important; color: var(--muted); }
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; margin: 12px 0; }
+.compare th, .compare td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.compare th { background: #f1efe8; }
+
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.faq summary { cursor: pointer; font-weight: 650; font-size: 17px; }
+.faq details p { margin: 8px 0 0; }
+
+.game-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.game-links li { margin: 0; }
+.game-links a, .game-links .soon {
+  display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; text-decoration: none; color: var(--ink);
+}
+.game-links a:hover { border-color: var(--link); }
+.game-links strong { display: block; font-size: 16px; }
+.game-links span { display: block; font-size: 14px; color: var(--muted); }
+.game-links .soon { opacity: .6; }
+
+/* ---------- Footer ---------- */
+/* Footer: centred rows of links. */
+.site-footer { border-top: 1px solid var(--line); background: #f1efe8; padding: 28px 20px 24px; font-size: 14px; color: var(--muted); text-align: center; }
+.site-footer nav { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+.site-footer nav a { color: var(--ink); text-decoration: none; padding: 3px 0; }
+.site-footer nav a:hover { color: var(--link); text-decoration: underline; }
+.footer-games { font-weight: 600; }
+.footer-site { margin-top: 10px !important; padding-top: 10px; border-top: 1px solid var(--line); max-width: 520px !important; }
+.footer-site a { color: var(--muted) !important; }
+.footer-copy { margin: 14px 0 0; font-size: 13px; }
+
+.page { max-width: 780px; margin: 0 auto; padding: 40px 20px 60px; }
+.page h1 { font-size: 32px; margin-top: 0; }
+.back-logo { display: flex; justify-content: center; margin-top: 14px; }
+
+/* An on/off switch (LogoSwitch). Light text for the game bar; .on-light for white dialogs. */
+.switch {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  color: #fff; font-size: 14px; font-weight: 600;
+}
+.switch-track {
+  position: relative; width: 34px; height: 20px; border-radius: 999px;
+  background: rgba(255,255,255,.25); transition: background .15s;
+}
+.switch-thumb {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: translate .15s;
+}
+.switch[aria-checked="true"] .switch-track { background: rgba(var(--accent-rgb),.9); }
+.switch[aria-checked="true"] .switch-thumb { background: var(--felt-dark); }
+.switch[aria-checked="true"] .switch-thumb { translate: 14px 0; }
+.switch.on-light { color: var(--ink); font-size: 15px; }
+.switch.on-light .switch-track { background: #cfcdc4; }
+.switch.on-light[aria-checked="true"] .switch-track { background: var(--felt); }
+@media (prefers-reduced-motion: reduce) { .switch-track, .switch-thumb { transition: none; } }
+
+/* Labelled table pictures in the guides (GuideFigure). */
+.guide-figure { margin: 18px 0 22px; }
+.guide-figure img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.18); background: var(--felt); }
+.guide-figure figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+/* Phones: the bold menu needs the room, so the logo shrinks to its icon. */
+@media (max-width: 480px) {
+  .brand-name { display: none; }
+  .site-nav { gap: 0; }
+  .site-nav a { font-size: 14px; padding: 5px 8px; }
+  .nav-rest { display: none; } /* "Spider Solitaire" → "Spider" */
+}
+@media (max-width: 420px) {
+  .site-header { gap: 8px; padding: 0 8px; }
+  .site-nav a { font-size: 12.5px; padding: 5px 5px; letter-spacing: -0.01em; }
+}
+@media (max-width: 400px) {
+  .nav-rest-xs { display: none; } /* "All games" → "All" on the smallest phones */
+}
+
+/* All games page: plain bulleted links in columns, one per group. */
+.page-wide { max-width: 1100px; }
+.page .lede { color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid rgba(0,0,0,.1); }
+.game-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 40px; }
+.game-columns h2 { font-size: 18px; margin: 18px 0 8px; }
+.game-columns ul { margin: 0; padding-left: 22px; }
+.game-columns li { margin: 0 0 6px; }
+.game-columns a { color: #1a6fd1; text-decoration: none; }
+.game-columns a:hover { text-decoration: underline; }
+
+/* ---------- Mahjong: a pile of ivory tiles, each placed by the board ---------- */
+.ms-room { width: 100%; }
+.ms-board { position: relative; margin: 0 auto; max-width: 100%; }
+.ms-tile {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 12%;
+  background: transparent;
+  /* A solid side on each tile, and a deeper shadow on higher layers, so the pile reads in 3D. */
+  box-shadow:
+    1px 1px 0 #d6cfb7,
+    2px 2px 0 #bdb498,
+    3px 3px 0 #958c70,
+    calc(4px + var(--ms-z) * 1.5px) calc(5px + var(--ms-z) * 2px) calc(3px + var(--ms-z) * 2px) rgb(0 0 0 / 0.5);
+  cursor: default;
+  touch-action: manipulation;
+}
+/* A thin line round each tile, so white tiles don't blend into each other. */
+.ms-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.22); pointer-events: none; }
+/* Tiles that can't be taken are dimmed a touch, so the free ones stand out. */
+.ms-blocked .mj-tile { filter: brightness(.9) saturate(.85); }
+.ms-free { cursor: pointer; }
+@media (hover: hover) {
+  .ms-free:hover:not(.ms-picked) { outline: 2px solid var(--accent); outline-offset: -1px; z-index: 5; }
+}
+.ms-free:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ms-picked { outline: 3px solid var(--accent); outline-offset: -1px; z-index: 5; translate: 0 -3px; }
+.ms-dealing .ms-tile { animation: ms-drop 0.3s ease-out var(--ms-delay) both; }
+.ms-gone { position: absolute; pointer-events: none; z-index: 6; animation: ms-gone 0.24s ease-in both; }
+@keyframes ms-drop { from { opacity: 0; transform: translateY(-26px) scale(1.08); } }
+@keyframes ms-gone { to { opacity: 0; transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) {
+  .ms-dealing .ms-tile { animation: none; }
+  .ms-gone { display: none; }
+}
+.mj-tile { position: relative; display: block; width: var(--tw); aspect-ratio: 3 / 4; }
+.mj-tile img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The face art fills its image, so it's drawn at 80% to leave a margin inside the tile. */
+.mj-tile img + img { inset: 10%; width: 80%; height: 80%; }
+/* The white dragon's face is blank in this set: a blue frame tells it apart. */
+.mj-white-dragon::after { content: ""; position: absolute; inset: 24%; border: max(1px, calc(var(--tw) * 0.05)) solid #1c3f9e; border-radius: 6%; }
+
+/* ---------- Trick games (Spades, Hearts): four seats round the table, from freya ---------- */
+/*
+ * Hearts, Spades and Euchre: you at the bottom, the computers left, across and right,
+ * the trick in the middle and the scores along the top.
+ */
+.tt-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "bar  bar    bar  "
+    ".    top    .    "
+    "left middle right"
+    "msg  msg    msg  "
+    "you  you    you  ";
+  gap: 0.4rem;
+  padding: 0.5rem;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .tt-table {
+    grid-template-areas:
+      "bar  bar    bar  "
+      ".    top    .    "
+      "left middle right"
+      "left msg    right"
+      "you  you    you  ";
+  }
+}
+@media (max-height: 500px) {
+  .tt-table {
+    gap: 0.2rem;
+    padding: 0.25rem;
+  }
+  .tt-seat {
+    padding: 2px 4px 3px;
+  }
+}
+.tt-bar {
+  grid-area: bar;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  color: #f4ecd0;
+  background: rgb(0 0 0 / 0.22);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.tt-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.tt-scores .tt-mine strong {
+  color: #f5d34a;
+}
+.tt-note {
+  color: #d6e8d0;
+}
+.tt-sheet-button {
+  margin-left: auto;
+  padding: 3px 12px;
+  font: 700 13px "Poppins", system-ui, sans-serif;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid rgba(var(--accent-rgb), .45);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tt-sheet-button:hover { background: rgba(var(--accent-rgb), .12); }
+.tt-bottom {
+  grid-area: you;
+}
+.tt-left {
+  grid-area: left;
+}
+.tt-top {
+  grid-area: top;
+}
+.tt-right {
+  grid-area: right;
+}
+.tt-seat {
+  min-width: 0;
+  padding: 4px 6px 6px;
+}
+/* Whose turn it is: their name in brass with a pulsing dot, no box round the seat. */
+.tt-seat.is-turn .tt-name strong { color: var(--brass); }
+.tt-seat.is-turn .tt-name::after {
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 0 rgba(212,180,106,.7);
+  animation: tt-turn 1.2s ease-out infinite;
+}
+@keyframes tt-turn { to { box-shadow: 0 0 0 7px rgba(212,180,106,0); } }
+@media (prefers-reduced-motion: reduce) { .tt-seat.is-turn .tt-name::after { animation: none; } }
+.tt-seat.is-out {
+  opacity: 0.6;
+}
+/* Phones: side players' face, name and status stack up, to leave the middle for the trick. */
+@media (max-width: 639px) {
+  .tt-left .tt-name,
+  .tt-right .tt-name {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.7rem;
+  }
+  .tt-left .tt-who,
+  .tt-right .tt-who {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .tt-left .tt-dot,
+  .tt-right .tt-dot {
+    display: none;
+  }
+}
+.tt-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: #f4ecd0;
+  white-space: nowrap;
+}
+.tt-part {
+  white-space: nowrap;
+  color: #e3efdc;
+}
+.tt-fan {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+/* Very small phones: another player's hand is one card back with its count (TrickTable's TINY). */
+.tt-fan.is-stacked {
+  position: relative;
+  width: fit-content;
+}
+.tt-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  z-index: 5;
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 2px solid var(--brass);
+  border-radius: 999px;
+  background: var(--bar);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) and (max-height: 619px) and (orientation: portrait) {
+  .tt-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .tt-scores {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .tt-note {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.tt-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  transition: translate 0.12s;
+}
+.tt-card:disabled {
+  cursor: default;
+}
+@media (hover: hover) {
+  .tt-card:not(:disabled):hover {
+    translate: 0 -10px;
+  }
+}
+.tt-card:focus-visible {
+  outline: 3px solid #f5d34a;
+  outline-offset: 1px;
+}
+/* Your cards that can't be played right now. */
+.fc-card.tt-dim {
+  filter: brightness(0.62);
+}
+/* Cards picked to pass, lifted out of the hand. */
+.tt-picked .tt-card,
+.tt-picked .tt-card:hover {
+  translate: 0 -16px;
+}
+.tt-picked .fc-card {
+  outline: 3px solid #f5d34a;
+  outline-offset: 1px;
+}
+/* Cards just passed to you. */
+.fc-card.tt-fresh {
+  outline: 3px solid #f5d34a;
+  outline-offset: 1px;
+}
+.tt-middle {
+  grid-area: middle;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  align-self: stretch;
+}
+.tt-trick {
+  position: relative;
+  flex-shrink: 0;
+}
+.tt-kitty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.tt-message {
+  grid-area: msg;
+  align-self: end;
+  min-width: 0;
+  min-height: 2.6em;
+  line-height: 1.3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+}
+/* Passing, bidding and each hand's result, over the middle of the table. */
+.tt-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1500;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 10px 12px;
+  text-align: center;
+  /* The game bar's colour: the felt darkened, with ivory text. */
+  color: #e9f1ec;
+  background: #0f5739;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+/* Phones held sideways: a wider, flatter panel, which covers the message (it says the same thing). */
+@media (max-height: 500px) {
+  .tt-panel {
+    max-width: min(560px, calc(100vw - 24px));
+    padding: 6px 10px;
+  }
+  .tt-panel .tt-bids {
+    grid-template-columns: repeat(14, 1fr);
+  }
+  .tt-table.has-panel .tt-message {
+    visibility: hidden;
+  }
+}
+.tt-upcard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.tt-panel-title {
+  margin-bottom: 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+.tt-note-line {
+  margin: 4px 0;
+  font-size: 0.8rem;
+}
+.tt-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tt-bids {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.tt-bids .btn {
+  min-width: 34px;
+  padding: 4px 0;
+}
+.tt-go {
+  min-height: 32px;
+  margin-top: 6px;
+  font-weight: bold;
+}
+.tt-alone {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+.tt-red {
+  color: #c0161b;
+}
+.tt-black {
+  color: #111;
+}
+.tt-result {
+  margin: 4px auto;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tt-result th,
+.tt-result td {
+  padding: 1px 8px;
+  text-align: right;
+}
+.tt-result th[scope="row"] {
+  text-align: left;
+}
+.tt-result thead th {
+  font-size: 0.75rem;
+  border-bottom: 1px solid #c8c2b0;
+}
+.tt-result .tt-mine {
+  font-weight: bold;
+}
+
+/* A fresh deal: cards fly to each seat in turn. */
+/* One card in the air at a time: the flight lasts one deal step (DEAL_STEP in TrickTable). */
+.tt-dealt {
+  animation: tt-deal 150ms ease-out backwards;
+  animation-delay: var(--delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-dealt {
+    animation: none;
+  }
+}
+
+/* Narrow enough that the side players sit close round the middle, as at a real table. */
+.tt-table { max-width: 840px; margin: 0 auto; width: 100%; }
+/* Hidden until its turn, then it appears on the deck (no fade) and slides to the hand. */
+@keyframes tt-deal { 0% { opacity: 0; translate: var(--from); } 0.1% { opacity: 1; translate: var(--from); } }
+.min-h-0 { min-height: 0; }
+.min-w-0 { min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The hand-by-hand scores, over the table. */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+.tt-sheet { background: #fffdf6; color: var(--ink); border-radius: 14px; padding: 18px 20px; min-width: 280px; max-width: 92vw; max-height: 85svh; overflow: auto; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.sheet-title { margin: 0 0 10px; text-align: center; font-family: "Poppins", system-ui, sans-serif; font-weight: 700; font-size: 1.1rem; }
+.tt-sheet-table { width: 100%; border-collapse: collapse; }
+.tt-sheet-table th, .tt-sheet-table td { padding: 4px 10px; text-align: right; border-bottom: 1px solid rgba(0,0,0,.08); }
+.tt-sheet-table th:first-child { text-align: left; }
+.sheet-cancel { display: block; width: 100%; min-height: 44px; margin-top: 12px; font: inherit; border-radius: 8px; background: transparent; border: 1px solid #8a8574; cursor: pointer; }
+/* Spades and Hearts join the menu where there's room for seven links. */
+@media (max-width: 1023px) { .site-nav .nav-wide { display: none; } }
+
+/* Language picker (footer). */
+.lang { position: relative; }
+.lang-button { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.lang-flag { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.lang-caret { font-size: 11px; color: var(--muted); }
+.lang-list { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 50; min-width: 160px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.lang-list a { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.lang-list a:hover, .lang-list [aria-selected="true"] a { background: #f1efe8; }
+/* Buttons on the trick table's panel (bids, Pass, Next hand): the game bar's buttons; the main one ivory, like New game. */
+.tt-panel .btn { justify-content: center; }
+.tt-panel .tt-go { background: var(--accent); color: var(--felt-dark); border-color: transparent; padding-inline: 16px; }
+.tt-panel .tt-go:hover:not(:disabled) { background: #fff; }
+.tt-panel-title { font-family: "Poppins", system-ui, sans-serif; color: #fff; }
+.tt-panel .tt-note-line { color: #cfe3d6; }
+.tt-panel .tt-result th, .tt-panel .tt-result td { color: inherit; border-color: rgba(255,255,255,.14); }
+.tt-panel .tt-result .tt-mine { color: var(--accent); }
+/* The deck in the middle of the trick table while a hand is dealt. */
+.tt-deck { position: absolute; z-index: 0; }
+.tt-deck .fc-card { position: absolute; }
+.tt-dealt { position: relative; z-index: 2; }
+
+/* Characters dialog (card tables). */
+.char-picker { max-width: min(560px, calc(100vw - 24px)); }
+.char-row { margin-top: 12px; }
+.char-seat { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.char-seat strong { color: var(--ink); }
+.char-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+@media (max-width: 520px) { .char-grid { grid-template-columns: repeat(4, 1fr); } }
+.char-choice { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; font: 600 11px system-ui, sans-serif; color: var(--ink); }
+.char-choice:hover { background: #f1ead6; }
+.char-choice[aria-checked="true"] { border-color: var(--brass); background: #f6efdc; }
+.char-done { margin: 16px auto 0; display: flex; }
+
+/* Guides (/guides/how-to-play-…). */
+.crumbs { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { color: inherit; }
+.byline { font-size: 14px !important; color: var(--muted); margin: -6px 0 18px; }
+.guide-play { margin: 18px 0 8px; }
+.guide-play .btn { display: inline-flex; padding: 10px 18px; font-size: 16px; text-decoration: none; background: var(--felt); color: #fff; }
+.guide-play .btn:hover:not(:disabled) { background: var(--felt-dark); }
+.guide-link { margin: 28px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 8px; background: #faf8f1; }
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+.guide-list a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: inherit; }
+.guide-list a:hover { border-color: var(--link); }
+.guide-list strong { display: block; font-size: 18px; color: var(--link); }
+.guide-list span { color: var(--muted); font-size: 15px; }
+.lang-list .lang-soon { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; color: var(--muted); cursor: default; }
+.lang-list .lang-soon .lang-flag { opacity: .85; }
+
+/* The language picker in the header (top right): light on the dark bar, opening downwards. */
+.lang-header { flex: 0 0 auto; }
+.lang-header .lang-button { color: #e9f1ec; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); font-size: 14px; font-weight: 600; padding: 5px 9px; }
+.lang-header .lang-button:hover { background: rgba(255,255,255,.16); }
+.lang-header .lang-caret { color: #9fc2ad; }
+.lang-header .lang-list { top: calc(100% + 8px); bottom: auto; z-index: 3000; font-size: 15px; }
+/* Just the flag on the button; the open list has flags and names. */
+.lang-header .lang-label { display: none; }
+@media (max-width: 600px) {
+  .site-header { gap: 8px; }
+  .lang-header .lang-caret { display: none; }
+  .lang-header .lang-button { padding: 5px 6px; gap: 0; }
+}
+/* Room for the language flag in the header. */
+@media (max-width: 900px) { .nav-rest { display: none; } }
+@media (max-width: 480px) {
+  .nav-rest-xs { display: none; }
+  .site-nav a { font-size: 13px; padding: 5px 6px; }
+}
+@media (max-width: 380px) {
+  .site-nav a { font-size: 12px; padding: 5px 4px; }
+  .site-header { gap: 6px; padding: 0 6px; }
+}
+@media (max-width: 700px) { .brand-name { display: none; } }
+@media (max-width: 420px) { .site-nav a { font-size: 12.5px; padding: 5px 4px; } }
+@media (max-width: 370px) { .site-nav a { font-size: 11.5px; padding: 5px 3px; } }
+
+/* About: about on the left, contact on the right; one column on phones (as on justplaycards.net). */
+.about-columns { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 860px) { .about-columns { grid-template-columns: 1fr 1fr; } }
+.about-columns h2:first-child, .about-contact-title { margin-top: 0; }
+.about-columns address { font-style: normal; line-height: 1.6; }
+.contact-box { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.contact-form label { display: flex; flex-direction: column; gap: 5px; font-weight: 700; }
+.contact-form small { font-weight: 400; color: var(--muted); }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fffef9; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+.contact-send { align-self: flex-start; padding: 9px 20px; background: var(--felt); color: #fff; }
+.contact-send:hover:not(:disabled) { background: var(--felt-dark); }
+.contact-error { color: #9b1c1c; font-weight: 700; margin: 0; }
+.contact-done { text-align: center; }
+
+/* Header banner for the other game sites, between All Games and the language flag. */
+/* A fixed-size slot: banners differ in width, so the menu beside it must never move when one
+   changes (or when its font loads). Each banner fills the slot exactly. */
+.header-promo { flex: 0 0 300px; width: 300px; height: 34px; display: flex; contain: layout paint; }
+@media (max-width: 1439px) { .header-promo { flex-basis: 236px; width: 236px; } }
+.promo {
+  display: flex; align-items: center; gap: 9px; width: 100%; height: 100%; box-sizing: border-box; min-width: 0;
+  padding: 4px 5px 4px 5px; border-radius: 8px; text-decoration: none;
+  background: var(--p-bg); color: var(--p-text); box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  font-family: var(--p-font, system-ui, sans-serif);
+  animation: promo-in .35s ease-out;
+  transition: opacity .35s ease-in, translate .35s ease-in, filter .15s;
+}
+.promo:hover { filter: brightness(1.06); }
+.promo.is-leaving { opacity: 0; translate: 0 -4px; }
+.promo-badge { flex: 0 0 auto; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; border-radius: 5px; font-weight: 800; font-size: 11px; letter-spacing: -.02em; background: var(--p-badge); color: var(--p-badge-text); }
+.promo-text { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.promo-text strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.promo-text span { font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.promo-go { flex: 0 0 auto; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 700; background: var(--p-button); color: var(--p-button-text); }
+/* The sites' own colours and fonts (from the shared more-games banners). Each font only
+   downloads when its banner is on show. Open Font License (Rubik's is in public/fonts/promo). */
+@font-face { font-family: "Promo Rubik"; font-weight: 400 800; font-display: swap; src: url("/fonts/promo/rubik-latin.woff2") format("woff2"); }
+@font-face { font-family: "Promo Press Start"; font-display: swap; src: url("/fonts/promo/press-start-2p-latin.woff2") format("woff2"); }
+@font-face { font-family: "Promo VT323"; font-display: swap; src: url("/fonts/promo/vt323-latin.woff2") format("woff2"); }
+.promo-tiles { --p-bg: #faf8ef; --p-text: #776e65; --p-badge: #edc22e; --p-badge-text: #f9f6f2; --p-button: #8f7a66; --p-button-text: #f9f6f2; --p-font: "Promo Rubik", "Helvetica Neue", Arial, sans-serif; }
+.promo-tiles .promo-badge { border-radius: 4px; font-size: 10px; }
+/* Snake: green retro, an LCD screen with pixel type. */
+.promo-snake { --p-bg: #a6c865; --p-text: #1b2a0e; --p-badge: #b4d477; --p-badge-text: #1b2a0e; --p-button: #1b2a0e; --p-button-text: #a6c865; --p-font: "Promo VT323", ui-monospace, monospace; border: 2px solid #1b2a0e; border-radius: 4px; box-shadow: inset 0 0 0 2px #b4d477; }
+.promo-snake .promo-badge { border: 2px solid #1b2a0e; border-radius: 2px; padding: 0 2px; }
+.promo-snake .promo-text strong { font-family: "Promo Press Start", ui-monospace, monospace; font-size: 9.5px; font-weight: 400; letter-spacing: .02em; margin-bottom: 3px; text-transform: uppercase; }
+.promo-snake .promo-text span { font-size: 15px; opacity: 1; line-height: .9; }
+.promo-snake .promo-go { font-family: "Promo Press Start", ui-monospace, monospace; font-size: 8.5px; font-weight: 400; border-radius: 2px; padding: 6px 8px; }
+/* PlayWords: its name in letter tiles. */
+.promo-playwords { --p-bg: #eef2f7; --p-text: #363e52; --p-button: #3d6fc4; --p-button-text: #fff; --p-font: "Promo Rubik", "Helvetica Neue", Arial, sans-serif; padding-left: 8px; }
+.pw-tiles { display: flex; gap: 2px; margin-bottom: 2px; }
+.pw-tiles i { display: grid; place-items: center; width: 15px; height: 16px; border-radius: 3px; font-style: normal; font-size: 10.5px; font-weight: 700; color: #fff; }
+.pw-tiles .pw-play { background: #3d6fc4; }
+.pw-tiles .pw-words { background: #4f9a3f; }
+.promo-cards { --p-bg: radial-gradient(ellipse at 50% 20%, #2f7a3a 0%, #1f5a29 100%); --p-text: #f3ead2; --p-badge: #fffef8; --p-badge-text: #111; --p-button: #fffdf5; --p-button-text: #1e4d2b; --p-font: Verdana, Tahoma, sans-serif; }
+.promo-cards { border: 1px solid #c9a227; }
+.promo-cards .promo-text strong { font-family: Georgia, "Times New Roman", serif; }
+@keyframes promo-in { from { opacity: 0; translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .promo { animation: none; transition: none; } }
+@media (max-width: 1439px) { .promo-text span { display: none; } }
+/* Only where the header has room for it beside all the games. */
+@media (max-width: 1279px) { .header-promo { display: none; } }
