@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { formatTime, playSound, playSoundOnArrival, preloadCardImages } from "@/cards";
+import { formatTime, playSound, playSoundOnArrival } from "@/cards";
 import type { Stats } from "@/lib/usePref";
 import type { Hint } from "@/games/hint";
 import SoundToggle from "./SoundToggle";
@@ -134,7 +134,6 @@ export default function GameTable({
   const restart = () => { playSound("deal"); onRestart(); };
 
   useEffect(() => { if (moves === 0) playSoundOnArrival("deal"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(preloadCardImages, []);
 
   // Keep the address clean: drop a ?deal= left in a link, once it has been read.
   useEffect(() => {

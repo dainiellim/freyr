@@ -879,3 +879,9 @@ button { font: inherit; }
 @media (max-width: 1439px) { .promo-text span { display: none; } }
 /* Only where the header has room for it beside all the games. */
 @media (max-width: 1279px) { .header-promo { display: none; } }
+
+/* While a game's pictures load (AssetGate): the empty felt, with a quiet note that only appears if
+   loading takes more than a moment, so a cached visit never flashes it. */
+.table-loading { display: grid; place-items: center; }
+.loading-cue { margin: 0; color: rgba(243, 236, 217, .75); font-size: 15px; letter-spacing: .02em; opacity: 0; animation: loading-cue .3s ease-out .4s forwards; }
+@keyframes loading-cue { to { opacity: 1; } }
