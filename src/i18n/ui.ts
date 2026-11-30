@@ -103,6 +103,7 @@ const en = {
   } as Record<string, Figure>,
   table: {
     game: (title: string) => `${title} game`,
+    loading: "Shuffling the deck…", loadingTiles: "Shuffling the tiles…",
     newGame: "New game", restart: "Restart", undo: "Undo", hint: "Hint", cardBack: "Card back", characters: "Characters",
     logo: "Logo", logoShow: "Show the logo on the card backs", logoHide: "Hide the logo on the card backs",
     soundOn: "Turn sound on", soundOff: "Turn sound off",
@@ -294,6 +295,7 @@ const es: Ui = {
   },
   table: {
     game: (title) => `Partida de ${title}`,
+    loading: "Barajando las cartas…", loadingTiles: "Mezclando las fichas…",
     newGame: "Nueva partida", restart: "Reiniciar", undo: "Deshacer", hint: "Pista", cardBack: "Reverso", characters: "Personajes",
     logo: "Logo", logoShow: "Mostrar el logo en el reverso de las cartas", logoHide: "Ocultar el logo en el reverso de las cartas",
     soundOn: "Activar el sonido", soundOff: "Desactivar el sonido",
@@ -478,6 +480,7 @@ const pt: Ui = {
   },
   table: {
     game: (title) => `Jogo de ${title}`,
+    loading: "Embaralhando as cartas…", loadingTiles: "Embaralhando as peças…",
     newGame: "Novo jogo", restart: "Reiniciar", undo: "Desfazer", hint: "Dica", cardBack: "Verso", characters: "Personagens",
     logo: "Logo", logoShow: "Mostrar o logo no verso das cartas", logoHide: "Esconder o logo no verso das cartas",
     soundOn: "Ligar o som", soundOff: "Desligar o som",
@@ -662,6 +665,7 @@ const de: Ui = {
   },
   table: {
     game: (title) => `${title}-Spiel`,
+    loading: "Die Karten werden gemischt…", loadingTiles: "Die Steine werden gemischt…",
     newGame: "Neues Spiel", restart: "Neu starten", undo: "Rückgängig", hint: "Tipp", cardBack: "Rückseite", characters: "Mitspieler",
     logo: "Logo", logoShow: "Logo auf den Kartenrückseiten zeigen", logoHide: "Logo auf den Kartenrückseiten ausblenden",
     soundOn: "Ton einschalten", soundOff: "Ton ausschalten",
@@ -846,6 +850,7 @@ const fr: Ui = {
   },
   table: {
     game: (title) => `Partie de ${title}`,
+    loading: "Mélange des cartes…", loadingTiles: "Mélange des tuiles…",
     newGame: "Nouvelle partie", restart: "Recommencer", undo: "Annuler", hint: "Indice", cardBack: "Dos des cartes", characters: "Personnages",
     logo: "Logo", logoShow: "Afficher le logo au dos des cartes", logoHide: "Masquer le logo au dos des cartes",
     soundOn: "Activer le son", soundOff: "Couper le son",
@@ -1030,6 +1035,7 @@ const it: Ui = {
   },
   table: {
     game: (title) => `Partita a ${title}`,
+    loading: "Mescolo le carte…", loadingTiles: "Mescolo le tessere…",
     newGame: "Nuova partita", restart: "Ricomincia", undo: "Annulla", hint: "Suggerimento", cardBack: "Dorso", characters: "Personaggi",
     logo: "Logo", logoShow: "Mostra il logo sul dorso delle carte", logoHide: "Nascondi il logo sul dorso delle carte",
     soundOn: "Attiva l'audio", soundOff: "Disattiva l'audio",

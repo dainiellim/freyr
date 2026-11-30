@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import ClientOnly from "./ClientOnly";
+import AssetGate from "./AssetGate";
 import JsonLd from "./JsonLd";
 import { GAMES, GUIDE_PAGES } from "@/lib/games";
 import { SITE, abs } from "@/lib/site";
@@ -42,8 +42,17 @@ export default function GamePage({
   const guide = GUIDE_PAGES.find((g) => g.path === entry?.guide);
   return (
     <>
-      {/* A felt-coloured placeholder the size of the table, so nothing jumps when the game mounts. */}
-      <ClientOnly fallback={<section className="table-frame" aria-hidden />}>{game}</ClientOnly>
+      {/* The game starts once its pictures have loaded. Until then, a felt-coloured placeholder the size of the table, so nothing jumps. */}
+      <AssetGate
+        tiles={path === "/mahjong"}
+        fallback={
+          <section className="table-frame table-loading">
+            <p className="loading-cue" role="status">{path === "/mahjong" ? ui.table.loadingTiles : ui.table.loading}</p>
+          </section>
+        }
+      >
+        {game}
+      </AssetGate>
 
       <article className="article" id="how-to-play">
         {children}
