@@ -880,6 +880,13 @@ button { font: inherit; }
 /* Only where the header has room for it beside all the games. */
 @media (max-width: 1279px) { .header-promo { display: none; } }
 
+/* Solitaire's placeholder table (SolitaireSkeleton): a slow wave of light crosses the outlines from
+   left to right until the cards are dealt, a quiet sign that the game is on its way. Each column
+   starts a little after the one before (--col). Colour only, so nothing moves. */
+.table-skeleton .fc-slot { animation: skeleton-pulse 1.8s ease-in-out infinite; animation-delay: calc(var(--col, 0) * 0.15s); }
+@keyframes skeleton-pulse { 50% { background-color: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .42); } }
+@media (prefers-reduced-motion: reduce) { .table-skeleton .fc-slot { animation: none; } }
+
 /* While a game's pictures load (AssetGate): the empty felt, with a quiet note that only appears if
    loading takes more than a moment, so a cached visit never flashes it. */
 .table-loading { display: grid; place-items: center; }

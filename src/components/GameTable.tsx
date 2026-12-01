@@ -241,7 +241,7 @@ export default function GameTable({
   );
 }
 
-function Btn({ icon, label, ...rest }: { icon: ReactNode; label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function Btn({ icon, label, ...rest }: { icon: ReactNode; label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" className="btn" aria-label={label} title={label} {...rest}>
       <span className="icon" aria-hidden>{icon}</span><span className="label">{label}</span>
@@ -262,7 +262,7 @@ function PeopleIcon() {
   );
 }
 
-function BulbIcon() {
+export function BulbIcon() {
   return (
     <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5.5 11.5h5M6.3 14h3.4M8 1.8a4.4 4.4 0 0 0-2.6 8c.4.3.6.8.6 1.2v.5h4V11c0-.4.2-.9.6-1.2A4.4 4.4 0 0 0 8 1.8Z" />

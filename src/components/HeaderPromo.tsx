@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { withRef } from "@/lib/ref";
+import { onGameReady } from "@/lib/gameReady";
 import { useUi } from "@/i18n/LocaleProvider";
 
 /**
  * A small banner in the header, between the logo and the games, for the owner's other game
  * sites. One at a time, changing every 20 to 30 seconds. Hidden where the header has no room.
+ *
+ * It waits until the page's game has loaded its pictures (or, on a page with no game, until the
+ * page has loaded), so it and its fonts never compete with the cards. Its space in the header is
+ * kept from the start, so nothing moves when it appears.
  */
 /**
  * Each banner is drawn in its own site's colours, the same as the shared "more games" banners
@@ -30,6 +35,31 @@ export default function HeaderPromo() {
   const ui = useUi();
   const [i, setI] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    let idle = 0;
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const show = () => {
+      // Once the browser has a quiet moment, so it doesn't land in the middle of the deal.
+      // (Safari has no requestIdleCallback: a short timeout there.)
+      idle = hasIdle ? requestIdleCallback(() => setShown(true), { timeout: 1500 }) : window.setTimeout(() => setShown(true), 300);
+    };
+    const cancelIdle = () => (hasIdle ? cancelIdleCallback(idle) : window.clearTimeout(idle));
+    if (document.querySelector(".table-frame")) {
+      const cancel = onGameReady(show);
+      return () => {
+        cancel();
+        cancelIdle();
+      };
+    }
+    if (document.readyState === "complete") show();
+    else window.addEventListener("load", show, { once: true });
+    return () => {
+      window.removeEventListener("load", show);
+      cancelIdle();
+    };
+  }, []);
 
   useEffect(() => {
     // Start on a random one, so returning visitors see them all.
@@ -52,6 +82,7 @@ export default function HeaderPromo() {
     };
   }, [i]);
 
+  if (!shown) return <aside className="header-promo" aria-hidden />;
   const p = PROMOS[i];
   return (
     <aside className="header-promo" aria-label={ui.promo.label}>

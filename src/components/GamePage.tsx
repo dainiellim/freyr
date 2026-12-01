@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import { CARD_BACK } from "@/cards/art";
 import AssetGate from "./AssetGate";
+import SolitaireSkeleton from "@/games/solitaire/SolitaireSkeleton";
 import JsonLd from "./JsonLd";
 import { GAMES, GUIDE_PAGES } from "@/lib/games";
 import { SITE, abs } from "@/lib/site";
@@ -8,6 +11,9 @@ import { guideUrl } from "@/lib/guides";
 import { LANG_TAG, localePath } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
 import { UI } from "@/i18n/ui";
+
+/** The Solitaire pages and how many cards each turns from the stock. */
+const SOLITAIRE: Record<string, 1 | 3> = { "/": 1, "/solitaire-turn-3": 3 };
 
 export interface Faq {
   q: string;
@@ -38,6 +44,9 @@ export default function GamePage({
   const others = GAMES.filter((g) => g.playable && g.path !== path);
   const images = (entry?.images ?? []).map(guideUrl);
   const ui = UI[locale];
+  // The default card back, fetched from the page's <head> before any script runs: Solitaire's
+  // placeholder deck shows it, and every card game needs it before it deals.
+  if (path !== "/mahjong") preload(CARD_BACK, { as: "image", fetchPriority: "high" });
   const p = (to: string) => localePath(locale, to);
   const guide = GUIDE_PAGES.find((g) => g.path === entry?.guide);
   return (
@@ -46,9 +55,14 @@ export default function GamePage({
       <AssetGate
         tiles={path === "/mahjong"}
         fallback={
-          <section className="table-frame table-loading">
-            <p className="loading-cue" role="status">{path === "/mahjong" ? ui.table.loadingTiles : ui.table.loading}</p>
-          </section>
+          SOLITAIRE[path] ? (
+            // Solitaire shows its empty table, outlines where the cards will go, while the cards load.
+            <SolitaireSkeleton drawCount={SOLITAIRE[path]} title={ui.nav.solitaire} />
+          ) : (
+            <section className="table-frame table-loading">
+              <p className="loading-cue" role="status">{path === "/mahjong" ? ui.table.loadingTiles : ui.table.loading}</p>
+            </section>
+          )
         }
       >
         {game}

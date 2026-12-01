@@ -1,0 +1,27 @@
+# Cache headers for Cloudflare Workers static assets (copied into out/ by the build).
+#
+# Files that never change are kept by browsers for a year, so a returning visitor loads the
+# game without asking the server about each card again. Pages keep the default (checked on
+# every visit), so site updates still show up at once.
+#
+# IMPORTANT: a file under these paths must never change under the same name. If you redraw a
+# card, back, tile, font or sound, give it a new file name or folder (e.g. /cards/v2/), or
+# returning visitors will keep the old one for up to a year.
+
+# The site's code and styles: Next.js puts a content hash in every file name.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Card faces and backs.
+/cards/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Mahjong tiles.
+/mahjong/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts and sound effects.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/sounds/*
+  Cache-Control: public, max-age=31536000, immutable

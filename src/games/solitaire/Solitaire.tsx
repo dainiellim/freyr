@@ -7,8 +7,8 @@ import {
 } from "@/cards";
 import type { DragSource } from "@/cards";
 import GameTable from "@/components/GameTable";
-import { useLocalePath, useUi } from "@/i18n/LocaleProvider";
-import VariantTabs from "@/components/VariantTabs";
+import { useUi } from "@/i18n/LocaleProvider";
+import { DrawTabs } from "./DrawTabs";
 import { useCountedUndo } from "../useCountedUndo";
 import { useStuck } from "../useStuck";
 import { initialSeed } from "@/lib/usePref";
@@ -26,21 +26,6 @@ function dealOrder(pile: string, index: number) {
   let before = 0;
   for (let row = 0; row < index; row++) before += TABLEAU.length - row;
   return pile[0] === "t" ? before + col - index : 0;
-}
-
-/** Turn 1 and Turn 3 each have their own page; the tabs link between them. */
-function DrawTabs({ drawCount }: { drawCount: DrawCount }) {
-  const { table: t } = useUi();
-  const p = useLocalePath();
-  return (
-    <VariantTabs
-      label={t.draw}
-      tabs={[
-        { label: t.turn1, href: p("/"), current: drawCount === 1 },
-        { label: t.turn3, href: p("/solitaire-turn-3"), current: drawCount === 3 },
-      ]}
-    />
-  );
 }
 
 export default function Solitaire({ drawCount, title }: { drawCount: DrawCount; title: string }) {
