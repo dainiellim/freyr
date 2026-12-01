@@ -36,6 +36,20 @@ function pileElementAt(x: number, y: number): HTMLElement | null {
   return document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-pile]") ?? null;
 }
 
+/**
+ * True while the card, or any card stacked on it in the same pile, is still flying to its
+ * spot (a deal, a draw, a move, undo or auto finish). Only the glides started from script
+ * count: CSS effects such as the hint glow or the shake stay clickable.
+ */
+function inFlight(card: Element): boolean {
+  const pile = card.closest("[data-pile]");
+  const cards = pile ? [...pile.querySelectorAll("[data-card]")] : [card];
+  const from = cards.indexOf(card);
+  return cards
+    .slice(Math.max(from, 0))
+    .some((el) => el.getAnimations().some((a) => a.constructor === Animation && a.playState !== "finished"));
+}
+
 function nudge(el: Element) {
   el.classList.remove("fc-nudge");
   // Force a reflow so the animation restarts on repeated taps.
@@ -60,6 +74,8 @@ export function useDrag({ canDrag, onDrop, onClick, canDropOn }: Options) {
   const start = useCallback((e: ReactPointerEvent, src: DragSource) => {
     if (e.button !== 0) return;
     e.preventDefault();
+    // A card can only be picked up once it has landed.
+    if (e.currentTarget.hasAttribute("data-card") && inFlight(e.currentTarget)) return;
     cleanup.current();
 
     const pressed = e.currentTarget;

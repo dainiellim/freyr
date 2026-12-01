@@ -91,6 +91,8 @@ function flipOver(el: HTMLElement, from: string, { delay, easing }: { delay: num
   const back = document.createElement("img");
   back.src = cardBackSrc();
   back.alt = "";
+  // Painted only once decoded: a card turning in 3D could otherwise show as a blank outline for a moment.
+  back.decoding = "sync";
   back.className = "fc-flip-back";
   el.appendChild(back);
   const z = el.style.zIndex;

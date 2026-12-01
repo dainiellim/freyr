@@ -39,7 +39,7 @@ export function CardView({ card, width, style, className = "", onPointerDown }: 
   if (!card.faceUp) {
     return (
       <div className={`fc-card fc-art ${className}`} style={sizing} data-card={card.id} onPointerDown={onPointerDown} role="img" aria-label={names.faceDown}>
-        <img src={backImage(back.id, back.logo)} alt="" draggable={false} />
+        <img src={backImage(back.id, back.logo)} alt="" draggable={false} decoding="sync" />
       </div>
     );
   }
@@ -47,7 +47,7 @@ export function CardView({ card, width, style, className = "", onPointerDown }: 
   if (!isCompact(width)) {
     return (
       <div className={`fc-card fc-art fc-face ${className}`} style={sizing} data-card={card.id} onPointerDown={onPointerDown} role="img" aria-label={names.name(card)}>
-        <img src={cardImage(card)} alt="" draggable={false} />
+        <img src={cardImage(card)} alt="" draggable={false} decoding="sync" />
       </div>
     );
   }
