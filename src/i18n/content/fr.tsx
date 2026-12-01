@@ -16,30 +16,30 @@ const p = (path: string) => localePath("fr", path);
 
 export const fr: Content = {
   "/": {
-    title: "Solitaire gratuit en ligne (Klondike 1 carte)",
+    title: "Solitaire 1 carte (Turn 1) – Klondike classique",
     description:
-      "Jouez gratuitement au Solitaire classique (Klondike) en ligne, une carte à la fois, en plein écran : annulation illimitée, indices et fin automatique.",
-    name: "Solitaire (Klondike, 1 carte)",
+      "Le Solitaire classique en pioche 1 carte (Turn 1 ou Draw 1), sur un tapis vert en plein écran et sans distraction : annulation illimitée et indices, gratuit.",
+    name: "Solitaire 1 carte (Klondike Turn 1)",
     faq: [
       {
         q: "Le Solitaire, c’est la même chose que le Klondike ?",
-        a: "Oui. Quand on parle du Solitaire, on pense presque toujours au Klondike : sept colonnes, une pioche et quatre fondations. Solitaire (ou patience) est aussi le nom général de tout jeu de cartes qui se joue seul, c’est pourquoi le Spider, le FreeCell et la Pyramide sont eux aussi des solitaires.",
+        a: "Oui. Klondike est le vrai nom du jeu que presque tout le monde appelle simplement Solitaire : sept colonnes, une pioche dans laquelle tirer et quatre fondations à remplir. Le Spider, le FreeCell et la Pyramide sont eux aussi des solitaires au sens large, puisqu’on y joue seul, mais chacun a ses propres règles.",
       },
       {
         q: "Que veut dire « 1 carte » ?",
         a: "Cela signifie que l’on retourne une seule carte à la fois de la pioche vers la défausse (en anglais Turn 1 ou Draw 1). Toutes les cartes de la pioche sont accessibles : c’est la façon la plus facile et la plus détendue de jouer. En Solitaire 3 cartes, on en retourne trois à la fois et seule celle du dessus est jouable.",
       },
       {
-        q: "Peut-on gagner toutes les parties de Solitaire ?",
+        q: "Toutes les donnes de Solitaire ont-elles une solution ?",
         a: "Non. Certaines donnes sont impossibles à gagner, même en jouant parfaitement, parce qu’une carte nécessaire reste enfouie sous des cartes qui ne peuvent pas bouger. Le mode 1 carte avec passages illimités dans la pioche, comme ici, vous donne les meilleures chances.",
       },
       {
-        q: "Combien de fois puis-je parcourir la pioche ?",
-        a: "Autant de fois que vous le voulez. Quand la pioche est vide, cliquez sur son emplacement vide pour retourner la défausse et recommencer.",
+        q: "À combien de passages dans la pioche ai-je droit ?",
+        a: "Autant de fois que vous le voulez. Une fois la pioche épuisée, un clic sur son emplacement remet la défausse face cachée pour un nouveau tour.",
       },
       {
-        q: "Puis-je poser n’importe quelle carte dans une colonne vide ?",
-        a: "Non. Seul un Roi, ou une suite qui commence par un Roi, peut aller dans une colonne vide.",
+        q: "Une colonne vide accepte-t-elle n’importe quelle carte ?",
+        a: "Non. Uniquement un Roi, seul ou suivi d’une suite déjà rangée.",
       },
       {
         q: "Y a-t-il un bouton Annuler ?",
@@ -56,11 +56,9 @@ export const fr: Content = {
     ],
     body: (
       <>
-        <h1>Jouez au Solitaire gratuitement en ligne</h1>
+        <h1>Solitaire classique, pioche 1 carte</h1>
         <p className="lead">
-          Le Solitaire, aussi appelé Klondike ou patience, est le jeu de cartes que des millions de personnes ont
-          découvert sur leur premier ordinateur. Voici la version classique à 1 carte (Solitaire Turn 1) : une carte à
-          la fois depuis la pioche, passages illimités et annulation illimitée, sur une table qui occupe tout l’écran.
+          Le Solitaire en pioche 1 carte (Solitaire Turn 1 ou Draw 1, en anglais) est le Klondike dans sa version la plus paisible : la pioche se retourne carte par carte, donc chaque carte reste accessible. Beaucoup l’ont découvert sur le premier ordinateur familial ; on le retrouve ici sur un tapis vert qui occupe tout l’écran, avec des cartes au dessin traditionnel, des passages illimités et l’annulation illimitée. Sans précipitation ni limite de temps.
         </p>
         <p>
           Faites glisser une carte pour la déplacer, ou cliquez dessus pour l’envoyer au meilleur endroit possible.
@@ -79,7 +77,7 @@ export const fr: Content = {
         <h3>Mise en place</h3>
         <p>
           Les cartes sont distribuées en sept <strong>colonnes</strong>. La première contient une carte, la deuxième
-          deux, et ainsi de suite jusqu’à sept. Seule la dernière carte de chaque colonne est face visible. Les 24
+          deux, et ainsi de suite jusqu’à sept. Dans chaque colonne, seule la dernière carte est retournée ; les autres attendent face cachée. Les 24
           cartes restantes forment la <strong>pioche</strong>, en haut à gauche.
         </p>
         <GuideFigure name="solitaire-layout" locale="fr" />
@@ -88,7 +86,7 @@ export const fr: Content = {
           <li>Dans les colonnes, on descend dans l’ordre <strong>décroissant</strong> en <strong>alternant rouge et noir</strong> : un 7 rouge sur un 8 noir, un 6 noir sur ce 7 rouge.</li>
           <li>Vous pouvez déplacer une carte face visible ou toute une suite, à condition que sa première carte s’emboîte à l’endroit où vous la posez.</li>
           <li>Quand une carte face cachée est dégagée, elle se retourne.</li>
-          <li>Seul un Roi (ou une suite qui commence par un Roi) peut occuper une colonne vide.</li>
+          <li>Une colonne vide n’accepte qu’un Roi, seul ou en tête d’une suite.</li>
           <li>Cliquez sur la pioche pour retourner une carte sur la <strong>défausse</strong>. La carte du dessus de la défausse peut être jouée sur les colonnes ou sur une fondation.</li>
           <li>Quand la pioche est vide, cliquez dessus pour retourner la défausse. Les passages sont illimités.</li>
           <li>Les fondations se montent <strong>par couleur</strong>, en commençant par l’As. Vous pouvez aussi reprendre une carte d’une fondation si vous en avez besoin dans les colonnes.</li>

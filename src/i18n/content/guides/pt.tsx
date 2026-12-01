@@ -21,10 +21,10 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Como jogar Paciência (Solitaire): regras e dicas",
+    title: "Regras da Paciência: virar 1 ou 3 cartas",
     description:
-      "Aprenda a jogar Paciência (Klondike) passo a passo: a preparação, todas as regras, 1 carta x 3 cartas, a pontuação e estratégias para ganhar mais.",
-    h1: "Como jogar Paciência: regras, preparação e estratégia",
+      "As regras da Paciência (Klondike) virando 1 ou 3 cartas: a distribuição, cada regra, como o monte funciona em cada modo, a pontuação e a estratégia para vencer.",
+    h1: "Regras da Paciência virando 1 ou 3 cartas: preparação, jogo e estratégia",
     faq: [
       {
         q: "Quais são as regras básicas da Paciência?",
@@ -54,9 +54,7 @@ export const ptGuides: Content = {
     body: (
       <>
         <p className="lead">
-          A Paciência (Solitaire, em inglês, também chamada de Klondike) é o jogo de cartas para uma pessoa mais jogado
-          do mundo. Este guia explica tudo: como preparar as cartas, todas as regras, a diferença entre virar 1 carta e
-          virar 3 cartas, e as estratégias que transformam uma partida perdida numa vitória.
+          A Paciência (Solitaire, em inglês, também chamada de Klondike) tem dois modos: virando 1 carta, o mais tranquilo, ou virando 3, o desafio clássico. Este guia explica a distribuição, cada regra, o que muda no monte de um modo para o outro e as estratégias que transformam uma partida perdida numa vitória.
         </p>
 
         <h2>O objetivo</h2>

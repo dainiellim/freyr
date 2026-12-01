@@ -20,10 +20,10 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Come giocare al Solitario (Klondike): regole",
+    title: "Regole del Solitario: pesca 1 carta o 3 carte",
     description:
-      "Impara a giocare al Solitario (Klondike) passo passo: preparazione, tutte le regole, 1 carta o 3 carte, punteggio e strategie per vincere più partite.",
-    h1: "Come giocare al Solitario: regole, preparazione e strategia",
+      "Le regole del Solitario (Klondike) pescando 1 carta o 3 carte: la distribuzione, ogni regola, come cambia il mazzo in ciascuna modalità, punteggio e strategia.",
+    h1: "Regole del Solitario pescando 1 o 3 carte: preparazione, gioco e strategia",
     faq: [
       {
         q: "Quali sono le regole base del Solitario?",
@@ -53,9 +53,7 @@ export const itGuides: Content = {
     body: (
       <>
         <p className="lead">
-          Il Solitario (chiamato anche Klondike o Patience, in inglese Solitaire) è il gioco di carte per una persona
-          più giocato al mondo. Questa guida spiega tutto: come preparare le carte, ogni regola, la differenza tra 1
-          carta e 3 carte, e le strategie che trasformano una partita persa in una vittoria.
+          Il Solitario (chiamato anche Klondike o Patience, in inglese Solitaire) si gioca in due modi: pescando 1 carta, il più rilassato, o pescando 3 carte, la sfida classica. Questa guida spiega la distribuzione, ogni regola, cosa cambia nel mazzo da un modo all'altro e le strategie che trasformano una partita persa in una vittoria.
         </p>
 
         <h2>L'obiettivo</h2>

@@ -19,14 +19,14 @@ export const deGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Solitär Regeln & Anleitung (Klondike Solitaire)",
+    title: "Solitär Regeln: 1 Karte oder 3 Karten ziehen",
     description:
-      "Solitär (Klondike) Schritt für Schritt lernen: Aufbau, alle Regeln, 1 Karte oder 3 Karten, Wertung und Strategien, mit denen du öfter gewinnst.",
-    h1: "Solitär spielen: Regeln, Aufbau und Strategie",
+      "Die Solitär-Regeln (Klondike) für 1 Karte und 3 Karten: Austeilen, jede Regel, wie sich der Talon je nach Variante verhält, Wertung und Strategie zum Gewinnen.",
+    h1: "Solitär-Regeln mit 1 oder 3 Karten: Aufbau, Spiel und Strategie",
     faq: [
       {
         q: "Was sind die Grundregeln von Solitär?",
-        a: "Bau die vier Zielstapel nach Farbe auf, vom Ass bis zum König. In den sieben Spalten legst du absteigend und abwechselnd in Rot und Schwarz an (eine rote 6 auf eine schwarze 7). Nur Könige dürfen in leere Spalten, und wenn du keine Züge mehr hast, ziehst du Karten vom Talon.",
+        a: "Jeder der vier Zielstapel sammelt eine Farbe, beginnend mit dem Ass und endend mit dem König. In den sieben Spalten legst du absteigend und abwechselnd in Rot und Schwarz an (eine rote 6 auf eine schwarze 7). Nur Könige dürfen in leere Spalten, und wenn du keine Züge mehr hast, ziehst du Karten vom Talon.",
       },
       {
         q: "Wie viele Karten werden bei Solitär ausgeteilt?",
@@ -52,9 +52,7 @@ export const deGuides: Content = {
     body: (
       <>
         <p className="lead">
-          Solitär (englisch Solitaire, auch Klondike oder Patience genannt) ist das meistgespielte Kartenspiel für eine
-          Person. Diese Anleitung erklärt alles: wie du die Karten auslegst, jede Regel, den Unterschied zwischen 1 Karte
-          und 3 Karten und die Strategien, mit denen aus einem verlorenen Spiel ein Sieg wird.
+          Solitär (englisch Solitaire, auch Klondike oder Patience genannt) gibt es in zwei Varianten: mit 1 Karte, der entspannten, und mit 3 Karten, der klassischen Herausforderung. Diese Anleitung erklärt das Austeilen, jede Regel, was sich am Talon zwischen den Varianten ändert, und die Strategien, mit denen aus einem verlorenen Spiel ein Sieg wird.
         </p>
 
         <h2>Das Ziel</h2>
@@ -96,15 +94,14 @@ export const deGuides: Content = {
         </p>
         <h3>3. Verdeckte Karten umdrehen</h3>
         <p>
-          Wenn du die letzte offene Karte von einer Spalte nimmst, dreh die verdeckte Karte darunter um. Diese
+          Sobald eine Spalte keine offene Karte mehr hat, deckst du die oberste verdeckte Karte auf. Diese
           verborgenen Karten freizulegen ist der Kern des Spiels.
         </p>
         <h3>4. Nur Könige in leere Spalten</h3>
         <p>In eine leere Spalte darf ein König oder eine Folge, die mit einem König beginnt, sonst nichts.</p>
         <h3>5. Vom Talon ziehen</h3>
         <p>
-          Wenn du feststeckst, dreh Karten vom Talon auf die Ablage. Die oberste Karte der Ablage kann in die Spalten
-          oder auf einen Zielstapel. Ist der Talon leer, dreh die Ablage um, und sie wird zum neuen Talon.
+          Wenn du feststeckst, dreh Karten vom Talon auf die Ablage. Was oben auf der Ablage liegt, darfst du an eine Spalte anlegen oder auf einen Zielstapel legen. Ist der Talon leer, wird die umgedrehte Ablage zum neuen Talon.
         </p>
         <h3>6. Die Zielstapel nach Farbe aufbauen</h3>
         <p>

@@ -16,14 +16,14 @@ const p = (path: string) => localePath("pt", path);
 
 export const pt: Content = {
   "/": {
-    title: "Jogar Paciência grátis (Solitaire Klondike)",
+    title: "Paciência 1 carta (Turn 1) – Klondike clássico",
     description:
-      "Jogue Paciência grátis online, o Solitaire Klondike clássico virando 1 carta por vez, em tela cheia: desfazer ilimitado, dicas, sem download e sem cadastro.",
-    name: "Paciência (Klondike, 1 carta)",
+      "Paciência clássica virando 1 carta (Solitaire Turn 1 ou Draw 1) numa mesa de feltro verde em tela cheia, sem distrações. Desfazer ilimitado e dicas, grátis.",
+    name: "Paciência 1 carta (Klondike Turn 1)",
     faq: [
       {
         q: "Paciência é a mesma coisa que Klondike?",
-        a: "Sim. Quando a maioria das pessoas fala em Paciência, está falando do Klondike: sete colunas, um monte e quatro fundações. Paciência também é o nome geral de qualquer jogo de cartas para uma pessoa só, por isso o Spider, o FreeCell e a Pirâmide também são paciências.",
+        a: "Sim. Klondike é o nome próprio do jogo que quase todo mundo chama simplesmente de Paciência: sete colunas, um monte para comprar e quatro fundações para completar. Spider, FreeCell e Pirâmide também são paciências no sentido amplo, de jogos para uma pessoa, mas cada um tem as suas próprias regras.",
       },
       {
         q: "O que quer dizer virar 1 carta?",
@@ -35,11 +35,11 @@ export const pt: Content = {
       },
       {
         q: "Quantas vezes posso passar pelo monte?",
-        a: "Quantas quiser. Quando o monte acabar, clique no espaço vazio dele para virar o descarte e começar de novo.",
+        a: "Quantas quiser. Quando o monte se esgota, um clique no lugar dele devolve o descarte, virado para baixo, para mais uma volta.",
       },
       {
-        q: "Posso colocar qualquer carta numa coluna vazia?",
-        a: "Não. Só um Rei, ou uma sequência que comece com um Rei, pode ir para uma coluna vazia.",
+        q: "Qualquer carta serve para preencher uma coluna vazia?",
+        a: "Não. Apenas um Rei, sozinho ou à frente de uma sequência.",
       },
       {
         q: "Tem botão de desfazer?",
@@ -56,11 +56,9 @@ export const pt: Content = {
     ],
     body: (
       <>
-        <h1>Jogue Paciência grátis online</h1>
+        <h1>Paciência clássica virando 1 carta</h1>
         <p className="lead">
-          A Paciência (Solitaire, em inglês), também chamada de Klondike, é o jogo de cartas que milhões de pessoas
-          aprenderam no primeiro computador. Esta é a versão clássica virando 1 carta: uma carta por vez do monte,
-          voltas ilimitadas e desfazer ilimitado, numa mesa que ocupa a tela inteira.
+          A Paciência virando 1 carta (Solitaire Turn 1 ou Draw 1, em inglês) é o Klondike no seu ritmo mais tranquilo: o monte sai de uma em uma, então todas as cartas ficam ao seu alcance. É o jogo que muita gente aprendeu no primeiro computador da casa, aqui numa mesa de feltro verde que ocupa a tela inteira, com cartas de desenho tradicional, voltas ilimitadas e desfazer ilimitado. Sem pressa e sem limite de tempo.
         </p>
         <p>
           Arraste uma carta para movê-la ou clique nela para mandá-la para o melhor lugar possível. Quando o monte
@@ -72,13 +70,12 @@ export const pt: Content = {
         <h2>Como jogar Paciência</h2>
         <h3>Objetivo</h3>
         <p>
-          Levar as 52 cartas para as quatro <strong>fundações</strong>, no alto à direita. Cada fundação é de um naipe
-          e é montada em ordem, do Ás ao Rei. Você vence quando as quatro fundações estão completas.
+          Levar as 52 cartas para as quatro <strong>fundações</strong>, no alto à direita. Cada fundação fica reservada a um naipe e é preenchida em sequência, começando pelo Ás e terminando no Rei. Você vence quando as quatro fundações estão completas.
         </p>
         <h3>Preparação</h3>
         <p>
           As cartas são distribuídas em sete <strong>colunas</strong>. A primeira tem uma carta, a segunda duas, e
-          assim por diante até sete. Só a última carta de cada coluna fica virada para cima. As 24 cartas restantes
+          assim por diante até sete. Em cada coluna, apenas a última carta aparece; as outras ficam viradas para baixo. As 24 cartas restantes
           formam o <strong>monte</strong>, no alto à esquerda.
         </p>
         <GuideFigure name="solitaire-layout" locale="pt" />
@@ -87,7 +84,7 @@ export const pt: Content = {
           <li>Nas colunas, as cartas descem em ordem <strong>decrescente</strong> e <strong>alternando as cores</strong>: um 7 vermelho sobre um 8 preto, um 6 preto sobre esse 7 vermelho.</li>
           <li>Você pode mover uma carta virada para cima ou uma sequência inteira, desde que a primeira carta encaixe onde você a coloca.</li>
           <li>Quando você tira as cartas que cobrem uma carta virada para baixo, ela é desvirada.</li>
-          <li>Só um Rei (ou uma sequência que comece com um Rei) pode ocupar uma coluna vazia.</li>
+          <li>Uma coluna vazia só aceita um Rei, sozinho ou puxando uma sequência.</li>
           <li>Clique no monte para passar uma carta para o <strong>descarte</strong>. A carta de cima do descarte pode ser jogada nas colunas ou numa fundação.</li>
           <li>Quando o monte esvaziar, clique nele para virar o descarte. As voltas são ilimitadas.</li>
           <li>As fundações sobem <strong>por naipe</strong>, começando pelo Ás. Você também pode tirar uma carta de uma fundação se precisar dela nas colunas.</li>
@@ -103,7 +100,7 @@ export const pt: Content = {
         <h2>Dicas rápidas</h2>
         <ol>
           <li><strong>Desvire primeiro as cartas viradas para baixo.</strong> Se duas jogadas parecem iguais, escolha a que revela uma carta.</li>
-          <li><strong>Não esvazie uma coluna sem ter um Rei para ela.</strong> Só um Rei pode ocupar esse espaço.</li>
+          <li><strong>Antes de esvaziar uma coluna, tenha um Rei à mão.</strong> Só um Rei pode ocupar esse espaço.</li>
           <li><strong>Não tenha pressa de subir cartas para as fundações.</strong> As cartas altas podem ser mais úteis nas colunas.</li>
           <li><strong>Use o Desfazer para explorar.</strong> Teste uma opção e desfaça se ela não levar a nada.</li>
         </ol>

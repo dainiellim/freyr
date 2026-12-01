@@ -16,14 +16,14 @@ const p = (path: string) => localePath("de", path);
 
 export const de: Content = {
   "/": {
-    title: "Solitär kostenlos spielen – Klondike Solitaire",
+    title: "Solitär 1 Karte (Turn 1) – Klondike-Klassiker",
     description:
-      "Spiel Solitär (Klondike Solitaire) kostenlos online, mit einer Karte vom Talon und im Vollbild: unbegrenzt Rückgängig, Tipps, ohne Download und Anmeldung.",
-    name: "Solitär (Klondike, 1 Karte)",
+      "Klassisches Solitär mit 1 Karte (Solitaire Turn 1 / Draw 1) auf ruhigem grünem Filz im Vollbild: unbegrenzt Rückgängig und Tipps, kostenlos und ohne Anmeldung.",
+    name: "Solitär 1 Karte (Klondike Turn 1)",
     faq: [
       {
         q: "Ist Solitär dasselbe wie Klondike?",
-        a: "Ja. Wenn die meisten Leute Solitär sagen, meinen sie Klondike: sieben Spalten, ein Talon und vier Zielstapel. Solitär (oder Patience) ist aber auch der Oberbegriff für jedes Kartenspiel, das man allein spielt. Deshalb heißen auch Spider, FreeCell und Pyramide Solitär.",
+        a: "Ja. Klondike ist der eigentliche Name des Spiels, das die meisten einfach Solitär nennen: sieben Spalten, ein Talon zum Ziehen und vier Zielstapel zum Füllen. Auch Spider, FreeCell und Pyramide sind im weiteren Sinn Solitär-Spiele, weil man sie allein spielt, aber jedes hat eigene Regeln.",
       },
       {
         q: "Was bedeutet „1 Karte ziehen“?",
@@ -35,7 +35,7 @@ export const de: Content = {
       },
       {
         q: "Wie oft darf ich durch den Talon gehen?",
-        a: "So oft du willst. Wenn der Talon leer ist, klick auf seinen leeren Platz, um die Ablage wieder umzudrehen und von vorn zu beginnen.",
+        a: "So oft du willst. Ist der Talon aufgebraucht, holt ein Klick auf seinen Platz die Ablage verdeckt zurück, und eine neue Runde beginnt.",
       },
       {
         q: "Darf jede Karte in eine leere Spalte?",
@@ -56,12 +56,9 @@ export const de: Content = {
     ],
     body: (
       <>
-        <h1>Solitär kostenlos online spielen</h1>
+        <h1>Klassisches Solitär mit 1 Karte</h1>
         <p className="lead">
-          Solitär (englisch Solitaire), auch Klondike oder einfach Patience genannt, ist das Kartenspiel, das Millionen
-          Menschen auf ihrem ersten Computer gelernt haben. Das hier ist die klassische Variante mit einer Karte: eine
-          Karte auf einmal vom Talon, unbegrenzt viele Durchgänge und unbegrenzt Rückgängig, auf einem Tisch, der den
-          ganzen Bildschirm füllt.
+          Solitär mit 1 Karte (englisch Solitaire Turn 1 oder Draw 1) ist Klondike in seiner ruhigsten Form: Der Talon kommt Karte für Karte, so bleibt jede Karte erreichbar. Viele haben das Spiel auf dem ersten Familiencomputer kennengelernt; hier liegt es auf grünem Filz, der den ganzen Bildschirm füllt, mit klassischen Kartenbildern, unbegrenzt vielen Durchgängen und unbegrenzt Rückgängig. Ohne Hektik und ohne Zeitlimit.
         </p>
         <p>
           Zieh eine Karte, um sie zu bewegen, oder klick sie an, damit sie auf den besten möglichen Platz springt. Wenn
@@ -80,7 +77,7 @@ export const de: Content = {
         <h3>Aufbau</h3>
         <p>
           Die Karten werden in sieben <strong>Spalten</strong> ausgeteilt. Die erste hat eine Karte, die zweite zwei
-          und so weiter bis sieben. Nur die unterste Karte jeder Spalte liegt offen. Die übrigen 24 Karten bilden den{" "}
+          und so weiter bis sieben. In jeder Spalte ist nur die letzte Karte aufgedeckt, der Rest liegt verdeckt darunter. Die übrigen 24 Karten bilden den{" "}
           <strong>Talon</strong> oben links.
         </p>
         <GuideFigure name="solitaire-layout" locale="de" />

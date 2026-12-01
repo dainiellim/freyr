@@ -20,14 +20,14 @@ export const frGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Comment jouer au Solitaire (Klondike) : règles",
+    title: "Règles du Solitaire : pioche 1 carte ou 3 cartes",
     description:
-      "Apprenez à jouer au Solitaire (Klondike) pas à pas : mise en place, toutes les règles, 1 carte ou 3 cartes, décompte et stratégies pour gagner plus souvent.",
-    h1: "Comment jouer au Solitaire : règles, mise en place et stratégie",
+      "Les règles du Solitaire (Klondike) en pioche 1 carte et 3 cartes : la donne, chaque règle, le rôle de la pioche dans chaque mode, le décompte et la stratégie.",
+    h1: "Règles du Solitaire en pioche 1 ou 3 cartes : mise en place, jeu et stratégie",
     faq: [
       {
         q: "Quelles sont les règles de base du Solitaire ?",
-        a: "Montez les quatre fondations par couleur, de l’As au Roi. Dans les sept colonnes, empilez les cartes dans l’ordre décroissant en alternant rouge et noir (un 6 rouge sur un 7 noir). Seuls les Rois vont dans les colonnes vides, et vous retournez des cartes de la pioche quand vous n’avez plus de coup.",
+        a: "Chaque fondation rassemble une couleur, de l’As jusqu’au Roi. Dans les sept colonnes, empilez les cartes dans l’ordre décroissant en alternant rouge et noir (un 6 rouge sur un 7 noir). Seuls les Rois vont dans les colonnes vides, et vous retournez des cartes de la pioche quand vous n’avez plus de coup.",
       },
       {
         q: "Combien de cartes distribue-t-on au Solitaire ?",
@@ -53,9 +53,7 @@ export const frGuides: Content = {
     body: (
       <>
         <p className="lead">
-          Le Solitaire (aussi appelé Klondike ou patience) est le jeu de cartes en solo le plus joué au monde. Ce guide
-          couvre tout : comment disposer les cartes, chaque règle, la différence entre le mode 1 carte et le mode 3
-          cartes, et les stratégies qui transforment une donne perdante en victoire.
+          Le Solitaire (aussi appelé Klondike ou patience) se joue de deux façons : en pioche 1 carte, la plus détendue, ou en pioche 3 cartes, le défi classique. Ce guide explique la donne, chaque règle, ce qui change dans la pioche d’un mode à l’autre, et les stratégies qui transforment une donne perdante en victoire.
         </p>
 
         <h2>Le but du jeu</h2>
@@ -97,15 +95,13 @@ export const frGuides: Content = {
         </p>
         <h3>3. Retournez les cartes cachées</h3>
         <p>
-          Quand vous retirez la dernière carte face visible d’une colonne, retournez la carte face cachée qui se trouve
-          en dessous. Dégager ces cartes cachées, c’est le cœur du jeu.
+          Dès qu’une colonne n’a plus de carte face visible, retournez la carte cachée du dessus. Dégager ces cartes cachées, c’est le cœur du jeu.
         </p>
         <h3>4. Seuls les Rois occupent les colonnes vides</h3>
         <p>Une colonne vide peut accueillir un Roi, ou une suite qui commence par un Roi, et rien d’autre.</p>
         <h3>5. Piochez</h3>
         <p>
-          Quand vous êtes bloqué, retournez des cartes de la pioche sur la défausse. La carte du dessus de la défausse
-          peut être jouée sur les colonnes ou sur une fondation. Quand la pioche est épuisée, retournez la défausse pour
+          Faute de coup possible, tirez de nouvelles cartes de la pioche vers la défausse. La carte visible au sommet de la défausse se joue sur une colonne ou monte sur une fondation. Quand la pioche est épuisée, retournez la défausse pour
           former une nouvelle pioche.
         </p>
         <h3>6. Montez les fondations par couleur</h3>

@@ -15,30 +15,30 @@ const p = (path: string) => localePath("es", path);
 
 export const es: Content = {
   "/": {
-    title: "Solitario clásico gratis (Solitaire Klondike)",
+    title: "Solitario 1 carta (Turn 1) – Klondike clásico",
     description:
-      "Juega gratis al Solitario clásico (Solitaire Klondike) robando de una en una, a pantalla completa: deshacer ilimitado, pistas y sin descargas ni registro.",
-    name: "Solitario (Klondike, 1 carta)",
+      "Solitario clásico robando 1 carta (Solitaire Turn 1 o Draw 1) sobre un tapete verde a pantalla completa, sin distracciones. Deshacer ilimitado y pistas, gratis.",
+    name: "Solitario 1 carta (Klondike Turn 1)",
     faq: [
       {
         q: "¿El Solitario es lo mismo que el Klondike?",
-        a: "Sí. Cuando la mayoría de la gente dice Solitario se refiere al Klondike: siete columnas, un mazo y cuatro bases. Solitario también es el nombre general de cualquier juego de cartas para una sola persona, por eso el Spider, el FreeCell y la Pirámide también se llaman solitarios.",
+        a: "Sí. Klondike es el nombre propio del juego que casi todo el mundo llama simplemente Solitario: siete columnas, un mazo del que robar y cuatro bases que completar. El Spider, el FreeCell y la Pirámide también son solitarios en sentido amplio, porque se juegan sin compañía, pero cada uno tiene sus propias reglas.",
       },
       {
         q: "¿Qué significa robar de 1 en 1?",
         a: "Que del mazo se pasa una sola carta cada vez al descarte. Así puedes alcanzar todas las cartas del mazo, por lo que es la forma más fácil y relajada de jugar. En el Solitario de 3 cartas se pasan tres a la vez y solo se puede jugar la de encima.",
       },
       {
-        q: "¿Se pueden ganar todas las partidas de Solitario?",
+        q: "¿Tiene solución cualquier partida de Solitario?",
         a: "No. Algunas partidas no se pueden ganar por bien que juegues, porque una carta que necesitas queda enterrada bajo otras que no se pueden mover. Robar de una en una con vueltas ilimitadas al mazo, como aquí, te da la mejor oportunidad.",
       },
       {
         q: "¿Cuántas veces puedo pasar por el mazo?",
-        a: "Todas las que quieras. Cuando se acabe el mazo, haz clic en su hueco vacío para dar la vuelta al descarte y empezar de nuevo.",
+        a: "Todas las que quieras. Al agotarse el mazo, un clic en su hueco devuelve el descarte boca abajo para otra vuelta.",
       },
       {
-        q: "¿Puedo poner cualquier carta en una columna vacía?",
-        a: "No. Solo un Rey, o una escalera que empiece por un Rey, puede ir a una columna vacía.",
+        q: "¿Vale cualquier carta para llenar una columna vacía?",
+        a: "No. Únicamente un Rey, suelto o al frente de una escalera.",
       },
       {
         q: "¿Hay botón de deshacer?",
@@ -55,11 +55,9 @@ export const es: Content = {
     ],
     body: (
       <>
-        <h1>Juega al Solitario gratis online</h1>
+        <h1>Solitario clásico robando 1 carta</h1>
         <p className="lead">
-          El Solitario (Solitaire en inglés), también llamado Klondike, es el juego de cartas que millones de personas aprendieron en su
-          primer ordenador. Esta es la versión clásica robando de una en una: una carta cada vez del mazo, vueltas
-          ilimitadas y deshacer ilimitado, en una mesa que ocupa toda la pantalla.
+          El Solitario robando 1 carta (Solitaire Turn 1 o Draw 1, en inglés) es el Klondike en su versión más tranquila: el mazo se pasa de una en una, así que todas las cartas quedan a tu alcance. Es el juego que muchos aprendimos en el primer ordenador de casa, aquí sobre un tapete verde que ocupa toda la pantalla, con cartas de diseño tradicional, vueltas ilimitadas y deshacer ilimitado. Sin prisas ni límite de tiempo.
         </p>
         <p>
           Arrastra una carta para moverla o haz clic en ella para mandarla al mejor sitio posible. Cuando el mazo se
@@ -76,7 +74,7 @@ export const es: Content = {
         <h3>Preparación</h3>
         <p>
           Las cartas se reparten en siete <strong>columnas</strong>. La primera tiene una carta, la segunda dos, y así
-          hasta siete. Solo la última carta de cada columna está boca arriba. Las 24 cartas restantes forman el{" "}
+          hasta siete. En cada columna solo se ve la última carta; las demás esperan boca abajo. Las 24 cartas restantes forman el{" "}
           <strong>mazo</strong>, arriba a la izquierda.
         </p>
         <GuideFigure name="solitaire-layout" locale="es" />
@@ -85,7 +83,7 @@ export const es: Content = {
           <li>En las columnas, se baja en orden <strong>descendente</strong> y <strong>alternando colores</strong>: un 7 rojo sobre un 8 negro, un 6 negro sobre ese 7 rojo.</li>
           <li>Puedes mover una carta boca arriba o una escalera entera, siempre que su primera carta encaje donde la pones.</li>
           <li>Al quitar las cartas que tapan una carta boca abajo, esta se da la vuelta.</li>
-          <li>Solo un Rey (o una escalera que empiece por un Rey) puede ocupar una columna vacía.</li>
+          <li>Una columna vacía solo admite un Rey, suelto o encabezando una escalera.</li>
           <li>Haz clic en el mazo para pasar una carta al <strong>descarte</strong>. La carta de encima del descarte se puede jugar en las columnas o en una base.</li>
           <li>Cuando el mazo se vacía, haz clic en él para dar la vuelta al descarte. Las vueltas son ilimitadas.</li>
           <li>Las bases suben <strong>por palo</strong>, empezando por el As. También puedes recuperar una carta de una base si la necesitas en las columnas.</li>
@@ -101,7 +99,7 @@ export const es: Content = {
         <h2>Consejos rápidos</h2>
         <ol>
           <li><strong>Destapa primero las cartas boca abajo.</strong> Si dos jugadas parecen iguales, elige la que descubre una carta.</li>
-          <li><strong>No vacíes una columna sin un Rey para ocuparla.</strong> Solo un Rey puede llenar ese hueco.</li>
+          <li><strong>Antes de vaciar una columna, ten un Rey a mano.</strong> Solo un Rey puede llenar ese hueco.</li>
           <li><strong>No subas cartas a las bases con prisa.</strong> Las cartas altas pueden ser más útiles en las columnas.</li>
           <li><strong>Usa Deshacer para explorar.</strong> Prueba una opción y deshazla si no lleva a nada.</li>
         </ol>

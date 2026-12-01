@@ -15,14 +15,14 @@ const p = (path: string) => localePath("it", path);
 
 export const it: Content = {
   "/": {
-    title: "Solitario classico gratis (Solitaire Klondike)",
+    title: "Solitario 1 carta (Turn 1) – Klondike classico",
     description:
-      "Gioca gratis al Solitario classico (Solitaire Klondike) online, una carta alla volta e a schermo intero: annulla illimitato, suggerimenti e niente download.",
-    name: "Solitario (Klondike, 1 carta)",
+      "Solitario classico pescando 1 carta (Solitaire Turn 1 o Draw 1) su un tappeto verde a schermo intero, senza distrazioni. Annulla illimitato e aiuti, gratis.",
+    name: "Solitario 1 carta (Klondike Turn 1)",
     faq: [
       {
         q: "Il Solitario è la stessa cosa del Klondike?",
-        a: "Sì. Quando la maggior parte delle persone dice Solitario intende il Klondike: sette colonne, un mazzo e quattro fondazioni. Solitario è anche il nome generico di qualsiasi gioco di carte per una sola persona, per questo anche lo Spider, il FreeCell e la Piramide si chiamano solitari.",
+        a: "Sì. Klondike è il vero nome del gioco che quasi tutti chiamano semplicemente Solitario: sette colonne, un mazzo da cui pescare e quattro fondazioni da completare. Anche Spider, FreeCell e Piramide sono solitari in senso lato, perché si giocano da soli, ma ognuno ha le sue regole.",
       },
       {
         q: "Che cosa vuol dire girare 1 carta?",
@@ -34,10 +34,10 @@ export const it: Content = {
       },
       {
         q: "Quante volte posso girare il mazzo?",
-        a: "Tutte le volte che vuoi. Quando il mazzo finisce, clicca sul suo posto vuoto per rigirare gli scarti e ricominciare.",
+        a: "Tutte le volte che vuoi. Esaurito il mazzo, un clic sul suo spazio rimette gli scarti coperti per un altro giro.",
       },
       {
-        q: "Posso mettere qualsiasi carta in una colonna vuota?",
+        q: "Una colonna vuota accetta qualsiasi carta?",
         a: "No. Solo un Re, o una scala che inizia con un Re, può andare in una colonna vuota.",
       },
       {
@@ -55,11 +55,9 @@ export const it: Content = {
     ],
     body: (
       <>
-        <h1>Gioca al Solitario gratis online</h1>
+        <h1>Solitario classico pescando 1 carta</h1>
         <p className="lead">
-          Il Solitario (Solitaire in inglese), chiamato anche Klondike, è il gioco di carte che milioni di persone
-          hanno imparato sul loro primo computer. Questa è la versione classica a 1 carta: una carta alla volta dal
-          mazzo, giri illimitati e annulla illimitato, su un tavolo che occupa tutto lo schermo.
+          Il Solitario pescando 1 carta (Solitaire Turn 1 o Draw 1, in inglese) è il Klondike nella sua forma più tranquilla: il mazzo si gira una carta alla volta, quindi ogni carta resta raggiungibile. Molti lo hanno conosciuto sul primo computer di casa; qui lo ritrovi su un tappeto verde che occupa tutto lo schermo, con carte dal disegno tradizionale, giri illimitati e annulla illimitato. Senza fretta e senza limiti di tempo.
         </p>
         <p>
           Trascina una carta per spostarla oppure cliccaci sopra per mandarla nel posto migliore. Quando il mazzo è
@@ -70,13 +68,12 @@ export const it: Content = {
         <h2>Come giocare al Solitario</h2>
         <h3>Obiettivo</h3>
         <p>
-          Porta tutte le 52 carte sulle quattro <strong>fondazioni</strong> in alto a destra. Ogni fondazione è di un
-          solo seme e si costruisce in ordine, dall'Asso al Re. Vinci quando tutte e quattro le fondazioni sono complete.
+          Porta tutte le 52 carte sulle quattro <strong>fondazioni</strong> in alto a destra. Ogni fondazione è riservata a un seme e va riempita in sequenza, partendo dall'Asso e finendo con il Re. Vinci quando tutte e quattro le fondazioni sono complete.
         </p>
         <h3>Preparazione</h3>
         <p>
           Le carte vengono distribuite in sette <strong>colonne</strong>. La prima ha una carta, la seconda due, e
-          così via fino a sette. Solo l'ultima carta di ogni colonna è scoperta. Le 24 carte rimanenti formano il{" "}
+          così via fino a sette. In ogni colonna si vede solo l'ultima carta; le altre restano coperte. Le 24 carte rimanenti formano il{" "}
           <strong>mazzo</strong>, in alto a sinistra.
         </p>
         <GuideFigure name="solitaire-layout" locale="it" />
@@ -101,7 +98,7 @@ export const it: Content = {
         <h2>Consigli rapidi</h2>
         <ol>
           <li><strong>Scopri prima le carte coperte.</strong> Se due mosse sembrano uguali, scegli quella che gira una carta.</li>
-          <li><strong>Non svuotare una colonna senza un Re pronto a occuparla.</strong> Solo un Re può riempire quello spazio.</li>
+          <li><strong>Prima di svuotare una colonna, assicurati di avere un Re da metterci.</strong> Solo un Re può riempire quello spazio.</li>
           <li><strong>Non avere fretta di salire sulle fondazioni.</strong> Le carte alte possono essere più utili nelle colonne.</li>
           <li><strong>Usa Annulla per esplorare.</strong> Prova una strada e torna indietro se non porta a nulla.</li>
         </ol>

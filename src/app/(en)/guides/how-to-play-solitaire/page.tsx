@@ -6,9 +6,9 @@ import GuideFigure from "@/components/GuideFigure";
 import type { Faq } from "@/components/GamePage";
 
 const PATH = "/guides/how-to-play-solitaire";
-const TITLE = "How to Play Solitaire: Rules, Setup and Strategy";
+const TITLE = "Solitaire Rules: Turn 1 vs Turn 3, Setup and Strategy";
 const DESCRIPTION =
-  "Learn how to play Solitaire (Klondike) step by step: the setup, every rule, Turn 1 vs Turn 3, scoring, and strategies that win more games.";
+  "Klondike Solitaire rules for Turn 1 (Draw 1) and Turn 3 (Draw 3): the deal, every rule, how the stock works in each, scoring and winning strategy.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,7 +23,7 @@ const FAQ: Faq[] = [
     a: "Build four foundations up by suit from Ace to King. In the seven tableau columns, stack cards down in alternating colours (a red 6 on a black 7). Only Kings go into empty columns, and you turn cards from the stock when you run out of moves.",
   },
   {
-    q: "How many cards do you deal in Solitaire?",
+    q: "How many cards are dealt to the tableau in Solitaire?",
     a: "28 cards go into the tableau: one in the first column, two in the second, up to seven in the last, with only the bottom card of each column face up. The other 24 cards make the stock.",
   },
   {
@@ -48,9 +48,7 @@ export default function Page() {
   return (
     <GuideArticle path={PATH} game="/" headline={TITLE} description={DESCRIPTION} published="2026-11-30" faq={FAQ}>
       <p className="lead">
-        Solitaire (also called Klondike or Patience) is the most-played card game for one person. This guide covers
-        everything: how to set up the cards, every rule, the difference between Turn 1 and Turn 3, and the strategies
-        that turn a losing deal into a win.
+        Solitaire (also called Klondike or Patience) comes in two forms: Turn 1, the relaxed one, and Turn 3, the classic challenge. This guide covers the deal, every rule, what changes about the stock between the two, and the strategies that turn a losing deal into a win.
       </p>
 
       <h2>The objective</h2>
@@ -75,7 +73,7 @@ export default function Page() {
         <li><strong>Tableau:</strong> the seven columns where most of the play happens.</li>
         <li><strong>Stock:</strong> the face-down pile you draw from when you're out of moves.</li>
         <li><strong>Waste:</strong> where cards drawn from the stock land. Only its top card can be played.</li>
-        <li><strong>Foundations:</strong> four piles, one per suit, built up from Ace to King.</li>
+        <li><strong>Foundations:</strong> four piles, one for each suit, running Ace to King.</li>
       </ul>
 
       <h2>The rules, step by step</h2>
@@ -98,8 +96,7 @@ export default function Page() {
       <p>An empty column can take a King, or a run that starts with a King, and nothing else.</p>
       <h3>5. Draw from the stock</h3>
       <p>
-        When you&apos;re stuck, turn cards from the stock onto the waste. The top waste card can be played to the tableau
-        or a foundation. When the stock runs out, turn the waste over to make a new stock.
+        When you&apos;re stuck, turn cards from the stock onto the waste. Whatever card is on top of the waste can go onto a column or up to a foundation. When the stock runs out, turn the waste over to make a new stock.
       </p>
       <h3>6. Build the foundations up by suit</h3>
       <p>

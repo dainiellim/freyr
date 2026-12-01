@@ -7,19 +7,19 @@ import Solitaire from "@/games/solitaire/Solitaire";
 import GuideFigure from "@/components/GuideFigure";
 
 const DESCRIPTION =
-  "Play Solitaire free online. Classic Klondike Turn 1 on a full-screen table: unlimited undo, hints, auto finish and no download or sign-up.";
+  "Classic Solitaire Turn 1 (Draw 1 Klondike), free on a calm full-screen green-felt table. Unlimited undo and hints, no pop-ups, no download or sign-up.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Solitaire – Play Free Klondike Online (Turn 1) | Zolitaire" },
+  title: { absolute: "Solitaire Turn 1 (Draw 1) – Classic Klondike, Free | Zolitaire" },
   description: DESCRIPTION,
   alternates: alternates("en", "/"),
-  openGraph: openGraph("en", "/", { title: "Solitaire – Play Free Online", description: DESCRIPTION }),
+  openGraph: openGraph("en", "/", { title: "Solitaire Turn 1 – Classic Klondike", description: DESCRIPTION }),
 };
 
 const FAQ: Faq[] = [
   {
     q: "Is Solitaire the same as Klondike?",
-    a: "Yes. When most people say Solitaire they mean Klondike: seven columns, a stock pile and four foundations. Solitaire is also the general name for any card game played alone, which is why Spider, FreeCell and Pyramid are called solitaire games too.",
+    a: "Yes. Klondike is the proper name of the game most people simply call Solitaire: seven tableau columns, a stock to draw from and four foundations to fill. Spider, FreeCell and Pyramid count as solitaires too, in the wider sense of card games for one player, but each has its own rules.",
   },
   {
     q: "What does Turn 1 mean?",
@@ -30,12 +30,12 @@ const FAQ: Faq[] = [
     a: "No. Some deals can't be won however well you play, because a card you need is buried under cards that can't move. Turn 1 with unlimited passes through the stock, as played here, gives you the best chance.",
   },
   {
-    q: "How many times can I go through the stock?",
-    a: "As many times as you like. When the stock runs out, click the empty stock spot to turn the waste pile back over and start again.",
+    q: "Is there a limit to passes through the stock?",
+    a: "No limit at all. Once the stock is empty, click its outline and the waste turns back over into a fresh stock for another pass.",
   },
   {
     q: "Can I put any card in an empty column?",
-    a: "No. Only a King, or a run of cards that starts with a King, can go into an empty column.",
+    a: "No. An empty column takes a King only, either on its own or leading the cards stacked below it.",
   },
   {
     q: "Is there an undo button?",
@@ -54,11 +54,9 @@ const FAQ: Faq[] = [
 export default function Home() {
   return (
     <GamePage path="/" name="Solitaire (Klondike Turn 1)" description={DESCRIPTION} faq={FAQ} game={<Solitaire drawCount={1} title="Solitaire" />}>
-      <h1>Play Solitaire online for free</h1>
+      <h1>Classic Solitaire, Turn 1 (Draw 1)</h1>
       <p className="lead">
-        Solitaire, also known as Klondike or Patience, is the card game millions of people learned on their first
-        computer. This is the classic Turn 1 version: one card at a time from the stock, unlimited passes and
-        unlimited undo, on a table that fills your screen.
+        Solitaire Turn 1 (also called Draw 1) is classic Klondike at its most relaxed: the stock is turned one card at a time, so every card stays within reach. Many of us first played it on a family computer; here it is on a green-felt table that fills your screen, with traditional card faces, unlimited passes and unlimited undo. No time limit, and nothing to rush you.
       </p>
       <p>
         Drag a card to move it, or click it to send it to the best place it can go. When the stock is used up and every card is face up,
@@ -69,13 +67,12 @@ export default function Home() {
       <h2>How to play Solitaire</h2>
       <h3>Objective</h3>
       <p>
-        Move all 52 cards to the four <strong>foundations</strong> at the top right. Each foundation holds one suit,
-        built up in order from Ace to King. You win when all four foundations are complete.
+        Move all 52 cards to the four <strong>foundations</strong> at the top right. Each one is reserved for a single suit and filled in sequence, Ace first and King last. You win when all four foundations are complete.
       </p>
       <h3>Setup</h3>
       <p>
         The cards are dealt into seven <strong>tableau</strong> columns. The first column has one card, the second
-        two, and so on up to seven. Only the bottom card of each column is face up. The remaining 24 cards form the{" "}
+        two, and so on up to seven. Each column shows just its last card face up; the rest wait face down. The remaining 24 cards form the{" "}
         <strong>stock</strong> at the top left.
       </p>
       <GuideFigure name="solitaire-layout" />
@@ -84,7 +81,7 @@ export default function Home() {
         <li>In the tableau, build columns <strong>down</strong> in <strong>alternating colours</strong>: a red 7 on a black 8, a black 6 on that red 7.</li>
         <li>You can move a single face-up card, or a whole run of face-up cards, as long as the top card of the run fits where it lands.</li>
         <li>When you move the face-up cards off a face-down card, it turns over.</li>
-        <li>Only a King (or a run starting with a King) can fill an empty column.</li>
+        <li>An emptied column can only be refilled with a King, alone or leading a run.</li>
         <li>Click the stock to turn one card onto the <strong>waste</strong> pile. The top waste card can be played to the tableau or a foundation.</li>
         <li>When the stock is empty, click it to turn the waste back over. There's no limit on passes.</li>
         <li>Foundations build <strong>up by suit</strong>, Ace first. You can also take a card back off a foundation if you need it in the tableau.</li>

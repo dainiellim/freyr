@@ -20,14 +20,14 @@ export const esGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Cómo jugar al Solitario: reglas y estrategias",
+    title: "Reglas del Solitario: robar 1 carta o 3 cartas",
     description:
-      "Aprende a jugar al Solitario (Klondike) paso a paso: la preparación, todas las reglas, 1 carta o 3 cartas, la puntuación y estrategias para ganar más.",
-    h1: "Cómo jugar al Solitario: reglas, preparación y estrategia",
+      "Las reglas del Solitario (Klondike) para robar 1 carta o 3 cartas: el reparto, cada regla, cómo funciona el mazo en cada modo, la puntuación y la estrategia.",
+    h1: "Reglas del Solitario robando 1 o 3 cartas: preparación, juego y estrategia",
     faq: [
       {
         q: "¿Cuáles son las reglas básicas del Solitario?",
-        a: "Construye cuatro bases por palo, del As al Rey. En las siete columnas, apila las cartas en orden descendente y alternando colores (un 6 rojo sobre un 7 negro). Solo un Rey puede ir a una columna vacía, y pasas cartas del mazo cuando te quedas sin jugadas.",
+        a: "Construye cuatro bases por palo, del As al Rey. Las siete columnas se construyen hacia abajo alternando rojo y negro, por ejemplo un 6 rojo sobre un 7 negro. Solo un Rey puede ir a una columna vacía, y pasas cartas del mazo cuando te quedas sin jugadas.",
       },
       {
         q: "¿Cuántas cartas se reparten en el Solitario?",
@@ -53,9 +53,7 @@ export const esGuides: Content = {
     body: (
       <>
         <p className="lead">
-          El Solitario (también llamado Klondike o Paciencia) es el juego de cartas para una persona más jugado del
-          mundo. Esta guía lo explica todo: cómo colocar las cartas, todas las reglas, la diferencia entre robar 1 carta
-          y robar 3, y las estrategias que convierten una partida perdida en una victoria.
+          El Solitario (también llamado Klondike o Paciencia) se juega de dos maneras: robando 1 carta, la más relajada, o robando 3, el desafío clásico. Esta guía explica el reparto, cada regla, qué cambia en el mazo entre un modo y otro, y las estrategias que convierten una partida perdida en una victoria.
         </p>
 
         <h2>El objetivo</h2>
@@ -96,7 +94,7 @@ export const esGuides: Content = {
         </p>
         <h3>3. Destapa las cartas ocultas</h3>
         <p>
-          Cuando quitas la última carta boca arriba de una columna, da la vuelta a la carta boca abajo que había debajo.
+          Al retirar la última carta visible de una columna, gira la que estaba boca abajo justo debajo.
           Liberar estas cartas ocultas es la esencia del juego.
         </p>
         <h3>4. Solo un Rey ocupa una columna vacía</h3>
