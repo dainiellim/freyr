@@ -5,9 +5,7 @@ import type { CSSProperties } from "react";
 import { CARD_RATIO, Slot, useCardWidth } from "@/cards";
 import { cardBackSrc } from "@/cards/back";
 import { loadImage } from "@/components/AssetGate";
-import { BulbIcon, Btn } from "@/components/GameTable";
-import LogoSwitch from "@/components/LogoSwitch";
-import SoundToggle from "@/components/SoundToggle";
+import { Hud } from "@/components/GameTable";
 import { useUi } from "@/i18n/LocaleProvider";
 import { DrawTabs } from "./DrawTabs";
 import type { DrawCount } from "./logic";
@@ -49,21 +47,8 @@ export default function SolitaireSkeleton({ drawCount, title }: { drawCount: Dra
 
   return (
     <section className="table-frame table-skeleton" aria-label={t.game(title)} aria-busy="true">
-      <div className="game-hud">
-        <p className="game-title">{title}</p>
-        <DrawTabs drawCount={drawCount} />
-        <div className="toolbar">
-          <button type="button" className="btn btn-primary" disabled>
-            <span className="icon" aria-hidden>+</span><span className="label">{t.newGame}</span>
-          </button>
-          <Btn icon="↺" label={t.restart} disabled />
-          <Btn icon="↶" label={t.undo} disabled />
-          <Btn icon={<BulbIcon />} label={t.hint} className="btn btn-hint" disabled />
-          <Btn icon="🂠" label={t.cardBack} disabled />
-          <LogoSwitch />
-        </div>
-        <div className="hud-end"><SoundToggle /></div>
-      </div>
+      {/* The game's own bar, every button off until the cards arrive. */}
+      <Hud title={title} tabs={<DrawTabs drawCount={drawCount} />} hint={{}} />
 
       <div className="game-main">
         <div className="felt game-felt">

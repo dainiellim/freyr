@@ -21,7 +21,7 @@ export interface HintButton {
 /** An extra button that only shows up sometimes, e.g. Auto finish. */
 export interface GameAction {
   label: string;
-  icon: string;
+  icon: ReactNode;
   onClick: () => void;
 }
 
@@ -169,24 +169,20 @@ export default function GameTable({
 
   return (
     <section className="table-frame" aria-label={t.game(title)}>
-      <div className="game-hud">
-        {/* The game's name, not the page heading: each page's h1 opens the article below. */}
-        <p className="game-title">{title}</p>
-        {tabs}
-        <div className="toolbar">
-          {buttons}
-          {showHint && <Btn icon={<BulbIcon />} label={t.hint} className="btn btn-hint" onClick={showHint} />}
-          {extra && <Btn icon={extra.icon} label={extra.label} onClick={extra.onClick} />}
-          {cardBacks && (
-            <>
-              <Btn icon="🂠" label={t.cardBack} onClick={() => setPicking(true)} />
-              {characters && <Btn icon={<PeopleIcon />} label={t.characters} onClick={() => setCasting(true)} />}
-              <LogoSwitch />
-            </>
-          )}
-        </div>
-        <div className="hud-end"><SoundToggle /></div>
-      </div>
+      <Hud
+        title={title}
+        tabs={tabs}
+        newGame={newGame}
+        restart={restart}
+        undo={onUndo}
+        canUndo={canUndo}
+        hint={hint ? { onClick: showHint } : false}
+        extra={extra}
+        cardBacks={cardBacks}
+        characters={!!characters}
+        pickBack={() => setPicking(true)}
+        pickCharacters={() => setCasting(true)}
+      />
 
       <div className="game-main">
       <div className={`felt game-felt ${statsPill ? "" : "no-stats"}`}>
@@ -194,7 +190,7 @@ export default function GameTable({
         {live?.marks && <style>{hintCss(live.marks)}</style>}
         {message && <p role="status" className="notice">{message}</p>}
         {/* Moves, time and the game's own counters float at the bottom of the table, in a strip kept clear of cards. */}
-        {/* (Moves, Time, …) (How to play ⌄), side by side under the table. Card tables have no stats pill, so the link sits in the corner, clear of your hand. */}
+        {/* (Moves, Time, …) (How to play ↓), side by side under the table. Card tables have no stats pill, so the link sits in the corner, clear of your hand. */}
         {statsPill ? (
           <div className="game-foot">
           <div className="game-stats" data-testid="status">
@@ -204,10 +200,10 @@ export default function GameTable({
               <span key={c.label}>{c.label} <b>{c.value}</b></span>
             ))}
           </div>
-          <a className="scroll-cue" href="#how-to-play" aria-label={t.howToPlay}><span className="cue-text">{t.howToPlay}</span> <span aria-hidden>⌄</span></a>
+          <a className="scroll-cue" href="#how-to-play" aria-label={t.howToPlay}><span className="cue-text">{t.howToPlay}</span> <DownArrow /></a>
           </div>
         ) : (
-          <a className="scroll-cue in-corner" href="#how-to-play">{t.howToPlay} <span aria-hidden>⌄</span></a>
+          <a className="scroll-cue in-corner" href="#how-to-play">{t.howToPlay} <DownArrow /></a>
         )}
       </div>
         {showStuck && (
@@ -241,11 +237,73 @@ export default function GameTable({
   );
 }
 
+/**
+ * The bar above the table, grouped by what the buttons do: start a game (New game, in brass), step
+ * back (Restart and Undo, joined), get help (Hint) and the game's own action; then the table's look
+ * (card back, characters, logo) and sound on the right. SolitaireSkeleton draws it too, with the
+ * buttons off (no handlers), so the bar doesn't move when the game takes over.
+ */
+export function Hud({
+  title, tabs, newGame, restart, undo, canUndo = false, hint = false, extra, cardBacks = true, characters = false, pickBack, pickCharacters,
+}: {
+  title: string;
+  tabs?: ReactNode;
+  newGame?: () => void;
+  restart?: () => void;
+  undo?: () => void;
+  canUndo?: boolean;
+  /** Whether the game has a Hint button; without `onClick` it shows, switched off. */
+  hint?: { onClick?: () => void } | false;
+  extra?: GameAction | null;
+  cardBacks?: boolean;
+  characters?: boolean;
+  pickBack?: () => void;
+  pickCharacters?: () => void;
+}) {
+  const t = useUi().table;
+  return (
+    <div className="game-hud">
+      {/* The game's name, not the page heading: each page's h1 opens the article below. */}
+      <p className="game-title">{title}</p>
+      {tabs}
+      <span className="hud-divider" aria-hidden />
+      <div className="toolbar">
+        <button type="button" className="btn btn-primary" onClick={newGame} disabled={!newGame}>
+          <span className="icon" aria-hidden>+</span><span className="label">{t.newGame}</span>
+        </button>
+        <div className="btn-group">
+          <Btn icon="↺" label={t.restart} onClick={restart} disabled={!restart} />
+          <Btn icon="↶" label={t.undo} onClick={undo} disabled={!undo || !canUndo} />
+        </div>
+        {hint && <Btn icon={<BulbIcon />} label={t.hint} className="btn btn-hint" onClick={hint.onClick} disabled={!hint.onClick} />}
+        {extra && <Btn icon={extra.icon} label={extra.label} onClick={extra.onClick} />}
+      </div>
+      {cardBacks && (
+        <div className="hud-tools">
+          <Btn icon="🂠" label={t.cardBack} className="btn btn-quiet" onClick={pickBack} disabled={!pickBack} />
+          {characters && <Btn icon={<PeopleIcon />} label={t.characters} className="btn btn-quiet" onClick={pickCharacters} disabled={!pickCharacters} />}
+          <LogoSwitch />
+        </div>
+      )}
+      <div className="hud-end"><SoundToggle /></div>
+    </div>
+  );
+}
+
 export function Btn({ icon, label, ...rest }: { icon: ReactNode; label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" className="btn" aria-label={label} title={label} {...rest}>
       <span className="icon" aria-hidden>{icon}</span><span className="label">{label}</span>
     </button>
+  );
+}
+
+/** The arrow on "How to play": a down arrow with a stem, pointing at the article below. */
+function DownArrow() {
+  return (
+    <svg className="cue-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" />
+    </svg>
   );
 }
 
@@ -258,6 +316,15 @@ function PeopleIcon() {
       <path d="M1 13.5c0-2.6 2-4.4 4.5-4.4S10 10.9 10 13.5z" />
       <circle cx="11.2" cy="5.6" r="2" opacity=".75" />
       <path d="M10.6 9.4c2.4-.2 4.4 1.4 4.4 4.1h-4c0-1.6-.2-2.9-.4-4.1z" opacity=".75" />
+    </svg>
+  );
+}
+
+/** Auto finish: a fast-forward mark (two solid triangles), drawn so it reads as "play it out". */
+export function FastForwardIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round">
+      <path d="M1.8 3.6v8.8L7.6 8zM8.4 3.6v8.8L14.2 8z" />
     </svg>
   );
 }

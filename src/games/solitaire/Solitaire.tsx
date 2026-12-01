@@ -6,7 +6,7 @@ import {
   useCardWidth, useDrag, useMoveAnimation, useStockAnimation, useUndoable,
 } from "@/cards";
 import type { DragSource } from "@/cards";
-import GameTable from "@/components/GameTable";
+import GameTable, { FastForwardIcon } from "@/components/GameTable";
 import { useUi } from "@/i18n/LocaleProvider";
 import { DrawTabs } from "./DrawTabs";
 import { useCountedUndo } from "../useCountedUndo";
@@ -115,7 +115,7 @@ export default function Solitaire({ drawCount, title }: { drawCount: DrawCount; 
       onRestart={() => newGame(state.seed)}
       onUndo={undo}
       canUndo={game.canUndo && !finishing}
-      extra={canAutoFinish(state) && !finishing ? { label: ui.table.autoFinish, icon: "»", onClick: () => setFinishing(true) } : null}
+      extra={canAutoFinish(state) && !finishing ? { label: ui.table.autoFinish, icon: <FastForwardIcon />, onClick: () => setFinishing(true) } : null}
       stuck={stuck ? ui.table.noMovesLeft : undefined}
       counters={[
         { label: ui.table.stock, value: state.stock.length },

@@ -110,7 +110,7 @@ button { font: inherit; }
 .absolute { position: absolute; }
 .relative { position: relative; }
 .cursor-pointer { cursor: pointer; }
-.toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 5px;
   border: 1px solid rgba(255,255,255,.25);
@@ -128,12 +128,30 @@ button { font: inherit; }
 .btn-hint:hover:not(:disabled) { background: rgba(var(--accent-rgb),.2); }
 .btn .icon { font-size: 15px; line-height: 1; }
 .hud-end { margin-left: auto; display: flex; align-items: center; color: #d7e6dc; }
+
+/* The game bar, grouped (Hud in GameTable): New game in brass, Restart and Undo joined as one
+   control, Hint outlined in brass; the table's look (card back, logo) sits quietly on the right. */
+.hud-divider { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.game-hud .btn-primary { background: var(--brass); color: var(--bar); border-color: transparent; box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+.game-hud .btn-primary:hover:not(:disabled) { background: #e2c582; }
+.game-hud .btn-hint { border-color: var(--brass); color: #e8d29a; background: rgba(212,180,106,.12); }
+.game-hud .btn-hint:hover:not(:disabled) { background: rgba(212,180,106,.24); }
+.btn-group { display: inline-flex; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; background: rgba(255,255,255,.1); overflow: hidden; }
+.btn-group .btn { border: 0; border-radius: 0; background: transparent; }
+.btn-group .btn + .btn { border-left: 1px solid rgba(255,255,255,.2); }
+.btn-group .btn:hover:not(:disabled) { background: rgba(255,255,255,.14); }
+.hud-tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.hud-tools + .hud-end { margin-left: 4px; }
+.btn-quiet { background: transparent; border-color: transparent; color: #d7e6dc; }
+.btn-quiet:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; }
+/* Laptop widths: the card back and logo switch go icon-only, so long labels (German) keep one row. */
+@media (max-width: 1099px) { .hud-tools .label, .hud-tools .switch-label { display: none; } }
 .sound-toggle { display: inline-flex; padding: 3px; background: none; border: 0; color: inherit; cursor: pointer; }
 
 .game-main { position: relative; flex: 1; min-height: 0; display: flex; }
 /* The bottom padding is the strip the floating stats sit in; the board sizes itself to fit above it. */
 .game-felt { position: relative; flex: 1; min-width: 0; overflow: hidden; padding: 12px 16px 46px; }
-/* The strip under the table: (stats) (How to play ⌄). */
+/* The strip under the table: (stats) (How to play ↓). */
 .game-foot { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; z-index: 1400; display: flex; align-items: center; gap: 8px; }
 .game-stats {
   display: flex; gap: 18px; padding: 6px 16px; border-radius: 999px;
@@ -178,14 +196,14 @@ button { font: inherit; }
 .dialog-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 
 /* The cue that there's more below the table. */
-/* "How to play ⌄": a pill beside the stats, styled like them. */
+/* "How to play ↓": a pill beside the stats, styled like them. */
 .scroll-cue {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
   background: rgba(0,0,0,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   box-shadow: 0 2px 8px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
   color: #cfe3d6; font-size: 11.5px; text-decoration: none; white-space: nowrap;
 }
-.scroll-cue span[aria-hidden] { font-size: 13px; line-height: 1; translate: 0 -2px; }
+.scroll-cue .cue-arrow { flex: none; display: block; }
 .game-foot .scroll-cue { opacity: .9; }
 @media (max-width: 600px) {
   .scroll-cue .cue-text { display: none; }
@@ -213,9 +231,13 @@ button { font: inherit; }
   .btn { padding: 6px 10px; }
   .game-title { font-size: 15px; }
   .game-felt { padding: 8px 4px 42px; }
-  /* Two rows: name, tabs and sound; then the buttons, icons only except New game. */
-  .hud-end { order: 1; }
-  .toolbar { order: 2; width: 100%; flex-wrap: nowrap; }
+  /* Two rows: the name and tabs; then the buttons (icons only) and, on the right, the card back,
+     logo and sound. The ::after is the line break between the rows. */
+  .hud-divider { display: none; }
+  .game-hud::after { content: ""; order: 2; flex-basis: 100%; height: 0; margin-top: -6px; }
+  .toolbar { order: 3; flex-wrap: nowrap; }
+  .hud-tools { order: 4; }
+  .hud-end { order: 5; }
   .btn-primary .label { display: none; }
   .switch-label { display: none; }
   .game-stats { gap: 12px; padding: 5px 12px; }
