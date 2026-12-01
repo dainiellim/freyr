@@ -6,7 +6,7 @@ import GuideFigure from "@/components/GuideFigure";
 import type { Faq } from "@/components/GamePage";
 
 const PATH = "/guides/how-to-play-solitaire";
-const TITLE = "Solitaire Rules: Turn 1 vs Turn 3, Setup and Strategy";
+const TITLE = "How to Play Solitaire: Turn 1 & Turn 3 Rules";
 const DESCRIPTION =
   "Klondike Solitaire rules for Turn 1 (Draw 1) and Turn 3 (Draw 3): the deal, every rule, how the stock works in each, scoring and winning strategy.";
 
@@ -107,8 +107,8 @@ export default function Page() {
       <h2>Turn 1 vs Turn 3</h2>
       <p>
         The one rule that changes most between versions is how many cards you turn from the stock. In{" "}
-        <Link href="/">Turn 1</Link> you turn one card at a time and every stock card can be played. In{" "}
-        <Link href="/solitaire-turn-3">Turn 3</Link> you turn three at a time and only the top one is playable, so
+        <Link href="/">Turn 1</Link> (also called Draw 1) you turn one card at a time and every stock card can be played. In{" "}
+        <Link href="/solitaire-turn-3">Turn 3</Link> (Draw 3) you turn three at a time and only the top one is playable, so
         the two cards under it are out of reach until you play it. Turn 3 is the classic challenge; Turn 1 is the
         relaxed game.
       </p>

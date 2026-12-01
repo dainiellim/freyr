@@ -20,10 +20,10 @@ export const frGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Règles du Solitaire : pioche 1 carte ou 3 cartes",
+    title: "Comment jouer au Solitaire : 1 ou 3 cartes",
     description:
       "Les règles du Solitaire (Klondike) en pioche 1 carte et 3 cartes : la donne, chaque règle, le rôle de la pioche dans chaque mode, le décompte et la stratégie.",
-    h1: "Règles du Solitaire en pioche 1 ou 3 cartes : mise en place, jeu et stratégie",
+    h1: "Comment jouer au Solitaire en pioche 1 ou 3 cartes : règles et stratégie",
     faq: [
       {
         q: "Quelles sont les règles de base du Solitaire ?",
