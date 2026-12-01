@@ -53,9 +53,12 @@ Analytics in the Worker's settings; the privacy policy describes both.
 
 Six languages are live: English (at the root), Spanish, Brazilian Portuguese, German, French and Italian
 (`src/i18n/`). Interface text is in `src/i18n/ui.ts`. A language goes live when it is added to `LIVE` in
-`src/i18n/locales.ts`; until then the language menu shows it as "coming soon". The how-to-play guides stay English only.
+`src/i18n/locales.ts`; until then the language menu shows it as "coming soon". Every page is translated, guides included.
 
-- `src/app/[locale]/` is the route for `/es`, `/pt`, `/de`, `/fr` and `/it`, at the same English slugs (`/es/freecell`).
+- `src/app/[locale]/` is the route for `/es`, `/pt`, `/de`, `/fr` and `/it`, at the same English slugs (`/es/freecell`,
+  `/es/guides/how-to-play-freecell`).
+- The guides' text is in `src/i18n/content/guides/<code>.tsx`; their pictures keep their English labels (only the
+  alt text and captions are translated, in `ui.ts`).
 - `src/i18n/content/<code>.tsx` holds each language's page text (titles, descriptions, articles, FAQs), registered
   in `src/i18n/content/index.ts`. Write it for how that language searches, not word for word, and pair the local
   name with the English one in titles, descriptions and opening paragraphs: "Solitario Spider (Spider Solitaire)",

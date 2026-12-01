@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { HREFLANG, LANG_TAG, LOCALES, LOCALE_INFO, isLive, isTranslated, localePath, splitLocale } from "@/i18n/locales";
+import { HREFLANG, LANG_TAG, LOCALES, LOCALE_INFO, isLive, localePath, splitLocale } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
 import { useLocale, useUi } from "@/i18n/LocaleProvider";
 
@@ -45,8 +45,7 @@ export default function LanguagePicker({ inHeader = false }: { inHeader?: boolea
           {LOCALES.map((l) => (
             <li key={l} role="option" aria-selected={l === current}>
               {isLive(l) ? (
-                // A guide is English only, so the other languages open their home page.
-                <a href={localePath(l, isTranslated(path) ? path : "/")} hrefLang={HREFLANG[l]} lang={LANG_TAG[l]}>
+                <a href={localePath(l, path)} hrefLang={HREFLANG[l]} lang={LANG_TAG[l]}>
                   <Flag locale={l} />
                   {LOCALE_INFO[l].label}
                 </a>

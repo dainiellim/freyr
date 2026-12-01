@@ -1,5 +1,10 @@
 import type { Translation } from "../locales";
 import type { Content } from "./types";
+import { deGuides } from "./guides/de";
+import { esGuides } from "./guides/es";
+import { frGuides } from "./guides/fr";
+import { itGuides } from "./guides/it";
+import { ptGuides } from "./guides/pt";
 import { de } from "./de";
 import { es } from "./es";
 import { fr } from "./fr";
@@ -10,11 +15,19 @@ import { pt } from "./pt";
  * Every translated page, by language. A language's pages go in i18n/content/<code>.tsx and are
  * added here; the language goes live when it's also added to LIVE in i18n/locales.ts.
  */
-export const CONTENT: Record<Translation, Content> = { es, pt, de, fr, it };
+export const CONTENT: Record<Translation, Content> = {
+  es: { ...es, ...esGuides },
+  pt: { ...pt, ...ptGuides },
+  de: { ...de, ...deGuides },
+  fr: { ...fr, ...frGuides },
+  it: { ...it, ...itGuides },
+};
 
-/** The pages each translation has: every page except the how-to-play guides (English only). */
+/** The pages each translation has: every page, the how-to-play guides included (i18n/content/guides). */
 export const PATHS = [
   "/", "/solitaire-turn-3", "/spider-solitaire", "/spider-solitaire-2-suits", "/spider-solitaire-4-suits",
   "/freecell", "/pyramid-solitaire", "/spades", "/hearts", "/mahjong",
+  "/guides", "/guides/how-to-play-solitaire", "/guides/how-to-play-spider-solitaire", "/guides/how-to-play-freecell",
+  "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
   "/all-games", "/about", "/privacy", "/terms",
 ];

@@ -13,23 +13,25 @@ const hasPage = (locale: (typeof LIVE)[number], path: string) => locale === "en"
 /**
  * Every page in every live language. Each translated page lists all its language versions
  * (xhtml:link hreflang), the same set as the page's own <link rel="alternate">, so Google pairs
- * them up from either place. The English-only guides are listed once, with no alternates.
+ * them up from either place.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const translated: { path: string; priority: number; images?: string[] }[] = [
+  const all: { path: string; priority: number; images?: string[] }[] = [
     ...GAMES.filter((g) => g.ready).map((g) => ({
       path: g.path,
       priority: g.path === "/" ? 1 : 0.9,
       // Image sitemap entries, so Google Images finds the guide pictures.
       images: (g.images ?? []).map(guideUrl),
     })),
+    { path: "/guides", priority: 0.6 },
+    ...GUIDE_PAGES.map((g) => ({ path: g.path, priority: 0.7 })),
     { path: "/all-games", priority: 0.6 },
     { path: "/about", priority: 0.3 },
     { path: "/privacy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
   ];
 
-  const pages = translated.flatMap(({ path, priority, images }) =>
+  const pages = all.flatMap(({ path, priority, images }) =>
     LIVE.filter((l) => hasPage(l, path)).map((locale) => ({
       url: abs(localePath(locale, path)),
       priority,
@@ -37,6 +39,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: languageUrls(path, abs) },
     })),
   );
-  const guides = [{ url: abs("/guides"), priority: 0.6 }, ...GUIDE_PAGES.map((g) => ({ url: abs(g.path), priority: 0.7 }))];
-  return [...pages, ...guides];
+  return pages;
 }

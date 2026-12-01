@@ -1,7 +1,7 @@
 /**
  * The site's languages. English lives at the root (/freecell); each translation lives under its
  * own prefix with the same English slugs (/es/freecell), as on justplaycards.net. Every page is
- * translated except the how-to-play guides (/guides and /guides/…), which stay English only.
+ * translated, the how-to-play guides included.
  *
  * English first, then the five with the best return for solitaire and card games: Spanish,
  * Portuguese (Brazilian, where most players are), German, French and Italian.
@@ -40,12 +40,9 @@ export const HREFLANG: Record<Locale, string> = { en: "en", es: "es", pt: "pt", 
 /** For og:locale. */
 export const OG_LOCALE: Record<Locale, string> = { en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", it: "it_IT" };
 
-/** False for the pages that are English only: the how-to-play guides. */
-export const isTranslated = (path: string) => path !== "/guides" && !path.startsWith("/guides/");
-
 /** `path` (an English path like "/freecell") in `locale`. An English-only page stays at its English path. */
 export const localePath = (locale: Locale, path: string) =>
-  locale === "en" || !isTranslated(path) ? path : `/${locale}${path === "/" ? "" : path}`;
+  locale === "en" ? path : `/${locale}${path === "/" ? "" : path}`;
 
 /** Splits "/es/freecell" into its locale and English path. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
@@ -65,15 +62,15 @@ export const languageUrls = (path: string, url: (p: string) => string = (p) => p
  * engines treat them as translations, not duplicates.
  */
 export const alternates = (locale: Locale, path: string) =>
-  isTranslated(path) ? { canonical: localePath(locale, path), languages: languageUrls(path) } : { canonical: path };
+  ({ canonical: localePath(locale, path), languages: languageUrls(path) });
 
 /** The one sharing picture for every page and language: the AZ mark and "Zolitaire.io" on felt (public/og.png). */
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Zolitaire.io" };
 
 /**
  * Metadata `openGraph` for a page. A page's openGraph replaces its layout's rather than merging
- * with it, so every page needs the site name, type and locale, not just its title. Translated
- * pages also list the page's other live languages (og:locale:alternate).
+ * with it, so every page needs the site name, type and locale, not just its title. It also lists
+ * the page's other live languages (og:locale:alternate).
  */
 export const openGraph = (locale: Locale, path: string, og: { title: string; description: string; type?: "website" | "article" }) => ({
   siteName: "Zolitaire",
@@ -83,5 +80,5 @@ export const openGraph = (locale: Locale, path: string, og: { title: string; des
   description: og.description,
   locale: OG_LOCALE[locale],
   images: [OG_IMAGE],
-  ...(isTranslated(path) ? { alternateLocale: LIVE.filter((l) => l !== locale).map((l) => OG_LOCALE[l]) } : {}),
+  alternateLocale: LIVE.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
 });

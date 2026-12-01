@@ -73,7 +73,7 @@ export default async function Page({ params }: { params: Params }) {
   const guide = GUIDE_PAGES.find((g) => g.path === path);
   if (guide) {
     return (
-      <GuideArticle path={path} locale={locale} game={guide.game} headline={page.h1 ?? page.title} description={page.description} published="2026-11-30" faq={page.faq ?? []}>
+      <GuideArticle path={path} locale={locale} game={guide.game} headline={page.h1 ?? page.title} description={page.description} published="2026-12-01" faq={page.faq ?? []}>
         {page.body}
       </GuideArticle>
     );

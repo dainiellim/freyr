@@ -60,7 +60,7 @@ export default function GamePage({
         {guide && (
           <p className="guide-link">
             {ui.page.guideAsk}{" "}
-            <Link href={p(guide.path)} hrefLang={locale === "en" ? undefined : "en"}><strong>{ui.page.guideCta(ui.guideGame[guide.game])}</strong></Link>{ui.page.inEnglish}
+            <Link href={p(guide.path)}><strong>{ui.page.guideCta(ui.guideGame[guide.game])}</strong></Link>
           </p>
         )}
 
