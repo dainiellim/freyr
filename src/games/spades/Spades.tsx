@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { randomSeed } from "@/cards";
 import { useUi } from "@/i18n/LocaleProvider";
-import { cardName } from "@/i18n/ui";
+import { cardName, characterName } from "@/i18n/ui";
 import type { Card } from "@/cards";
 import GameTable from "@/components/GameTable";
 import VariantTabs from "@/components/VariantTabs";
@@ -58,7 +58,7 @@ export default function Spades() {
   // You, then whoever sits left, across and right (chosen in the Characters dialog).
   const table = useTable();
   const cast = [null, ...table];
-  const names = [t.you, ...table.map((id) => characterById(id).name)];
+  const names = [t.you, ...table.map((id) => characterName(ui, characterById(id)))];
   const partner = names[partnerOf(YOU)];
   const yourTurn = playing && round.turn === YOU;
   const yourBid = bidding && state.bidder === YOU;

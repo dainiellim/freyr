@@ -12,7 +12,7 @@ const p = (path: string) => localePath("it", path);
 
 export const itGuides: Content = {
   "/guides": {
-    title: "Come Giocare: Guide ai Giochi di Carte",
+    title: "Come giocare: guide ai giochi di carte",
     description:
       "Guide passo passo a Solitario, Spider, FreeCell, Piramide, Spades, Cuori e Mahjong: preparazione, regole, punteggio e strategia per vincere.",
     h1: "Come si gioca: le guide",
@@ -20,7 +20,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Come Giocare al Solitario (Klondike): Regole",
+    title: "Come giocare al Solitario (Klondike): regole",
     description:
       "Impara a giocare al Solitario (Klondike) passo passo: preparazione, tutte le regole, 1 carta o 3 carte, punteggio e strategie per vincere più partite.",
     h1: "Come giocare al Solitario: regole, preparazione e strategia",
@@ -187,7 +187,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-spider-solitaire": {
-    title: "Come Giocare al Solitario Spider: Regole",
+    title: "Come giocare al Solitario Spider: regole",
     description:
       "Impara a giocare al Solitario Spider (Spider Solitaire): due mazzi, tutte le regole, cosa cambia tra 1, 2 e 4 semi e strategie per svuotare il tavolo.",
     h1: "Come giocare al Solitario Spider: regole e strategia",
@@ -335,7 +335,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-freecell": {
-    title: "Come Giocare a FreeCell: Regole e Strategia",
+    title: "Come giocare a FreeCell: regole e strategia",
     description:
       "Impara a giocare a FreeCell: la preparazione, come funzionano le celle libere, come spostare le scale e le strategie per vincere quasi ogni partita.",
     h1: "Come giocare a FreeCell: regole, preparazione e strategia",
@@ -456,7 +456,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-pyramid-solitaire": {
-    title: "Come Giocare al Solitario Piramide (Pyramid)",
+    title: "Come giocare al Solitario Piramide (Pyramid)",
     description:
       "Impara a giocare al Solitario Piramide (Pyramid Solitaire): la piramide di 28 carte, le coppie che fanno 13, mazzo e scarti, e come liberare la cima.",
     h1: "Come giocare al Solitario Piramide: regole e strategia",
@@ -581,7 +581,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-spades": {
-    title: "Come Giocare a Spades (Picche): Regole e Punti",
+    title: "Come giocare a Spades (Picche): regole e punti",
     description:
       "Impara a giocare a Spades (Picche): distribuzione, dichiarazione con il compagno, dichiarare 0 (Nil), prese, punteggio e prese in più, con strategia.",
     h1: "Come giocare a Spades: regole, dichiarazione, punteggio e strategia",
@@ -721,7 +721,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-hearts": {
-    title: "Come Giocare a Cuori (Hearts): Regole e Consigli",
+    title: "Come giocare a Cuori (Hearts): regole e consigli",
     description:
       "Impara a giocare a Cuori (Hearts): il passaggio delle carte, rompere i cuori, la Donna di picche, fare cappotto e la strategia per tenere basso il punteggio.",
     h1: "Come giocare a Cuori: regole, passaggio delle carte, punteggio e strategia",
@@ -849,7 +849,7 @@ export const itGuides: Content = {
   },
 
   "/guides/how-to-play-mahjong": {
-    title: "Come Giocare al Mahjong Solitario: Regole",
+    title: "Come giocare al Mahjong Solitario: regole",
     description:
       "Impara a giocare al Mahjong Solitario (Mahjong Solitaire): quali tessere sono libere, come abbinarle, semi, venti e draghi, e strategie per svuotare il tavolo.",
     h1: "Come giocare al Mahjong Solitario: regole, tessere e strategia",

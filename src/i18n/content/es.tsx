@@ -15,7 +15,7 @@ const p = (path: string) => localePath("es", path);
 
 export const es: Content = {
   "/": {
-    title: "Solitario Clásico Gratis (Solitaire Klondike)",
+    title: "Solitario clásico gratis (Solitaire Klondike)",
     description:
       "Juega gratis al Solitario clásico (Solitaire Klondike) robando de una en una, a pantalla completa: deshacer ilimitado, pistas y sin descargas ni registro.",
     name: "Solitario (Klondike, 1 carta)",
@@ -123,7 +123,7 @@ export const es: Content = {
   },
 
   "/solitaire-turn-3": {
-    title: "Solitario 3 Cartas (Turn 3) – Juega Gratis",
+    title: "Solitario 3 cartas (Turn 3) – Juega gratis",
     description:
       "Juega gratis al Solitario de 3 cartas (Solitaire Turn 3 o Draw 3): la forma clásica y más difícil de jugar, con deshacer ilimitado y sin registro.",
     name: "Solitario 3 cartas (Klondike robando tres)",
@@ -223,7 +223,7 @@ export const es: Content = {
   },
 
   "/spider-solitaire": {
-    title: "Solitario Spider (Spider Solitaire) Gratis",
+    title: "Solitario Spider (Spider Solitaire) gratis",
     description:
       "Juega gratis al Solitario Spider (Spider Solitaire) online: el clásico de 1 palo, y también 2 y 4 palos. Escaleras del Rey al As, deshacer y pistas.",
     name: "Solitario Spider",
@@ -310,7 +310,7 @@ export const es: Content = {
   },
 
   "/spider-solitaire-2-suits": {
-    title: "Spider 2 Palos (2 Suits) – Solitario Gratis",
+    title: "Spider 2 palos (2 Suits) – Solitario gratis",
     description:
       "Juega gratis al Solitario Spider de 2 palos (Spider Solitaire 2 Suits): picas y corazones, dos barajas y escaleras del Rey al As. Deshacer y pistas.",
     name: "Solitario Spider 2 palos",
@@ -376,7 +376,7 @@ export const es: Content = {
   },
 
   "/spider-solitaire-4-suits": {
-    title: "Spider 4 Palos (4 Suits) – Solitario Gratis",
+    title: "Spider 4 palos (4 Suits) – Solitario gratis",
     description:
       "Juega gratis al Solitario Spider de 4 palos (Spider Solitaire 4 Suits), el más difícil: los cuatro palos y dos barajas. Deshacer ilimitado y pistas.",
     name: "Solitario Spider 4 palos",
@@ -437,7 +437,7 @@ export const es: Content = {
   },
 
   "/freecell": {
-    title: "Carta Blanca (FreeCell) – Solitario Gratis",
+    title: "Carta Blanca (FreeCell) – Solitario gratis",
     description:
       "Juega gratis a Carta Blanca (FreeCell), el solitario de Windows: 52 cartas boca arriba, cuatro celdas libres y casi todas las partidas ganables. Sin registro.",
     name: "Carta Blanca (FreeCell)",
@@ -540,7 +540,7 @@ export const es: Content = {
   },
 
   "/freecell-3-cells": {
-    title: "Carta Blanca 3 Celdas (FreeCell 3 Cells)",
+    title: "Carta Blanca 3 celdas (FreeCell 3 Cells)",
     description:
       "Juega gratis a Carta Blanca con 3 celdas libres (FreeCell 3 Cells): una celda menos que el clásico y cada jugada pesa más. Deshacer ilimitado y pistas.",
     name: "Carta Blanca 3 celdas (FreeCell)",
@@ -622,7 +622,7 @@ export const es: Content = {
   },
 
   "/freecell-2-cells": {
-    title: "Carta Blanca 2 Celdas (FreeCell 2 Cells)",
+    title: "Carta Blanca 2 celdas (FreeCell 2 Cells)",
     description:
       "FreeCell 2 Cells gratis online: Carta Blanca con solo 2 celdas libres, la mitad que el clásico. Una prueba real de planificación, con pistas y sin registro.",
     name: "Carta Blanca 2 celdas (FreeCell)",
@@ -705,7 +705,7 @@ export const es: Content = {
   },
 
   "/freecell-1-cell": {
-    title: "Carta Blanca 1 Celda (FreeCell 1 Cell)",
+    title: "Carta Blanca 1 celda (FreeCell 1 Cell)",
     description:
       "Carta Blanca con una sola celda (FreeCell 1 Cell), el FreeCell más difícil, para expertos. Mismo reparto y reglas. Juega gratis, sin descargas ni registro.",
     name: "Carta Blanca 1 celda (FreeCell)",
@@ -787,7 +787,7 @@ export const es: Content = {
   },
 
   "/pyramid-solitaire": {
-    title: "Solitario Pirámide (Pyramid) – Juega Gratis",
+    title: "Solitario Pirámide (Pyramid) – Juega gratis",
     description:
       "Juega gratis al Solitario Pirámide (Pyramid Solitaire): forma parejas que sumen 13 para despejar la pirámide, con 1, 3 o infinitas vueltas al mazo.",
     name: "Solitario Pirámide",
@@ -870,7 +870,7 @@ export const es: Content = {
   },
 
   "/spades": {
-    title: "Spades (Picas) – Juego de Cartas Gratis",
+    title: "Spades (Picas) – Juego de cartas gratis",
     description:
       "Juega gratis al Spades (Picas) online con un compañero contra dos rivales del ordenador. Apuesta, gana bazas y juega a 250 o 500 puntos. Sin registro.",
     name: "Spades (Picas)",
@@ -945,7 +945,7 @@ export const es: Content = {
   },
 
   "/hearts": {
-    title: "Corazones (Hearts) – Juego de Cartas Gratis",
+    title: "Corazones (Hearts) – Juego de cartas gratis",
     description:
       "Juega gratis a Corazones (Hearts) contra tres jugadores del ordenador. Pasa tres cartas, evita los corazones y la Reina de picas, o llévatelo todo.",
     name: "Corazones (Hearts)",
@@ -1015,7 +1015,7 @@ export const es: Content = {
   },
 
   "/mahjong": {
-    title: "Mahjong Solitario (Solitaire) Gratis Online",
+    title: "Mahjong Solitario (Mahjong Solitaire) gratis",
     description:
       "Juega gratis al Mahjong Solitario (Mahjong Solitaire) online. Empareja fichas libres iguales hasta vaciar el tablero; todas las partidas tienen solución.",
     name: "Mahjong Solitario",
@@ -1076,7 +1076,7 @@ export const es: Content = {
   },
 
   "/all-games": {
-    title: "Todos los Juegos – Solitarios y Cartas Gratis",
+    title: "Todos los juegos – Solitarios y cartas gratis",
     description:
       "Todos los juegos gratis de Zolitaire: Solitario de 1 y 3 cartas, Spider, FreeCell, Pirámide, Spades, Corazones y Mahjong. Sin descargas y sin registro.",
     h1: "Todos los juegos",
@@ -1159,7 +1159,7 @@ export const es: Content = {
   },
 
   "/privacy": {
-    title: "Política de Privacidad",
+    title: "Política de privacidad",
     description:
       "Qué datos recoge Zolitaire: sin cuentas ni correo. Datos de juego en tu navegador, registros del servidor, Cloudflare, Google Analytics, contacto y AdSense.",
     body: (
@@ -1232,7 +1232,7 @@ export const es: Content = {
   },
 
   "/terms": {
-    title: "Términos de Uso",
+    title: "Términos de uso",
     description:
       "Las condiciones para usar los solitarios y juegos de cartas gratis de Zolitaire: uso personal, anuncios de terceros y ausencia de garantías.",
     body: (

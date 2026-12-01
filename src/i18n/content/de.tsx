@@ -8,8 +8,8 @@ import type { Content } from "./types";
 /**
  * German pages. Written for how German speakers search, not word for word from English:
  * "Solitär" (with "Solitaire", "Klondike" and "Patience") on the home page, "Spider Solitär",
- * "Pyramide Solitär", "Mahjong kostenlos", and the English card-game names Spades and Hearts
- * paired with "Pik" and "Herzen". Informal du, and the card terms used in i18n/ui.ts: Talon,
+ * "Pyramide Solitär", "Mahjong kostenlos", Spades paired with "Pik", and Hearts under its German
+ * name "Schwarze Lady (Hearts)". Informal du, and the card terms used in i18n/ui.ts: Talon,
  * Ablage, Zielstapel, Spalten, Farben, Stich, Ansage, Überstiche.
  */
 const p = (path: string) => localePath("de", path);
@@ -445,7 +445,7 @@ export const de: Content = {
   "/freecell": {
     title: "FreeCell Solitär kostenlos online spielen",
     description:
-      "Spiel FreeCell (Freecell Solitaire) kostenlos: alle 52 Karten offen, vier freie Zellen, und fast jedes Spiel ist lösbar. Ohne Download und ohne Anmeldung.",
+      "Spiel FreeCell (FreeCell Solitaire) kostenlos: alle 52 Karten offen, vier freie Zellen, und fast jedes Spiel ist lösbar. Ohne Download und ohne Anmeldung.",
     name: "FreeCell",
     faq: [
       {
@@ -481,7 +481,7 @@ export const de: Content = {
       <>
         <h1>FreeCell kostenlos online spielen</h1>
         <p className="lead">
-          FreeCell (Freecell Solitaire), bekannt aus Windows, ist die Patience, bei der nichts verborgen ist. Alle 52
+          FreeCell (FreeCell Solitaire), bekannt aus Windows, ist die Patience, bei der nichts verborgen ist. Alle 52
           Karten werden offen ausgeteilt, und vier freie Zellen geben dir Spielraum. Fast jedes Spiel ist lösbar, jedes
           Spiel ist also ein Rätsel mit einer Lösung.
         </p>
@@ -945,20 +945,20 @@ export const de: Content = {
           <li><strong>Duck dich, sobald du deine Ansage hast.</strong> Zusätzliche Stiche werden zu Überstichen.</li>
         </ol>
         <p>
-          Lieber jeder gegen jeden? Spiel <Link href={p("/hearts")}>Hearts</Link>.
+          Lieber jeder gegen jeden? Spiel <Link href={p("/hearts")}>Schwarze Lady</Link>.
         </p>
       </>
     ),
   },
 
   "/hearts": {
-    title: "Hearts (Herzen) – Kartenspiel kostenlos online",
+    title: "Schwarze Lady (Hearts) – Kartenspiel kostenlos",
     description:
-      "Spiel Hearts (Herzen) kostenlos gegen drei Computer-Spieler. Gib drei Karten weiter, meide Herz und die Pik-Dame, oder hol dir alle Punkte auf einmal.",
-    name: "Hearts",
+      "Spiel Schwarze Lady (Hearts) kostenlos gegen drei Computer-Spieler. Gib drei Karten weiter, meide Herz und die Pik-Dame, oder hol dir alle Punkte auf einmal.",
+    name: "Schwarze Lady (Hearts)",
     faq: [
       {
-        q: "Wie gewinnt man Hearts?",
+        q: "Wie gewinnt man bei Schwarze Lady?",
         a: "Mit den wenigsten Punkten, wenn jemand die Grenze erreicht (100 Punkte, oder 50 bei einem kurzen Spiel). Jede Herzkarte, die du bekommst, zählt 1 Punkt, die Pik-Dame 13.",
       },
       {
@@ -980,13 +980,13 @@ export const de: Content = {
     ],
     body: (
       <>
-        <h1>Hearts kostenlos online spielen</h1>
+        <h1>Schwarze Lady kostenlos online spielen</h1>
         <p className="lead">
-          Hearts (auf Deutsch auch Herzen) ist das Stichspiel, bei dem Stiche schlechte Nachrichten sind. Meide Herz und
+          Schwarze Lady (Hearts) ist das Stichspiel, bei dem Stiche schlechte Nachrichten sind. Meide Herz und
           die Pik-Dame, oder hol dir alle auf einmal. Spiel gegen drei Computer-Spieler, bis 100 oder 50 Punkte.
         </p>
 
-        <h2>So spielst du Hearts</h2>
+        <h2>So spielst du Schwarze Lady</h2>
         <h3>Ziel</h3>
         <p>Die wenigsten Punkte haben, wenn jemand die Grenze erreicht.</p>
         <h3>Das Weitergeben</h3>
@@ -1086,7 +1086,7 @@ export const de: Content = {
   "/all-games": {
     title: "Alle Spiele – Patiencen und Kartenspiele",
     description:
-      "Alle kostenlosen Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, Spades, Hearts und Mahjong. Ohne Download und Anmeldung.",
+      "Alle kostenlosen Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, Spades, Schwarze Lady und Mahjong. Ohne Download und Anmeldung.",
     h1: "Alle Spiele",
     lede: "Alle Spiele sind kostenlos und laufen im Browser, ohne Download und ohne Anmeldung.",
   },
@@ -1120,7 +1120,7 @@ export const de: Content = {
 
             <h2>Die Websites</h2>
             <ul>
-              <li><a href={withRef("https://justplaycards.net", "about")}>justplaycards.net</a>: Patiencen, Hearts und weitere Kartenspiele in einem fröhlichen, bunten Cartoon-Stil</li>
+              <li><a href={withRef("https://justplaycards.net", "about")}>justplaycards.net</a>: Patiencen, Schwarze Lady und weitere Kartenspiele in einem fröhlichen, bunten Cartoon-Stil</li>
               <li><a href={withRef("https://justplay2048.com", "about")}>justplay2048.com</a>: 2048 und seine Varianten</li>
               <li><a href={withRef("https://justplaysnake.net", "about")}>justplaysnake.net</a>: das klassische Snake-Spiel</li>
               <li><a href={withRef("https://playwords.org", "about")}>playwords.org</a>: Wortspiele wie Galgenmännchen und Wortsuche</li>
@@ -1184,7 +1184,7 @@ export const de: Content = {
         <h2>Deine Spieldaten</h2>
         <p>
           Wie viele Spiele du gespielt und gewonnen hast, ob der Ton an ist, deine Kartenrückseite und wer an den Tischen
-          von Spades und Hearts mit dir sitzt, wird im lokalen Speicher deines eigenen Browsers gespeichert, damit es beim
+          von Spades und Schwarze Lady mit dir sitzt, wird im lokalen Speicher deines eigenen Browsers gespeichert, damit es beim
           nächsten Besuch noch da ist. Diese Daten verlassen nie dein Gerät, und wenn du deine Browserdaten löschst,
           sind sie weg. Andere Einstellungen (etwa 1 oder 3 Karten ziehen) und das laufende Spiel werden nicht
           gespeichert: Sie bleiben erhalten, solange du dich auf der Website bewegst, und beim Neuladen der Seite
@@ -1259,7 +1259,7 @@ export const de: Content = {
 
         <h2>Die Spiele</h2>
         <p>
-          Solitär, Spider, FreeCell, Pyramide, Spades, Hearts und Mahjong Solitär sind traditionelle Spiele, die viele
+          Solitär, Spider, FreeCell, Pyramide, Spades, Schwarze Lady und Mahjong Solitär sind traditionelle Spiele, die viele
           Websites und Apps gemeinsam haben. Code, Grafiken und Texte dieser Website sind eigene Werke, mit Ausnahme der
           unten genannten Materialien, und dürfen ohne Erlaubnis nicht kopiert oder erneut veröffentlicht werden.
         </p>

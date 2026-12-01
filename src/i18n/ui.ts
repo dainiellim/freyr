@@ -1,5 +1,9 @@
 import type { Card, Suit } from "@/cards";
 import type { Locale } from "./locales";
+import { ja } from "./ui-ja";
+import { ko } from "./ui-ko";
+import { zh } from "./ui-zh";
+import { zhTw } from "./ui-zh-tw";
 
 /**
  * Every piece of interface text: the header and footer, the frame around the articles, and
@@ -135,6 +139,8 @@ const en = {
       robert: "Retired teacher", sophie: "Architect", daniel: "Chef", margaret: "Bridge club champion",
       james: "Fisherman", priya: "Doctor", hiroshi: "Watchmaker", elena: "Painter",
     } as Record<string, string>,
+    /** The characters' names in the language's own script (ロバート, 로버트, 罗伯特). Latin-script languages leave it empty. */
+    names: {} as Record<string, string>,
   },
   tiles: {
     honours: { E: "East wind", S: "South wind", W: "West wind", N: "North wind", R: "Red dragon", G: "Green dragon", B: "White dragon" } as Record<string, string>,
@@ -330,6 +336,7 @@ const es: Ui = {
       robert: "Profesor jubilado", sophie: "Arquitecta", daniel: "Chef", margaret: "Campeona del club de bridge",
       james: "Pescador", priya: "Médica", hiroshi: "Relojero", elena: "Pintora",
     },
+    names: {},
   },
   tiles: {
     honours: { E: "Viento del este", S: "Viento del sur", W: "Viento del oeste", N: "Viento del norte", R: "Dragón rojo", G: "Dragón verde", B: "Dragón blanco" },
@@ -518,6 +525,7 @@ const pt: Ui = {
       robert: "Professor aposentado", sophie: "Arquiteta", daniel: "Chef de cozinha", margaret: "Campeã do clube de bridge",
       james: "Pescador", priya: "Médica", hiroshi: "Relojoeiro", elena: "Pintora",
     },
+    names: {},
   },
   tiles: {
     honours: { E: "Vento leste", S: "Vento sul", W: "Vento oeste", N: "Vento norte", R: "Dragão vermelho", G: "Dragão verde", B: "Dragão branco" },
@@ -592,7 +600,7 @@ const de: Ui = {
   nav: {
     home: "Zolitaire.io Startseite", games: "Spiele",
     solitaire: "Solitär", spider: "Spider", spiderRest: " Solitär", freecell: "FreeCell", pyramid: "Pyramide",
-    spades: "Spades", hearts: "Hearts", all: "Alle", allRest: " Spiele",
+    spades: "Spades", hearts: "Schwarze Lady", all: "Alle", allRest: " Spiele",
   },
   footer: {
     site: "Website", allGames: "Alle Spiele", howToPlay: "Spielanleitungen", about: "Über uns", privacy: "Datenschutz", terms: "Nutzungsbedingungen",
@@ -632,7 +640,7 @@ const de: Ui = {
     "/freecell-1-cell": { name: "FreeCell 1 Zelle", blurb: "Nur eine freie Zelle: FreeCell für Profis." },
     "/pyramid-solitaire": { name: "Pyramide Solitär", blurb: "Bilde Paare, die zusammen 13 ergeben." },
     "/spades": { name: "Spades", blurb: "Sag mit deinem Partner Stiche an. Pik ist immer Trumpf." },
-    "/hearts": { name: "Hearts", blurb: "Meide Herz und die Pik-Dame oder hol dir alle Punkte." },
+    "/hearts": { name: "Schwarze Lady", blurb: "Meide Herz und die Pik-Dame oder hol dir alle Punkte." },
     "/mahjong": { name: "Mahjong", blurb: "Räume das Brett ab, Paar für Paar." },
     "/snake": { name: "Snake", blurb: "Fressen, wachsen und nicht in den eigenen Schwanz beißen." },
     "/daily-word": { name: "Wort des Tages", blurb: "Jeden Tag ein neues Worträtsel." },
@@ -640,7 +648,7 @@ const de: Ui = {
   },
   guideGame: {
     "/": "Solitär", "/spider-solitaire": "Spider Solitär", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramide Solitär",
-    "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitär",
+    "/spades": "Spades", "/hearts": "Schwarze Lady", "/mahjong": "Mahjong Solitär",
   },
   guides: {
     "/guides/how-to-play-solitaire": { title: "Solitär (Klondike) spielen: Anleitung", blurb: "Aufbau, alle Regeln, 1 Karte oder 3 Karten und Strategien für mehr Siege." },
@@ -648,7 +656,7 @@ const de: Ui = {
     "/guides/how-to-play-freecell": { title: "FreeCell spielen: Anleitung", blurb: "Freie Zellen, Reihen verschieben und den Sieg ab dem ersten Zug planen." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Pyramide Solitär spielen: Anleitung", blurb: "Paare mit 13 Augen, Talon und Ablage und wie du die Spitze abräumst." },
     "/guides/how-to-play-spades": { title: "Spades spielen: Anleitung", blurb: "Ansagen mit dem Partner, die Ansage 0 (Null), Wertung und Überstiche." },
-    "/guides/how-to-play-hearts": { title: "Hearts spielen: Anleitung", blurb: "Karten weitergeben, die Pik-Dame, Herz brechen und alle Punkte holen." },
+    "/guides/how-to-play-hearts": { title: "Schwarze Lady spielen: Anleitung", blurb: "Karten weitergeben, die Pik-Dame, Herz brechen und alle Punkte holen." },
     "/guides/how-to-play-mahjong": { title: "Mahjong Solitär spielen: Anleitung", blurb: "Freie Steine, die Farben, Winde und Drachen und wie du das Brett abräumst." },
   },
   figures: {
@@ -706,6 +714,7 @@ const de: Ui = {
       robert: "Lehrer im Ruhestand", sophie: "Architektin", daniel: "Koch", margaret: "Bridge-Club-Meisterin",
       james: "Fischer", priya: "Ärztin", hiroshi: "Uhrmacher", elena: "Malerin",
     },
+    names: {},
   },
   tiles: {
     honours: { E: "Ostwind", S: "Südwind", W: "Westwind", N: "Nordwind", R: "Roter Drache", G: "Grüner Drache", B: "Weißer Drache" },
@@ -894,6 +903,7 @@ const fr: Ui = {
       robert: "Professeur à la retraite", sophie: "Architecte", daniel: "Chef cuisinier", margaret: "Championne du club de bridge",
       james: "Pêcheur", priya: "Médecin", hiroshi: "Horloger", elena: "Peintre",
     },
+    names: {},
   },
   tiles: {
     honours: { E: "Vent d'est", S: "Vent du sud", W: "Vent d'ouest", N: "Vent du nord", R: "Dragon rouge", G: "Dragon vert", B: "Dragon blanc" },
@@ -1082,6 +1092,7 @@ const it: Ui = {
       robert: "Insegnante in pensione", sophie: "Architetta", daniel: "Chef", margaret: "Campionessa del circolo di bridge",
       james: "Pescatore", priya: "Medico", hiroshi: "Orologiaio", elena: "Pittrice",
     },
+    names: {},
   },
   tiles: {
     honours: { E: "Vento dell'est", S: "Vento del sud", W: "Vento dell'ovest", N: "Vento del nord", R: "Drago rosso", G: "Drago verde", B: "Drago bianco" },
@@ -1151,11 +1162,14 @@ const it: Ui = {
   },
 };
 
-// ja, ko, zh and zh-tw: English until their files are written (ui-<code>.ts).
-export const UI: Record<Locale, Ui> = { en, es, pt, de, fr, it, ja: en, ko: en, zh: en, "zh-tw": en };
+// Japanese, Korean and Chinese live in their own files (ui-<code>.ts).
+export const UI: Record<Locale, Ui> = { en, es, pt, de, fr, it, ja, ko, zh, "zh-tw": zhTw };
 
 /** A card's name in `ui`'s language: "Queen of spades", "Pik-Dame", "Dama de espadas". */
 export const cardName = (ui: Ui, card: Pick<Card, "rank" | "suit">) => ui.cards.name(ui.cards.ranks[card.rank], ui.cards.suits[card.suit]);
 
 /** A Mahjong tile's name, for screen readers: "5 of Dots", "East wind". */
 export const tileName = (ui: Ui, kind: string) => ui.tiles.honours[kind] ?? ui.tiles.name(kind[1], ui.tiles.suits[kind[0]]);
+
+/** A card-table character's name in `ui`'s language: "Robert", "ロバート", "로버트". */
+export const characterName = (ui: Ui, c: { id: string; name: string }) => ui.pickers.names[c.id] ?? c.name;

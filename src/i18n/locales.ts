@@ -18,7 +18,7 @@ export type Translation = (typeof TRANSLATIONS)[number];
  * The languages that are live: built, linked from the language menu and listed in hreflang.
  * The others show in the menu as "coming soon". Add a language here once its pages are written.
  */
-export const LIVE: readonly Locale[] = ["en", "es", "pt", "de", "fr", "it"];
+export const LIVE: readonly Locale[] = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"];
 export const isLive = (locale: Locale) => LIVE.includes(locale);
 
 export const isTranslation = (value: string): value is Translation => (TRANSLATIONS as readonly string[]).includes(value);

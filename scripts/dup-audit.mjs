@@ -6,7 +6,9 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
-const LANGS = ["es", "pt", "de", "fr", "it"];
+const LANGS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"];
+// Japanese, Korean and Chinese characters are about twice as wide as Latin letters, so they count double.
+const width = (t) => t.length + (t.match(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/g)?.length ?? 0);
 const files = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? files(p) : p.endsWith(".html") ? [p] : [];
@@ -30,9 +32,9 @@ const seen = new Map(); // lang|sentence -> pages
 for (const f of files(OUT)) {
   if (f.endsWith("404.html") || f.includes("_not-found")) continue;
   const lang = langOf(f);
-  for (const s of text(readFileSync(f, "utf8")).split(/(?<=[.!?])\s+/)) {
+  for (const s of text(readFileSync(f, "utf8")).split(/(?<=[.!?])\s+|(?<=[。！？])\s*/)) {
     const t = s.trim();
-    if (t.length < 40) continue;
+    if (width(t) < 40) continue;
     const k = `${lang}|${t}`;
     seen.set(k, [...(seen.get(k) ?? []), f.slice(OUT.length)]);
   }

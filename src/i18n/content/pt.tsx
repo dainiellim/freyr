@@ -16,7 +16,7 @@ const p = (path: string) => localePath("pt", path);
 
 export const pt: Content = {
   "/": {
-    title: "Jogar Paciência Grátis (Solitaire Klondike)",
+    title: "Jogar Paciência grátis (Solitaire Klondike)",
     description:
       "Jogue Paciência grátis online, o Solitaire Klondike clássico virando 1 carta por vez, em tela cheia: desfazer ilimitado, dicas, sem download e sem cadastro.",
     name: "Paciência (Klondike, 1 carta)",
@@ -125,7 +125,7 @@ export const pt: Content = {
   },
 
   "/solitaire-turn-3": {
-    title: "Paciência 3 Cartas (Turn 3) – Jogar Grátis",
+    title: "Paciência 3 cartas (Turn 3) – Jogar grátis",
     description:
       "Jogue grátis a Paciência 3 cartas (Solitaire Turn 3 ou Draw 3): o jeito clássico e mais difícil de jogar, com desfazer ilimitado e sem cadastro.",
     name: "Paciência 3 cartas (Klondike virando três)",
@@ -225,7 +225,7 @@ export const pt: Content = {
   },
 
   "/spider-solitaire": {
-    title: "Paciência Spider (Spider Solitaire) Grátis",
+    title: "Paciência Spider (Spider Solitaire) grátis",
     description:
       "Jogue Paciência Spider (Spider Solitaire) grátis online: o clássico de 1 naipe, e também 2 e 4 naipes. Sequências do Rei ao Ás, desfazer e dicas.",
     name: "Paciência Spider",
@@ -312,7 +312,7 @@ export const pt: Content = {
   },
 
   "/spider-solitaire-2-suits": {
-    title: "Paciência Spider 2 Naipes (2 Suits) Grátis",
+    title: "Paciência Spider 2 naipes (2 Suits) grátis",
     description:
       "Jogue grátis a Paciência Spider 2 naipes (Spider Solitaire 2 Suits): espadas e copas, dois baralhos e sequências do Rei ao Ás. Desfazer e dicas.",
     name: "Paciência Spider 2 naipes",
@@ -378,7 +378,7 @@ export const pt: Content = {
   },
 
   "/spider-solitaire-4-suits": {
-    title: "Paciência Spider 4 Naipes (4 Suits) Grátis",
+    title: "Paciência Spider 4 naipes (4 Suits) grátis",
     description:
       "Jogue grátis a Paciência Spider 4 naipes (Spider Solitaire 4 Suits), a mais difícil: os quatro naipes e dois baralhos. Desfazer ilimitado e dicas.",
     name: "Paciência Spider 4 naipes",
@@ -439,7 +439,7 @@ export const pt: Content = {
   },
 
   "/freecell": {
-    title: "FreeCell – Paciência Grátis Online",
+    title: "FreeCell – Paciência grátis online",
     description:
       "Jogue FreeCell grátis online, a paciência com as 52 cartas viradas para cima, quatro células livres e quase toda partida com solução. Sem download nem cadastro.",
     name: "FreeCell",
@@ -538,7 +538,7 @@ export const pt: Content = {
   },
 
   "/freecell-3-cells": {
-    title: "FreeCell 3 Células (3 Cells) – Jogue Grátis",
+    title: "FreeCell 3 células (3 Cells) – Jogue grátis",
     description:
       "Jogue FreeCell com 3 células livres (3 Cells), grátis. Uma célula a menos que o clássico, então cada jogada pesa. Desfazer ilimitado e dicas, sem cadastro.",
     name: "FreeCell 3 células",
@@ -621,7 +621,7 @@ export const pt: Content = {
   },
 
   "/freecell-2-cells": {
-    title: "FreeCell 2 Células – Paciência Grátis",
+    title: "FreeCell 2 células – Paciência grátis",
     description:
       "FreeCell 2 Cells grátis online: só 2 células livres, metade do clássico. Um teste de verdade para o seu planejamento. Desfazer ilimitado e dicas, sem cadastro.",
     name: "FreeCell 2 células",
@@ -704,7 +704,7 @@ export const pt: Content = {
   },
 
   "/freecell-1-cell": {
-    title: "FreeCell 1 Célula (1 Cell) – Nível Expert",
+    title: "FreeCell 1 célula (1 Cell) – Nível expert",
     description:
       "FreeCell com uma única célula livre (1 Cell), grátis online: o FreeCell mais difícil, para experts. Mesmas regras, uma célula. Desfazer ilimitado e dicas.",
     name: "FreeCell 1 célula",
@@ -787,7 +787,7 @@ export const pt: Content = {
   },
 
   "/pyramid-solitaire": {
-    title: "Paciência Pirâmide (Pyramid Solitaire) Grátis",
+    title: "Paciência Pirâmide (Pyramid Solitaire) grátis",
     description:
       "Jogue grátis a Paciência Pirâmide (Pyramid Solitaire): forme pares de cartas que somam 13 para limpar a pirâmide, com 1, 3 ou infinitas voltas pelo monte.",
     name: "Paciência Pirâmide",
@@ -870,7 +870,7 @@ export const pt: Content = {
   },
 
   "/spades": {
-    title: "Spades – Jogo de Cartas Grátis Online",
+    title: "Spades – Jogo de cartas grátis online",
     description:
       "Jogue Spades grátis online com um parceiro do computador contra dois adversários. Aposte, faça vazas e jogue até 250 ou 500 pontos. Sem cadastro.",
     name: "Spades",
@@ -945,7 +945,7 @@ export const pt: Content = {
   },
 
   "/hearts": {
-    title: "Copas (Hearts) – Jogo de Cartas Grátis",
+    title: "Copas (Hearts) – Jogo de cartas grátis",
     description:
       "Jogue Copas (Hearts) grátis online contra três jogadores do computador. Passe três cartas, fuja das copas e da Dama de espadas, ou atire na lua.",
     name: "Copas (Hearts)",
@@ -1015,7 +1015,7 @@ export const pt: Content = {
   },
 
   "/mahjong": {
-    title: "Mahjong Solitário (Solitaire) Grátis Online",
+    title: "Mahjong Solitário (Mahjong Solitaire) grátis",
     description:
       "Jogue Mahjong Solitário (Mahjong Solitaire) grátis online. Forme pares de peças livres iguais até limpar o tabuleiro; todas as partidas têm solução.",
     name: "Mahjong Solitário",
@@ -1076,7 +1076,7 @@ export const pt: Content = {
   },
 
   "/all-games": {
-    title: "Todos os Jogos – Paciências e Cartas Grátis",
+    title: "Todos os jogos – Paciências e cartas grátis",
     description:
       "Todos os jogos grátis do Zolitaire: Paciência 1 e 3 cartas, Spider, FreeCell, Pirâmide, Spades, Copas e Mahjong. Sem download e sem cadastro.",
     h1: "Todos os jogos",
@@ -1159,7 +1159,7 @@ export const pt: Content = {
   },
 
   "/privacy": {
-    title: "Política de Privacidade",
+    title: "Política de privacidade",
     description:
       "Que dados o Zolitaire coleta: sem contas nem e-mail. Dados do jogo no seu navegador, registros do servidor, Cloudflare, Google Analytics, contato e AdSense.",
     body: (
@@ -1232,7 +1232,7 @@ export const pt: Content = {
   },
 
   "/terms": {
-    title: "Termos de Uso",
+    title: "Termos de uso",
     description:
       "As condições para usar as paciências e os jogos de cartas grátis do Zolitaire: uso pessoal, anúncios de terceiros e ausência de garantias.",
     body: (

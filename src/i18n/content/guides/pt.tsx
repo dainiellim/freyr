@@ -13,7 +13,7 @@ const p = (path: string) => localePath("pt", path);
 
 export const ptGuides: Content = {
   "/guides": {
-    title: "Como Jogar: Guias de Jogos de Cartas",
+    title: "Como jogar: guias de jogos de cartas",
     description:
       "Guias passo a passo de Paciência, Spider, FreeCell, Pirâmide, Spades, Copas e Mahjong: preparação, regras, pontuação e estratégia.",
     h1: "Como jogar: guias",
@@ -21,7 +21,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-solitaire": {
-    title: "Como Jogar Paciência (Solitaire): Regras e Dicas",
+    title: "Como jogar Paciência (Solitaire): regras e dicas",
     description:
       "Aprenda a jogar Paciência (Klondike) passo a passo: a preparação, todas as regras, 1 carta x 3 cartas, a pontuação e estratégias para ganhar mais.",
     h1: "Como jogar Paciência: regras, preparação e estratégia",
@@ -190,7 +190,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-spider-solitaire": {
-    title: "Como Jogar Paciência Spider (Spider Solitaire)",
+    title: "Como jogar Paciência Spider (Spider Solitaire)",
     description:
       "Aprenda a jogar Paciência Spider: a preparação com dois baralhos, todas as regras, as diferenças entre 1, 2 e 4 naipes e estratégias para vencer mais.",
     h1: "Como jogar Paciência Spider: regras e estratégia",
@@ -334,7 +334,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-freecell": {
-    title: "Como Jogar FreeCell: Regras e Estratégia",
+    title: "Como jogar FreeCell: regras e estratégia",
     description:
       "Aprenda a jogar FreeCell: a preparação, como funcionam as células livres, como mover sequências de cartas e estratégias para ganhar quase toda partida.",
     h1: "Como jogar FreeCell: regras, preparação e estratégia para vencer",
@@ -449,7 +449,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-pyramid-solitaire": {
-    title: "Como Jogar Paciência Pirâmide: Regras e Dicas",
+    title: "Como jogar Paciência Pirâmide: regras e dicas",
     description:
       "Aprenda a jogar Paciência Pirâmide (Pyramid Solitaire): a pirâmide de 28 cartas, os pares que somam 13, o monte e o descarte, e estratégias para vencer.",
     h1: "Como jogar Paciência Pirâmide: regras e estratégia",
@@ -572,7 +572,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-spades": {
-    title: "Como Jogar Spades: Regras, Apostas e Pontos",
+    title: "Como jogar Spades: regras, apostas e pontos",
     description:
       "Aprenda a jogar Spades: a distribuição, as apostas com o parceiro, a aposta 0 (Nil), as vazas, a pontuação e as vazas a mais, com estratégias para vencer.",
     h1: "Como jogar Spades: regras, apostas, pontuação e estratégia",
@@ -711,7 +711,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-hearts": {
-    title: "Como Jogar Copas (Hearts): Regras e Estratégia",
+    title: "Como jogar Copas (Hearts): regras e estratégia",
     description:
       "Aprenda a jogar Copas (Hearts): a troca de cartas, quebrar copas, a Dama de espadas, atirar na lua e estratégias para manter sua pontuação baixa.",
     h1: "Como jogar Copas (Hearts): regras, troca, pontuação e estratégia",
@@ -840,7 +840,7 @@ export const ptGuides: Content = {
   },
 
   "/guides/how-to-play-mahjong": {
-    title: "Como Jogar Mahjong Solitário: Regras e Dicas",
+    title: "Como jogar Mahjong Solitário: regras e dicas",
     description:
       "Aprenda a jogar Mahjong Solitário: quais peças estão livres, como formar pares, os naipes, ventos e dragões, e estratégias para limpar o tabuleiro.",
     h1: "Como jogar Mahjong Solitário: regras, peças e estratégia",

@@ -52,21 +52,25 @@ Analytics in the Worker's settings; the privacy policy describes both.
 
 ## Languages
 
-Six languages are live: English (at the root), Spanish, Brazilian Portuguese, German, French and Italian
-(`src/i18n/`). Interface text is in `src/i18n/ui.ts`. A language goes live when it is added to `LIVE` in
+Ten languages are live: English (at the root), Spanish, Brazilian Portuguese, German, French, Italian, Japanese,
+Korean, Simplified Chinese and Traditional Chinese (`src/i18n/`). Interface text is in `src/i18n/ui.ts`; Japanese,
+Korean and Chinese have their own files (`src/i18n/ui-ja.ts`, `ui-ko.ts`, `ui-zh.ts`, `ui-zh-tw.ts`). A language goes live when it is added to `LIVE` in
 `src/i18n/locales.ts`; until then the language menu shows it as "coming soon". Every page is translated, guides included.
 
-- `src/app/[locale]/` is the route for `/es`, `/pt`, `/de`, `/fr` and `/it`, at the same English slugs (`/es/freecell`,
-  `/es/guides/how-to-play-freecell`).
+- `src/app/[locale]/` is the route for `/es`, `/pt`, `/de`, `/fr`, `/it`, `/ja`, `/ko`, `/zh` and `/zh-tw`, at the
+  same English slugs (`/es/freecell`, `/ja/guides/how-to-play-freecell`).
 - The guides' text is in `src/i18n/content/guides/<code>.tsx`; their pictures keep their English labels (only the
   alt text and captions are translated, in `ui.ts`).
 - `src/i18n/content/<code>.tsx` holds each language's page text (titles, descriptions, articles, FAQs), registered
   in `src/i18n/content/index.ts`. Write it for how that language searches, not word for word, and pair the local
   name with the English one in titles, descriptions and opening paragraphs: "Solitario Spider (Spider Solitaire)",
-  "Paciência" (pt), "Solitär" (de), "Dame de pique (Hearts)" (fr), "Cuori (Hearts)" (it).
+  "Paciência" (pt), "Solitär" (de), "Dame de pique (Hearts)" (fr), "Cuori (Hearts)" (it). Japanese and Chinese
+  use full-width brackets with no space: "ハーツ（Hearts）", "红心大战（Hearts）", "傷心小棧（Hearts）"; Korean uses
+  ASCII brackets with no space: "하트(Hearts)". Chinese uses the Windows names (纸牌接龙/接龍, 空当接龙/新接龍…).
+- Card-table characters' names in Japanese, Korean and Chinese script are in `pickers.names` (`characterName()`).
 - Sharing image: one site-wide `public/og.png` (1200×630), set by `openGraph()` in `src/i18n/locales.ts` and the layouts.
 - `src/i18n/content/content.test.ts` checks every live language has every page, with a title of at most 48
-  characters, a description of 110 to 160 and none repeated.
+  characters, a description of 110 to 160 and none repeated (Japanese, Korean and Chinese characters count double).
 - To go live: write the language's pages, register them, and add the language to `LIVE`. The sitemap, hreflang
   (pages and sitemap), canonical URLs and Open Graph locales pick it up from there.
 

@@ -4,11 +4,19 @@ import { deGuides } from "./guides/de";
 import { esGuides } from "./guides/es";
 import { frGuides } from "./guides/fr";
 import { itGuides } from "./guides/it";
+import { jaGuides } from "./guides/ja";
+import { koGuides } from "./guides/ko";
+import { zhGuides } from "./guides/zh";
+import { zhTwGuides } from "./guides/zh-tw";
 import { ptGuides } from "./guides/pt";
 import { de } from "./de";
 import { es } from "./es";
 import { fr } from "./fr";
 import { it } from "./it";
+import { ja } from "./ja";
+import { ko } from "./ko";
+import { zh } from "./zh";
+import { zhTw } from "./zh-tw";
 import { pt } from "./pt";
 
 /**
@@ -21,10 +29,10 @@ export const CONTENT: Record<Translation, Content> = {
   de: { ...de, ...deGuides },
   fr: { ...fr, ...frGuides },
   it: { ...it, ...itGuides },
-  ja: {},
-  ko: {},
-  zh: {},
-  "zh-tw": {},
+  ja: { ...ja, ...jaGuides },
+  ko: { ...ko, ...koGuides },
+  zh: { ...zh, ...zhGuides },
+  "zh-tw": { ...zhTw, ...zhTwGuides },
 };
 
 /** The pages each translation has: every page, the how-to-play guides included (i18n/content/guides). */
