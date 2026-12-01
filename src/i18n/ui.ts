@@ -600,7 +600,7 @@ const de: Ui = {
   nav: {
     home: "Zolitaire.io Startseite", games: "Spiele",
     solitaire: "Solitär", spider: "Spider", spiderRest: " Solitär", freecell: "FreeCell", pyramid: "Pyramide",
-    spades: "Spades", hearts: "Schwarze Lady", all: "Alle", allRest: " Spiele",
+    spades: "Spades", hearts: "Hearts", all: "Alle", allRest: " Spiele",
   },
   footer: {
     site: "Website", allGames: "Alle Spiele", howToPlay: "Spielanleitungen", about: "Über uns", privacy: "Datenschutz", terms: "Nutzungsbedingungen",
@@ -640,7 +640,7 @@ const de: Ui = {
     "/freecell-1-cell": { name: "FreeCell 1 Zelle", blurb: "Nur eine freie Zelle: FreeCell für Profis." },
     "/pyramid-solitaire": { name: "Pyramide Solitär", blurb: "Bilde Paare, die zusammen 13 ergeben." },
     "/spades": { name: "Spades", blurb: "Sag mit deinem Partner Stiche an. Pik ist immer Trumpf." },
-    "/hearts": { name: "Schwarze Lady", blurb: "Meide Herz und die Pik-Dame oder hol dir alle Punkte." },
+    "/hearts": { name: "Hearts", blurb: "Meide Herz und die Pik-Dame oder hol dir alle Punkte." },
     "/mahjong": { name: "Mahjong", blurb: "Räume das Brett ab, Paar für Paar." },
     "/snake": { name: "Snake", blurb: "Fressen, wachsen und nicht in den eigenen Schwanz beißen." },
     "/daily-word": { name: "Wort des Tages", blurb: "Jeden Tag ein neues Worträtsel." },
@@ -648,7 +648,7 @@ const de: Ui = {
   },
   guideGame: {
     "/": "Solitär", "/spider-solitaire": "Spider Solitär", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramide Solitär",
-    "/spades": "Spades", "/hearts": "Schwarze Lady", "/mahjong": "Mahjong Solitär",
+    "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitär",
   },
   guides: {
     "/guides/how-to-play-solitaire": { title: "Solitär (Klondike) spielen: Anleitung", blurb: "Aufbau, alle Regeln, 1 Karte oder 3 Karten und Strategien für mehr Siege." },
@@ -656,7 +656,7 @@ const de: Ui = {
     "/guides/how-to-play-freecell": { title: "FreeCell spielen: Anleitung", blurb: "Freie Zellen, Reihen verschieben und den Sieg ab dem ersten Zug planen." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Pyramide Solitär spielen: Anleitung", blurb: "Paare mit 13 Augen, Talon und Ablage und wie du die Spitze abräumst." },
     "/guides/how-to-play-spades": { title: "Spades spielen: Anleitung", blurb: "Ansagen mit dem Partner, die Ansage 0 (Null), Wertung und Überstiche." },
-    "/guides/how-to-play-hearts": { title: "Schwarze Lady spielen: Anleitung", blurb: "Karten weitergeben, die Pik-Dame, Herz brechen und alle Punkte holen." },
+    "/guides/how-to-play-hearts": { title: "Hearts spielen: Anleitung", blurb: "Karten weitergeben, die Pik-Dame, Herz brechen und alle Punkte holen." },
     "/guides/how-to-play-mahjong": { title: "Mahjong Solitär spielen: Anleitung", blurb: "Freie Steine, die Farben, Winde und Drachen und wie du das Brett abräumst." },
   },
   figures: {

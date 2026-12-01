@@ -13,7 +13,7 @@ export const deGuides: Content = {
   "/guides": {
     title: "Spielanleitungen für Kartenspiele",
     description:
-      "Schritt-für-Schritt-Anleitungen für Solitär, Spider, FreeCell, Pyramide, Spades, Schwarze Lady und Mahjong: Aufbau, Regeln, Wertung und Strategie.",
+      "Schritt-für-Schritt-Anleitungen für Solitär, Spider, FreeCell, Pyramide, Spades, Hearts und Mahjong: Aufbau, Regeln, Wertung und Strategie.",
     h1: "So wird gespielt: Anleitungen",
     lede: "Regeln, Aufbau, Wertung und Strategie für jedes Spiel auf Zolitaire, vom ersten Austeilen bis zu mehr Siegen.",
   },
@@ -718,7 +718,7 @@ export const deGuides: Content = {
 
         <h2>Weitere Kartenspiele</h2>
         <p>
-          Lieber jeder für sich? Probier <Link href={p("/hearts")}>Schwarze Lady</Link>, ein weiteres Stichspiel für vier
+          Lieber jeder für sich? Probier <Link href={p("/hearts")}>Hearts</Link>, ein weiteres Stichspiel für vier
           Spieler, bei dem jeder auf eigene Rechnung spielt, oder klassisches <Link href={p("/")}>Solitär</Link>.
         </p>
       </>
@@ -726,21 +726,21 @@ export const deGuides: Content = {
   },
 
   "/guides/how-to-play-hearts": {
-    title: "Schwarze Lady (Hearts): Regeln & Anleitung",
+    title: "Hearts (Schwarze Lady): Regeln & Anleitung",
     description:
-      "Schwarze Lady (Hearts) lernen: Karten weitergeben, Herz brechen, die Pik-Dame, alle Punkte holen und Strategien, mit denen du deine Punktzahl niedrig hältst.",
-    h1: "Schwarze Lady spielen: Regeln, Weitergeben, Wertung und Strategie",
+      "Hearts (Schwarze Lady) lernen: Karten weitergeben, Herz brechen, die Pik-Dame, alle Punkte holen und Strategien, mit denen du deine Punktzahl niedrig hältst.",
+    h1: "Hearts spielen: Regeln, Weitergeben, Wertung und Strategie",
     faq: [
       {
-        q: "Was heißt „alle Punkte holen“ bei Schwarze Lady?",
+        q: "Was heißt „alle Punkte holen“ bei Hearts?",
         a: "Alle Herzkarten und die Pik-Dame in einer einzigen Runde zu bekommen (englisch Shooting the Moon). Statt selbst 26 Punkte zu bekommen, bekommen alle anderen Spieler 26 und du 0.",
       },
       {
-        q: "Wie viel ist die Pik-Dame bei Schwarze Lady wert?",
+        q: "Wie viel ist die Pik-Dame bei Hearts wert?",
         a: "13 Punkte, so viel wie alle Herzkarten zusammen. Jede Herzkarte ist 1 Punkt wert.",
       },
       {
-        q: "Wer spielt bei Schwarze Lady zuerst aus?",
+        q: "Wer spielt bei Hearts zuerst aus?",
         a: "Wer nach dem Weitergeben die Kreuz-2 hat. Er muss sie ausspielen.",
       },
       {
@@ -748,18 +748,18 @@ export const deGuides: Content = {
         a: "Erst wenn Herz gebrochen ist, das heißt, wenn jemand eine Herzkarte in einen Stich einer anderen Farbe gespielt hat, weil er nicht bedienen konnte. Hast du nur noch Herz, darfst du trotzdem eine ausspielen.",
       },
       {
-        q: "In welche Richtung gibt man bei Schwarze Lady Karten weiter?",
+        q: "In welche Richtung gibt man bei Hearts Karten weiter?",
         a: "Die Richtung wechselt: in der ersten Runde nach links, in der zweiten nach rechts, in der dritten nach gegenüber, und in der vierten wird nicht weitergegeben. Dann geht es von vorn los.",
       },
       {
-        q: "Wie endet eine Partie Schwarze Lady?",
+        q: "Wie endet eine Partie Hearts?",
         a: "Wenn jemand die Zielpunktzahl erreicht (100 Punkte, oder 50 bei einem kurzen Spiel). Der Spieler mit den wenigsten Punkten gewinnt.",
       },
     ],
     body: (
       <>
         <p className="lead">
-          Schwarze Lady (englisch Hearts) ist ein Stichspiel, bei dem du so wenig wie möglich gewinnen willst. Jede
+          Hearts (auf Deutsch auch Schwarze Lady) ist ein Stichspiel, bei dem du so wenig wie möglich gewinnen willst. Jede
           Herzkarte, die du bekommst, kostet einen Punkt und die Pik-Dame 13, das Ziel ist also, ihnen auszuweichen,
           oder, wenn du mutig bist, alle zu holen und so alle Punkte abzuräumen.
         </p>
@@ -767,7 +767,7 @@ export const deGuides: Content = {
         <h2>Das Ziel</h2>
         <p>
           Hab die wenigsten Punkte, wenn jemand die Zielpunktzahl erreicht (100 Punkte, oder 50 bei einem kurzen Spiel).
-          Punkte sind bei Schwarze Lady schlecht.
+          Punkte sind bei Hearts schlecht.
         </p>
 
         <h2>Spieler und Aufbau</h2>
@@ -821,7 +821,7 @@ export const deGuides: Content = {
           selbst 25 Punkte kassiert.
         </p>
 
-        <h2>Strategie für Schwarze Lady</h2>
+        <h2>Strategie für Hearts</h2>
         <h3>Gib die gefährlichen Karten weiter</h3>
         <p>
           Pik-Ass und Pik-König sind gefährlich: Sie können gezwungen werden, die Dame einzufangen. Gib sie weiter, außer
