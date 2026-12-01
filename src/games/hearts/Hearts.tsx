@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { randomSeed } from "@/cards";
 import { useUi } from "@/i18n/LocaleProvider";
-import { cardName, characterName } from "@/i18n/ui";
+import { cardName, characterName } from "@/i18n/ui-names";
 import type { Card } from "@/cards";
 import GameTable from "@/components/GameTable";
 import VariantTabs from "@/components/VariantTabs";

@@ -10,7 +10,7 @@ import { initialSeed } from "@/lib/usePref";
 import { keptHistory } from "@/lib/memory";
 import { useSession } from "@/lib/useSession";
 import { KINDS, TILE_BODY, TileFace, faceImage } from "./tiles";
-import { tileName } from "@/i18n/ui";
+import { tileName } from "@/i18n/ui-names";
 import { COLUMNS, LAYERS, ROWS, SPOTS, deal, hint, isFree, isWon, openPairs, remove, reshuffle, tilesLeft } from "./logic";
 
 const TILE_RATIO = 4 / 3;

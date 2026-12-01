@@ -4,7 +4,7 @@ import { CHARACTERS } from "./Faces";
 import Face from "./Faces";
 import { seat, useTable } from "@/games/tricks/table";
 import { useUi } from "@/i18n/LocaleProvider";
-import { characterName } from "@/i18n/ui";
+import { characterName } from "@/i18n/ui-names";
 
 /**
  * A dialog to choose who sits at the card table: one row per seat (left, across, right), each a

@@ -6,6 +6,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import GoogleAnalytics from "./GoogleAnalytics";
 import LocaleProvider from "@/i18n/LocaleProvider";
+import UiProvider from "@/i18n/ui-providers";
 import { LANG_TAG } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
 
@@ -26,9 +27,11 @@ export default function RootShell({ locale, children }: { locale: Locale; childr
           />
         )}
         <LocaleProvider locale={locale}>
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter locale={locale} />
+          <UiProvider locale={locale}>
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter locale={locale} />
+          </UiProvider>
         </LocaleProvider>
         <GoogleAnalytics />
       </body>

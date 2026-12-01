@@ -6,7 +6,7 @@ import HeaderPromo from "./HeaderPromo";
 import LanguagePicker from "./LanguagePicker";
 import { useLocale, useUi } from "@/i18n/LocaleProvider";
 import { localePath, splitLocale } from "@/i18n/locales";
-import type { Ui } from "@/i18n/ui";
+import type { Ui } from "@/i18n/ui-en";
 
 /**
  * The games in the header, right-aligned. `wide` links only show where there's room for them
