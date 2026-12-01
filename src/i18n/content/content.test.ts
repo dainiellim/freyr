@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest";
 import { CONTENT, PATHS } from ".";
 import { TRANSLATIONS, isLive } from "../locales";
 
+/**
+ * Search results cut titles and descriptions by pixel width, not characters. Chinese, Japanese
+ * and Korean characters are about twice as wide as Latin letters, so they count double (as on
+ * the sister sites).
+ */
+export const width = (text: string): number =>
+  [...text].reduce((sum, ch) => sum + (/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1), 0);
+
 /** The search-result rules in types.ts, for every live translation. */
 describe.each(TRANSLATIONS.filter(isLive))("%s pages", (locale) => {
   const pages = CONTENT[locale];
@@ -12,9 +20,9 @@ describe.each(TRANSLATIONS.filter(isLive))("%s pages", (locale) => {
 
   it.each(PATHS)("%s fits in search results", (path) => {
     const page = pages[path];
-    expect(page.title.length, page.title).toBeLessThanOrEqual(48);
-    expect(page.description.length, page.description).toBeGreaterThanOrEqual(110);
-    expect(page.description.length, page.description).toBeLessThanOrEqual(160);
+    expect(width(page.title), page.title).toBeLessThanOrEqual(48);
+    expect(width(page.description), page.description).toBeGreaterThanOrEqual(110);
+    expect(width(page.description), page.description).toBeLessThanOrEqual(160);
   });
 
   it("uses a different title and description on every page", () => {

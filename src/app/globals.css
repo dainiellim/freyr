@@ -885,3 +885,10 @@ button { font: inherit; }
 .table-loading { display: grid; place-items: center; }
 .loading-cue { margin: 0; color: rgba(243, 236, 217, .75); font-size: 15px; letter-spacing: .02em; opacity: 0; animation: loading-cue .3s ease-out .4s forwards; }
 @keyframes loading-cue { to { opacity: 1; } }
+
+/* Japanese and Chinese have no spaces between words: keep line breaks off small kana and
+   punctuation, and break headings at phrase boundaries where the browser supports it. */
+:lang(ja), :lang(zh-Hans), :lang(zh-Hant) { line-break: strict; }
+:lang(ja) :is(h1, h2, h3, .btn, summary), :lang(zh-Hans) :is(h1, h2, h3, .btn, summary), :lang(zh-Hant) :is(h1, h2, h3, .btn, summary) { word-break: auto-phrase; }
+/* Korean has spaces; keep whole words together as in English. */
+:lang(ko) { word-break: keep-all; }

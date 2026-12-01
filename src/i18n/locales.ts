@@ -4,12 +4,14 @@
  * translated, the how-to-play guides included.
  *
  * English first, then the five with the best return for solitaire and card games: Spanish,
- * Portuguese (Brazilian, where most players are), German, French and Italian.
+ * Portuguese (Brazilian, where most players are), German, French and Italian. Then Japanese,
+ * Korean and Chinese, with the same codes as the sister sites (see freya's LOCALIZATION.md):
+ * /zh is Simplified Chinese and /zh-tw Traditional (Taiwan and Hong Kong).
  */
-export const LOCALES = ["en", "es", "pt", "de", "fr", "it"] as const;
+export const LOCALES = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const TRANSLATIONS = ["es", "pt", "de", "fr", "it"] as const;
+export const TRANSLATIONS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"] as const;
 export type Translation = (typeof TRANSLATIONS)[number];
 
 /**
@@ -29,16 +31,30 @@ export const LOCALE_INFO: Record<Locale, { label: string; flag: string }> = {
   de: { label: "Deutsch", flag: "/flags/de.svg" },
   fr: { label: "Français", flag: "/flags/fr.svg" },
   it: { label: "Italiano", flag: "/flags/it.svg" },
+  ja: { label: "日本語", flag: "/flags/jp.svg" },
+  ko: { label: "한국어", flag: "/flags/kr.svg" },
+  zh: { label: "简体中文", flag: "/flags/cn.svg" },
+  "zh-tw": { label: "繁體中文", flag: "/flags/tw.svg" },
 };
 
-/** For <html lang>, and for dates and numbers. */
-export const LANG_TAG: Record<Locale, string> = { en: "en", es: "es", pt: "pt-BR", de: "de", fr: "fr", it: "it" };
+/** For <html lang>, and for dates and numbers. The script is what tells the two Chineses apart. */
+export const LANG_TAG: Record<Locale, string> = {
+  en: "en", es: "es", pt: "pt-BR", de: "de", fr: "fr", it: "it", ja: "ja", ko: "ko", zh: "zh-Hans", "zh-tw": "zh-Hant",
+};
 
-/** For hreflang: one Spanish and one Portuguese edition for every country that speaks it. */
-export const HREFLANG: Record<Locale, string> = { en: "en", es: "es", pt: "pt", de: "de", fr: "fr", it: "it" };
+/**
+ * For hreflang: one edition per language for every country that speaks it. Plain "zh" makes
+ * Simplified the version for Chinese searchers in general; Taiwan and Hong Kong, which read
+ * Traditional, get /zh-tw (as on the sister sites).
+ */
+export const HREFLANG: Record<Locale, string[]> = {
+  en: ["en"], es: ["es"], pt: ["pt"], de: ["de"], fr: ["fr"], it: ["it"], ja: ["ja"], ko: ["ko"], zh: ["zh"], "zh-tw": ["zh-TW", "zh-HK"],
+};
 
 /** For og:locale. */
-export const OG_LOCALE: Record<Locale, string> = { en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", it: "it_IT" };
+export const OG_LOCALE: Record<Locale, string> = {
+  en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", it: "it_IT", ja: "ja_JP", ko: "ko_KR", zh: "zh_CN", "zh-tw": "zh_TW",
+};
 
 /** `path` (an English path like "/freecell") in `locale`. An English-only page stays at its English path. */
 export const localePath = (locale: Locale, path: string) =>
@@ -53,7 +69,7 @@ export function splitLocale(pathname: string): { locale: Locale; path: string } 
 
 /** Every language version of a page, keyed by hreflang, plus x-default (English). */
 export const languageUrls = (path: string, url: (p: string) => string = (p) => p) => ({
-  ...Object.fromEntries(LIVE.map((l) => [HREFLANG[l], url(localePath(l, path))])),
+  ...Object.fromEntries(LIVE.flatMap((l) => HREFLANG[l].map((tag) => [tag, url(localePath(l, path))]))),
   "x-default": url(path),
 });
 

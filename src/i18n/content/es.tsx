@@ -414,14 +414,10 @@ export const es: Content = {
           Dos barajas mezcladas: 54 cartas en diez columnas con la de arriba boca arriba, y 50 en el mazo para cinco
           repartos de diez.
         </p>
-        <h3>Reglas</h3>
-        <ul>
-          <li>Pon cualquier carta sobre otra de un valor más alto, sea del palo que sea.</li>
-          <li>Solo puedes mover una escalera si es de un mismo palo y está en orden.</li>
-          <li>Cualquier carta o escalera puede ir a una columna vacía.</li>
-          <li>Reparte del mazo cuando te atasques; antes, todas las columnas necesitan una carta.</li>
-          <li>Una escalera completa del Rey al As de un solo palo sale de la mesa automáticamente.</li>
-        </ul>
+        <h3>Qué cambia con cuatro palos</h3>
+        <p>
+          Las reglas son las del <Link href={p("/spider-solitaire-2-suits")}>Spider de 2 palos</Link>: cualquier carta va sobre otra de un valor más alto y cualquier carta o escalera puede ocupar una columna vacía. Lo que cambia es la baraja. Con dos barajas normales, tres de cada cuatro cartas que encajan por número son de otro palo, así que las escaleras mezcladas se acumulan enseguida. No se pueden mover enteras, y solo sale de la mesa una escalera del Rey al As de un mismo palo.
+        </p>
 
         <h2>Consejos para 4 palos</h2>
         <ol>
@@ -465,6 +461,10 @@ export const es: Content = {
       {
         q: "¿Por qué suben solas las cartas a las bases?",
         a: "Las cartas se suben automáticamente cuando ya no pueden hacer falta en las columnas. Te ahorra clics sin costarte nunca una jugada.",
+      },
+      {
+        q: "¿Puedo jugar al FreeCell con menos celdas libres?",
+        a: "Sí. Las pestañas de encima de la mesa cambian entre 4, 3, 2 y 1 celdas libres. Las reglas no varían, pero cada celda que quitas hace el juego más difícil.",
       },
       {
         q: "¿El FreeCell es lo mismo que el Solitario?",
@@ -516,6 +516,271 @@ export const es: Content = {
           casi todas las partidas se pueden ganar. Lo difícil es planificar. Una jugada descuidada al principio puede
           llenarte las celdas y dejarte sin salida. Si te gusta ese tipo de reto, prueba después el{" "}
           <Link href={p("/spider-solitaire-2-suits")}>Spider de 2 palos</Link>.
+        </p>
+
+        <h2>¿4, 3, 2 o 1 celdas libres?</h2>
+        <p>
+          El FreeCell clásico tiene cuatro celdas libres. Si quitas algunas, el mismo reparto se complica mucho: puedes
+          mover menos cartas de golpe y tienes menos sitio para ordenar las columnas. Cambia de versión con las
+          pestañas de encima de la mesa.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Celdas libres</th><th>Dificultad</th><th>Jugar</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4</td><td>Clásico: casi todas las partidas tienen solución</td><td>Esta página</td></tr>
+            <tr><td>3</td><td>Algo más difícil, la mayoría se puede ganar</td><td><Link href={p("/freecell-3-cells")}>FreeCell 3 celdas</Link></td></tr>
+            <tr><td>2</td><td>Difícil: muchas se ganan, pero no todas</td><td><Link href={p("/freecell-2-cells")}>FreeCell 2 celdas</Link></td></tr>
+            <tr><td>1</td><td>Para expertos: muchas no tienen solución</td><td><Link href={p("/freecell-1-cell")}>FreeCell 1 celda</Link></td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/freecell-3-cells": {
+    title: "Carta Blanca 3 Celdas (FreeCell 3 Cells)",
+    description:
+      "Juega gratis a Carta Blanca con 3 celdas libres (FreeCell 3 Cells): una celda menos que el clásico y cada jugada pesa más. Deshacer ilimitado y pistas.",
+    name: "Carta Blanca 3 celdas (FreeCell)",
+    faq: [
+      {
+        q: "¿Qué tan difícil es el FreeCell con 3 celdas libres?",
+        a: "Solo un poco más que el clásico. La mayoría de las partidas siguen teniendo solución, pero el margen de maniobra se reduce y un error en la apertura sale más caro.",
+      },
+      {
+        q: "¿Por qué puedo mover menos cartas de golpe?",
+        a: "Porque una escalera pasa por las celdas libres carta a carta. Con tres celdas y ninguna columna vacía mueves hasta cuatro cartas, y cada carta que aparcas en una celda rebaja esa cifra.",
+      },
+      {
+        q: "¿Las partidas con 3 celdas cuentan aparte?",
+        a: "Sí. Cada versión del FreeCell guarda sus propias partidas jugadas y ganadas, así que tu historial del clásico queda intacto.",
+      },
+      {
+        q: "¿Puedo volver a jugar con 4 celdas?",
+        a: "Claro. Con las pestañas de encima de la mesa pasas cuando quieras entre 4, 3, 2 y 1 celdas libres.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Carta Blanca 3 celdas (FreeCell 3 Cells)</h1>
+        <p className="lead">
+          Es la Carta Blanca (FreeCell) de siempre, pero con una celda libre menos. Resulta el escalón más suave por
+          encima del original: casi todos los repartos se pueden ganar, aunque ya no hay sitio para jugadas a la
+          ligera, y hacia la mitad de la partida notarás la celda que falta.
+        </p>
+
+        <h2>En qué se diferencia del FreeCell clásico</h2>
+        <p>
+          El reparto, las ocho columnas y todas las reglas son idénticos a los del FreeCell de cuatro celdas; solo
+          cambia que tienes tres. Parece poca cosa, pero esa celda decide el largo de las escaleras que puedes mover
+          de una vez. ¿Es tu primera partida? Las reglas están en la página de{" "}
+          <Link href={p("/freecell")}>Carta Blanca (FreeCell)</Link>.
+        </p>
+
+        <h2>¿Cuántas cartas mueves de golpe con 3 celdas?</h2>
+        <p>
+          Una escalera se mueve entera solo si podrías trasladarla carta a carta usando tus celdas libres y columnas
+          vacías. Con las 3 celdas despejadas, este es el máximo que puedes pasar a otra columna:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Columnas vacías</th><th>Cartas que puedes mover</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>4</td></tr>
+            <tr><td>1</td><td>8</td></tr>
+            <tr><td>2</td><td>16</td></tr>
+            <tr><td>3</td><td>32</td></tr>
+          </tbody>
+        </table>
+        <p>Cada carta que ocupa una celda reduce estas cifras.</p>
+
+        <h2>Estrategia con 3 celdas</h2>
+        <ol>
+          <li><strong>Cuenta las celdas antes de cada movimiento largo.</strong> Sin columnas vacías, una escalera de cuatro cartas exige las tres celdas libres. Con una sola carta aparcada, ya no cabe.</li>
+          <li><strong>No aparques una carta que no vayas a sacar pronto.</strong> En el clásico, una carta atascada en una celda molesta; aquí te quita un tercio del espacio.</li>
+          <li><strong>Busca pronto una columna vacía.</strong> Duplica cualquier escalera que quieras mover y compensa de sobra la celda perdida.</li>
+          <li><strong>Libera primero los Ases y los 2.</strong> Las cartas bajas enterradas en columnas largas son las que acaban llenando tus celdas: desentiérralas antes que nada.</li>
+        </ol>
+
+        <h2>¿Se puede ganar con 3 celdas?</h2>
+        <p>
+          La gran mayoría de los repartos con 3 celdas tienen solución. La diferencia con el clásico aparece a mitad
+          de partida, cuando toca trasladar escaleras largas y la celda que falta obliga a partirlas en tramos más
+          cortos. Si ya ganas al FreeCell normal sin apuros, este es el siguiente reto lógico.
+        </p>
+
+        <h2>Más versiones del FreeCell</h2>
+        <p>
+          Vuelve al <Link href={p("/freecell")}>FreeCell clásico</Link> con cuatro celdas libres o sube la dificultad
+          con <Link href={p("/freecell-2-cells")}>2 celdas</Link> o <Link href={p("/freecell-1-cell")}>1 celda</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-2-cells": {
+    title: "Carta Blanca 2 Celdas (FreeCell 2 Cells)",
+    description:
+      "FreeCell 2 Cells gratis online: Carta Blanca con solo 2 celdas libres, la mitad que el clásico. Una prueba real de planificación, con pistas y sin registro.",
+    name: "Carta Blanca 2 celdas (FreeCell)",
+    faq: [
+      {
+        q: "¿Todas las partidas de FreeCell con 2 celdas tienen solución?",
+        a: "No. Con buena planificación se ganan muchas, pero en algunas sencillamente no hay hueco suficiente para liberar las cartas que necesitas.",
+      },
+      {
+        q: "¿Cuál es la mejor apertura con 2 celdas?",
+        a: "Busca la columna que puedas vaciar con menos jugadas, sobre todo si esconde Ases o 2. Una columna vacía al principio vale más que las dos celdas juntas.",
+      },
+      {
+        q: "¿Cuántas cartas puedo mover a la vez con 2 celdas?",
+        a: "Hasta tres si no tienes columnas vacías, seis con una columna vacía y doce con dos.",
+      },
+      {
+        q: "¿Es más difícil con 2 celdas que con 3?",
+        a: "Sí, y se nota bastante. Con tres celdas casi todo se puede ganar; con dos tienes que pensar muchas más jugadas por adelantado.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Carta Blanca 2 celdas (FreeCell 2 Cells)</h1>
+        <p className="lead">
+          Carta Blanca (FreeCell) con la mitad de aparcamiento. Con solo dos celdas libres, una mala salida no se
+          arregla moviendo cartas de un lado a otro: hay que estudiar el reparto, elegir qué columna despejar primero
+          y seguir un plan. Muchas partidas se pueden ganar, pero no todas.
+        </p>
+
+        <h2>Qué cambia respecto al FreeCell de 4 celdas</h2>
+        <p>
+          Salvo las celdas, todo es FreeCell clásico: el mismo reparto, las mismas ocho columnas y las mismas reglas.
+          Pasar de cuatro celdas a dos te deja la mitad de espacio para ordenar y recorta las escaleras que puedes
+          trasladar. Si aún no conoces el juego, repasa las reglas en{" "}
+          <Link href={p("/freecell")}>Carta Blanca (FreeCell)</Link>.
+        </p>
+
+        <h2>Límite de cartas por movimiento con 2 celdas</h2>
+        <p>
+          Puedes mover una escalera completa siempre que pudieras hacerlo carta a carta a través de las celdas libres
+          y las columnas vacías. Con 2 celdas sin ocupar, el máximo que pasa a otra columna es:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Columnas vacías</th><th>Cartas que puedes mover</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>3</td></tr>
+            <tr><td>1</td><td>6</td></tr>
+            <tr><td>2</td><td>12</td></tr>
+            <tr><td>3</td><td>24</td></tr>
+          </tbody>
+        </table>
+        <p>Si tienes alguna celda ocupada, estos números bajan.</p>
+
+        <h2>Cómo jugar con 2 celdas</h2>
+        <ol>
+          <li><strong>Elige una columna para vaciar y no pares hasta conseguirlo.</strong> Con dos celdas, la columna vacía es tu verdadera mesa de trabajo: rinde más que ambas celdas juntas. Escoge la más corta o la que oculta más cartas bajas.</li>
+          <li><strong>Guarda una celda libre todo lo que puedas.</strong> Con las dos llenas solo mueves cartas sueltas, y la partida puede bloquearse en pocas jugadas.</li>
+          <li><strong>Forma escaleras largas solo donde no tengas que moverlas.</strong> Trasladar cinco cartas con dos celdas requiere una columna vacía, así que constrúyelas en columnas que se vayan a quedar quietas.</li>
+          <li><strong>Deshaz a tiempo, no al final.</strong> Si las dos celdas están llenas y ninguna carta sube a las bases, vuelve a la jugada que ocupó la segunda celda y prueba otro camino.</li>
+        </ol>
+
+        <h2>¿Se puede ganar el FreeCell 2 Cells?</h2>
+        <p>
+          Con dos celdas el juego cambia de carácter: jugando con cuidado se ganan muchos repartos, pero otros no
+          tienen salida porque falta espacio para rescatar las cartas clave. Es ideal si disfrutas trazando la partida
+          entera desde el primer vistazo a la mesa.
+        </p>
+
+        <h2>Otras variantes de Carta Blanca</h2>
+        <p>
+          Juega al <Link href={p("/freecell")}>FreeCell clásico</Link> de cuatro celdas, baja un escalón con{" "}
+          <Link href={p("/freecell-3-cells")}>3 celdas</Link> o atrévete con{" "}
+          <Link href={p("/freecell-1-cell")}>1 celda</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-1-cell": {
+    title: "Carta Blanca 1 Celda (FreeCell 1 Cell)",
+    description:
+      "Carta Blanca con una sola celda (FreeCell 1 Cell), el FreeCell más difícil, para expertos. Mismo reparto y reglas. Juega gratis, sin descargas ni registro.",
+    name: "Carta Blanca 1 celda (FreeCell)",
+    faq: [
+      {
+        q: "¿Se puede ganar al FreeCell con 1 celda?",
+        a: "Algunos repartos sí, jugando con muchísimo cuidado, pero bastantes no tienen solución. Es un desafío para jugadores con experiencia más que una partida para relajarse.",
+      },
+      {
+        q: "¿Cuántas cartas muevo a la vez con 1 celda?",
+        a: "Dos sin columnas vacías y cuatro con una. En cuanto la celda se llena, solo puedes mover cartas sueltas, salvo que tengas una columna vacía.",
+      },
+      {
+        q: "¿Es la versión más difícil del FreeCell?",
+        a: "De las cuatro que hay en Zolitaire, sí. La más fácil es el clásico de cuatro celdas, y después vienen 3, 2 y 1 celda.",
+      },
+      {
+        q: "¿Por dónde empiezo si 1 celda me resulta demasiado?",
+        a: "Prueba antes FreeCell 2 o 3 celdas desde las pestañas de encima de la mesa, y vuelve cuando las ganes con regularidad.",
+      },
+    ],
+    body: (
+      <>
+        <h1>Carta Blanca 1 celda (FreeCell 1 Cell)</h1>
+        <p className="lead">
+          La Carta Blanca (FreeCell) más exigente: una única celda libre y ningún otro respiro. Casi cada jugada hay
+          que pensarla de antemano, muchos repartos no tienen solución y ganar uno es todo un logro. Está pensada
+          para quien domina el FreeCell clásico de memoria.
+        </p>
+
+        <h2>Diferencias con el FreeCell original</h2>
+        <p>
+          Reparto y reglas son los del FreeCell de toda la vida; lo único que cambia es el número de celdas, que baja
+          de cuatro a una. Con una sola, ya no se trata de administrar el espacio, sino de encontrar el orden exacto
+          de jugadas que mantenga ese hueco disponible. Las reglas completas están en{" "}
+          <Link href={p("/freecell")}>Carta Blanca (FreeCell)</Link>.
+        </p>
+
+        <h2>Cartas que puedes mover con 1 celda</h2>
+        <p>
+          Una escalera solo se desplaza de una vez si cabría moverla carta por carta con la celda y las columnas
+          vacías que tengas. Con la celda libre, estas son las cartas que puedes llevar a otra columna:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Columnas vacías</th><th>Cartas que puedes mover</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>2</td></tr>
+            <tr><td>1</td><td>4</td></tr>
+            <tr><td>2</td><td>8</td></tr>
+            <tr><td>3</td><td>16</td></tr>
+          </tbody>
+        </table>
+        <p>Con la celda ocupada, los límites son menores.</p>
+
+        <h2>Claves para ganar con 1 celda</h2>
+        <ol>
+          <li><strong>Usa la celda como un paso, no como almacén.</strong> Deja ahí una carta solo si te abre una jugada inmediata, y ten pensado cómo la vas a sacar.</li>
+          <li><strong>Las columnas vacías lo son todo.</strong> Con una celda, una columna vacía es tu único espacio de trabajo real. La mayoría de las victorias llegan vaciando una pronto y conservándola.</li>
+          <li><strong>Estudia el reparto completo antes de empezar.</strong> Localiza dónde están enterrados los Ases y los 2 y cuenta cuántas cartas tienen encima. Arranca por la columna que más libere.</li>
+          <li><strong>Usa Deshacer para explorar.</strong> Sigue una línea de juego hasta el final y retrocede a la última decisión real. Con una celda, así es como se resuelven los repartos.</li>
+        </ol>
+
+        <h2>¿Tiene solución el FreeCell 1 Cell?</h2>
+        <p>
+          Es un rompecabezas para expertos. Algunos repartos se resuelven con un juego preciso, pero muchos no se
+          pueden ganar por bien que juegues. Si después de varios intentos una partida parece imposible, puede que lo
+          sea: empieza otra o calienta antes con 2 o 3 celdas.
+        </p>
+
+        <h2>Sigue jugando al FreeCell</h2>
+        <p>
+          Relájate con el <Link href={p("/freecell")}>FreeCell clásico</Link> y sus cuatro celdas, o prueba con{" "}
+          <Link href={p("/freecell-3-cells")}>3 celdas</Link> y <Link href={p("/freecell-2-cells")}>2 celdas</Link>.
         </p>
       </>
     ),

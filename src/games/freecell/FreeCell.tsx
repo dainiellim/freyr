@@ -13,19 +13,33 @@ import { useCountedUndo } from "../useCountedUndo";
 import { initialSeed } from "@/lib/usePref";
 import { keptHistory } from "@/lib/memory";
 import { useSession } from "@/lib/useSession";
-import { CELLS, FOUNDATIONS, TABLEAU, autoTarget, canPick, deal, getPile, isStuck, isWon, move, settle, hint as findHint } from "./logic";
+import VariantTabs from "@/components/VariantTabs";
+import { useLocalePath } from "@/i18n/LocaleProvider";
+import { FOUNDATIONS, TABLEAU, autoTarget, canPick, cellIds, deal, getPile, isStuck, isWon, move, settle, hint as findHint } from "./logic";
+import type { CellCount } from "./logic";
 
 const NO_STOCK: never[] = [];
 
-export default function FreeCell() {
+/** Each free-cell count has its own keyword page; the tabs link between them. */
+export const FREECELL_PAGES: Record<CellCount, string> = {
+  4: "/freecell",
+  3: "/freecell-3-cells",
+  2: "/freecell-2-cells",
+  1: "/freecell-1-cell",
+};
+
+export default function FreeCell({ cells = 4 }: { cells?: CellCount }) {
   const ui = useUi();
+  const p = useLocalePath();
+  // Classic FreeCell keeps its original key, so saved games and stats carry over.
+  const slug = cells === 4 ? "freecell" : `freecell.${cells}`;
   const [gameId, setGameId] = useState(0);
-  const game = useUndoable(() => settle(deal(initialSeed(randomSeed))), keptHistory("freecell"));
+  const game = useUndoable(() => settle(deal(initialSeed(randomSeed), cells)), keptHistory(slug));
   const { state, push, reset } = game;
   const { undo, undos, resetUndos, moves } = useCountedUndo(game, state.moves);
   const won = isWon(state);
   const stuck = useStuck(state, isStuck);
-  const { stats, seconds } = useSession("freecell", gameId, moves, won, undo, { resumed: game.resumed, game: "freecell" });
+  const { stats, seconds } = useSession(slug, gameId, moves, won, undo, { resumed: game.resumed, game: slug });
 
   const board = useRef<HTMLDivElement>(null);
   const { width: w, gap, room, measured } = useCardWidth(board, 8, { max: 150, tall: 5.1 });
@@ -41,7 +55,7 @@ export default function FreeCell() {
   });
 
   const newGame = (seed = randomSeed()) => {
-    reset(settle(deal(seed)));
+    reset(settle(deal(seed, cells)));
     setGameId((n) => n + 1);
     resetUndos();
   };
@@ -82,11 +96,21 @@ export default function FreeCell() {
   const maxColumn = columnRoom(room, h, tableTop);
   const fans = state.tableau.map((p) => fanColumn(p, w, maxColumn));
   const height = tableTop + Math.max(...fans.map((f) => f.height));
-  const freeCells = CELLS.filter((id) => getPile(state, id).length === 0).length;
+  const freeCells = state.cells.filter((c) => !c).length;
 
   return (
     <GameTable
       title="FreeCell"
+      tabs={
+        <VariantTabs
+          label={ui.table.cells}
+          tabs={([4, 3, 2, 1] as CellCount[]).map((n) => ({
+            label: ui.table.cellTab(n),
+            href: p(FREECELL_PAGES[n]),
+            current: n === cells,
+          }))}
+        />
+      }
       hint={{ state, find: () => findHint(state) }}
       deal={state.seed}
       moves={moves}
@@ -105,7 +129,8 @@ export default function FreeCell() {
     >
       <div ref={board} className="board">
         <div className="relative" style={{ width: 8 * w + 7 * gap, height }}>
-          {CELLS.map((id, i) => single(id, i, ""))}
+          {/* Fewer cells leave their places empty; the foundations stay on the right. */}
+          {cellIds(state).map((id, i) => single(id, i, ""))}
           {FOUNDATIONS.map((id, i) => single(id, 4 + i, "A"))}
           {TABLEAU.map((id, col) => (
             <div key={id} data-pile={id} className="absolute" style={{ left: x(col), top: tableTop, width: w, height: fans[col].height }}>

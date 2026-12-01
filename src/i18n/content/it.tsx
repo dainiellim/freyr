@@ -413,14 +413,10 @@ export const it: Content = {
           Due mazzi mescolati: 54 carte in dieci colonne con quella in cima scoperta, e 50 nel mazzo per cinque
           distribuzioni da dieci.
         </p>
-        <h3>Regole</h3>
-        <ul>
-          <li>Metti qualsiasi carta su un'altra di valore immediatamente superiore, di qualunque seme.</li>
-          <li>Puoi spostare una scala solo se è dello stesso seme e in ordine.</li>
-          <li>Qualsiasi carta o scala può andare in una colonna vuota.</li>
-          <li>Distribuisci dal mazzo quando sei bloccato; prima, ogni colonna deve avere una carta.</li>
-          <li>Una scala completa dal Re all'Asso di un unico seme esce dal tavolo automaticamente.</li>
-        </ul>
+        <h3>Cosa cambia con quattro semi</h3>
+        <p>
+          Le regole sono quelle dello <Link href={p("/spider-solitaire-2-suits")}>Spider a 2 semi</Link>: qualsiasi carta va su una di valore immediatamente superiore e qualsiasi carta o scala può occupare una colonna vuota. Cambia il mazzo. Con due mazzi normali, tre carte su quattro che vanno bene per valore sono del seme sbagliato, quindi le scale miste si accumulano in fretta. Non si possono spostare in blocco, e lascia il tavolo solo una scala dal Re all&apos;Asso di un unico seme.
+        </p>
 
         <h2>Consigli per i 4 semi</h2>
         <ol>
@@ -464,6 +460,10 @@ export const it: Content = {
       {
         q: "Perché le carte salgono da sole sulle fondazioni?",
         a: "Le carte salgono automaticamente quando non possono più servire nelle colonne. Ti risparmia clic senza mai costarti una mossa.",
+      },
+      {
+        q: "Posso giocare a FreeCell con meno celle libere?",
+        a: "Sì. Con le schede sopra il tavolo scegli 4, 3, 2 o 1 cella libera. Le regole restano le stesse, ma ogni cella che togli rende la partita più difficile.",
       },
       {
         q: "FreeCell è la stessa cosa del Solitario?",
@@ -515,6 +515,271 @@ export const it: Content = {
           si può vincere. La difficoltà sta nel pianificare. Una mossa distratta all'inizio può riempirti le celle e
           lasciarti senza via d'uscita. Se ti piace questo tipo di sfida, prova poi lo{" "}
           <Link href={p("/spider-solitaire-2-suits")}>Spider a 2 semi</Link>.
+        </p>
+
+        <h2>4, 3, 2 o 1 cella libera?</h2>
+        <p>
+          Il FreeCell classico ha quattro celle libere. Togline qualcuna e la stessa distribuzione diventa molto più
+          dura: si spostano meno carte alla volta e resta meno spazio per riordinare le colonne. Per cambiare versione
+          usa le schede sopra il tavolo.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Celle libere</th><th>Difficoltà</th><th>Gioca</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4</td><td>Classico: quasi ogni partita è vincibile</td><td>Questa pagina</td></tr>
+            <tr><td>3</td><td>Un po' più difficile, la maggior parte delle partite è vincibile</td><td><Link href={p("/freecell-3-cells")}>FreeCell 3 celle</Link></td></tr>
+            <tr><td>2</td><td>Difficile: molte partite vincibili, non tutte</td><td><Link href={p("/freecell-2-cells")}>FreeCell 2 celle</Link></td></tr>
+            <tr><td>1</td><td>Per esperti: molte partite non si possono vincere</td><td><Link href={p("/freecell-1-cell")}>FreeCell 1 cella</Link></td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/freecell-3-cells": {
+    title: "FreeCell 3 Celle (3 Cells) – Gioca Gratis",
+    description:
+      "FreeCell con 3 celle libere (3 Cells), gratis online: una cella in meno del classico e ogni mossa pesa di più. Annulla e aiuti illimitati, senza account.",
+    name: "FreeCell 3 celle",
+    faq: [
+      {
+        q: "Quanto è difficile FreeCell con 3 celle libere?",
+        a: "Solo un po' più del FreeCell classico. Quasi tutte le partite restano vincibili, ma hai meno margine di manovra e gli errori nelle prime mosse si pagano di più.",
+      },
+      {
+        q: "Perché posso spostare meno carte insieme?",
+        a: "Perché una scala passa dalle celle libere una carta alla volta. Con tre celle e nessuna colonna vuota muovi fino a quattro carte; ogni carta parcheggiata in una cella abbassa il limite.",
+      },
+      {
+        q: "Le partite a 3 celle vengono contate a parte?",
+        a: "Sì. Ogni versione di FreeCell tiene il conto delle proprie partite giocate e vinte, quindi il tuo record al FreeCell classico resta intatto.",
+      },
+      {
+        q: "Posso tornare alle 4 celle?",
+        a: "Certo: in qualsiasi momento cambi il numero di celle dalle schede sopra il tavolo e torni al classico con quattro.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 3 celle</h1>
+        <p className="lead">
+          È il FreeCell classico con una cella libera in meno, e il passo più dolce oltre l'originale. Quasi ogni partita
+          si può ancora vincere, ma sparisce il margine per le mosse distratte: verso metà partita quella cella mancante
+          si fa sentire.
+        </p>
+
+        <h2>In cosa FreeCell 3 celle è diverso da FreeCell</h2>
+        <p>
+          Distribuzione, otto colonne e regole sono identiche a quelle del FreeCell classico; cambia solo il numero di
+          celle libere, tre invece di quattro. Quella cella pesa più di quanto sembri, perché accorcia le scale che puoi
+          spostare in un colpo solo. Non conosci ancora il gioco? Trovi le regole nella pagina{" "}
+          <Link href={p("/freecell")}>FreeCell</Link>.
+        </p>
+
+        <h2>Quante carte puoi spostare con 3 celle?</h2>
+        <p>
+          Una scala si sposta tutta insieme solo se potresti spostarla carta per carta attraverso le celle libere e le
+          colonne vuote. Con 3 celle libere, ecco il massimo che puoi portare su un'altra colonna:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Colonne vuote</th><th>Carte spostabili</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>4</td></tr>
+            <tr><td>1</td><td>8</td></tr>
+            <tr><td>2</td><td>16</td></tr>
+            <tr><td>3</td><td>32</td></tr>
+          </tbody>
+        </table>
+        <p>Ogni carta parcheggiata in una cella libera abbassa questi numeri.</p>
+
+        <h2>Strategia con 3 celle</h2>
+        <ol>
+          <li><strong>Conta le celle prima di ogni spostamento lungo.</strong> Senza colonne vuote, una scala di quattro carte richiede tutte e tre le celle libere: basta una carta parcheggiata e la mossa salta.</li>
+          <li><strong>Non parcheggiare carte che non potrai liberare presto.</strong> Nel FreeCell classico una carta ferma in una cella è un fastidio; con tre celle ti costa un terzo dello spazio.</li>
+          <li><strong>Punta presto a una colonna vuota.</strong> Raddoppia ogni scala che puoi spostare e ripaga ampiamente la cella che manca.</li>
+          <li><strong>Libera per primi Assi e 2.</strong> Sono le carte basse sepolte nelle colonne lunghe a riempirti le celle: tirale fuori prima di tutto il resto.</li>
+        </ol>
+
+        <h2>Si può vincere a FreeCell 3 celle?</h2>
+        <p>
+          Sì, nella maggior parte delle partite. La differenza col classico emerge a metà gioco, quando bisogna spostare
+          scale lunghe e, con una cella in meno, tocca spezzarle in mosse più piccole. Se il FreeCell classico ormai lo
+          vinci senza fatica, questa è la sfida naturale successiva.
+        </p>
+
+        <h2>Altri giochi FreeCell</h2>
+        <p>
+          Gioca al <Link href={p("/freecell")}>FreeCell classico</Link> con quattro celle libere, oppure prova la
+          versione con <Link href={p("/freecell-2-cells")}>2 celle</Link> o con{" "}
+          <Link href={p("/freecell-1-cell")}>1 cella</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-2-cells": {
+    title: "FreeCell 2 Celle (2 Cells) – Solitario Gratis",
+    description:
+      "FreeCell 2 Cells gratis online: solo 2 celle libere, la metà del classico, una vera prova di strategia. Annulla illimitato, suggerimenti, nessuna registrazione.",
+    name: "FreeCell 2 celle",
+    faq: [
+      {
+        q: "Tutte le partite di FreeCell 2 celle si possono vincere?",
+        a: "No. Con un piano attento se ne vincono molte, ma alcune no: semplicemente manca lo spazio per liberare le carte che servono.",
+      },
+      {
+        q: "Qual è l'apertura migliore con 2 celle?",
+        a: "Cerca la colonna che puoi svuotare con meno mosse, soprattutto se nasconde Assi o 2. Una colonna vuota a inizio partita vale più di entrambe le celle libere.",
+      },
+      {
+        q: "Quante carte posso spostare insieme con 2 celle?",
+        a: "Fino a tre senza colonne vuote, sei con una colonna vuota e dodici con due.",
+      },
+      {
+        q: "2 celle è più difficile di 3?",
+        a: "Sì, e si nota. Con tre celle quasi tutte le partite sono vincibili; con due devi ragionare con molto più anticipo.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 2 celle</h1>
+        <p className="lead">
+          FreeCell con metà dei soliti parcheggi. Con due sole celle libere non rimedi a un'apertura sbagliata spostando
+          carte qua e là: devi leggere la distribuzione, decidere quale colonna liberare per prima e seguire il piano
+          fino in fondo. Molte partite restano vincibili, ma non tutte.
+        </p>
+
+        <h2>Cosa cambia rispetto al FreeCell classico</h2>
+        <p>
+          A parte le celle libere, è tutto FreeCell classico: stessa distribuzione, stesse otto colonne, stesse regole.
+          Passare da quattro celle a due dimezza lo spazio per riordinare le colonne e riduce le scale che puoi muovere.
+          Prima partita? Le regole complete sono nella pagina <Link href={p("/freecell")}>FreeCell</Link>.
+        </p>
+
+        <h2>Quante carte si spostano con 2 celle?</h2>
+        <p>
+          Lo spostamento di una scala intera è permesso solo quando, con le celle e le colonne vuote a disposizione,
+          potresti farlo anche una carta alla volta. Con 2 celle libere i limiti sono questi:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Colonne vuote</th><th>Carte spostabili</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>3</td></tr>
+            <tr><td>1</td><td>6</td></tr>
+            <tr><td>2</td><td>12</td></tr>
+            <tr><td>3</td><td>24</td></tr>
+          </tbody>
+        </table>
+        <p>Se una delle due celle è occupata, i numeri scendono.</p>
+
+        <h2>Strategia con 2 celle</h2>
+        <ol>
+          <li><strong>Scegli una colonna da svuotare, e svuotala.</strong> Con due celle la colonna vuota è il vero piano di lavoro: rende più delle due celle messe insieme. Punta sulla più corta, o su quella che nasconde più carte basse.</li>
+          <li><strong>Tieni una cella libera finché puoi.</strong> Con tutte e due piene muovi solo carte singole, e in poche mosse la partita può bloccarsi.</li>
+          <li><strong>Costruisci scale lunghe solo dove possono restare.</strong> Per spostarne una da cinque carte con due celle serve una colonna vuota: monta le scale sulle colonne che non dovrai toccare.</li>
+          <li><strong>Annulla presto, non tardi.</strong> Quando entrambe le celle sono piene e nessuna carta può salire in fondazione, torna alla mossa che ha riempito la seconda cella e prova un'altra strada.</li>
+        </ol>
+
+        <h2>Si vince a FreeCell 2 celle?</h2>
+        <p>
+          FreeCell 2 celle è un gioco a sé rispetto al classico: con attenzione si vincono molte partite, ma alcune
+          restano impossibili, perché lo spazio per scavare fino alle carte giuste non basta. Premia chi ama pianificare
+          l'intera partita fin dal primo sguardo al tavolo.
+        </p>
+
+        <h2>Gli altri FreeCell</h2>
+        <p>
+          Torna al <Link href={p("/freecell")}>FreeCell classico</Link> con quattro celle, oppure passa a{" "}
+          <Link href={p("/freecell-3-cells")}>3 celle</Link> o a <Link href={p("/freecell-1-cell")}>1 cella</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-1-cell": {
+    title: "FreeCell 1 Cella (1 Cell) – Gioca Online",
+    description:
+      "Gioca gratis a FreeCell 1 Cell con una sola cella libera: il FreeCell più difficile, per esperti. Stesse regole del classico, annulla e aiuti illimitati.",
+    name: "FreeCell 1 cella",
+    faq: [
+      {
+        q: "Si può vincere a FreeCell con 1 cella?",
+        a: "Alcune partite sì, giocando con grande precisione, ma molte non hanno soluzione. È una sfida per giocatori esperti più che un passatempo rilassante.",
+      },
+      {
+        q: "Quante carte posso spostare insieme con 1 cella?",
+        a: "Due senza colonne vuote, quattro con una colonna vuota. Quando la cella è occupata si muovono solo carte singole, a meno di avere una colonna vuota.",
+      },
+      {
+        q: "FreeCell a 1 cella è la versione più difficile?",
+        a: "Delle quattro presenti su Zolitaire, sì. Il FreeCell classico a quattro celle è il più facile, poi vengono 3, 2 e infine 1 cella.",
+      },
+      {
+        q: "Da dove comincio se 1 cella è troppo difficile?",
+        a: "Prova prima FreeCell 2 celle o 3 celle, dalle schede sopra il tavolo, e torna qui quando le vinci con regolarità.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 1 cella</h1>
+        <p className="lead">
+          Il FreeCell più difficile: una sola cella libera e nient'altro di riserva. Quasi ogni mossa va pensata in
+          anticipo, molte partite non si possono vincere affatto e chiuderne una è una vera impresa. È FreeCell per chi
+          conosce il classico a memoria.
+        </p>
+
+        <h2>FreeCell 1 cella e FreeCell classico: le differenze</h2>
+        <p>
+          Distribuzione e regole sono quelle del FreeCell classico; cambiano solo le celle libere, che da quattro
+          diventano una. Con una cella il gioco non riguarda più la gestione dello spazio, ma la ricerca dell'ordine
+          esatto di mosse che tiene libero quello spazio. Se non hai mai giocato, parti dalle regole nella pagina{" "}
+          <Link href={p("/freecell")}>FreeCell</Link>.
+        </p>
+
+        <h2>Quante carte muovi con 1 cella?</h2>
+        <p>
+          Puoi trascinare più carte insieme solo se lo stesso spostamento sarebbe possibile anche carta per carta,
+          appoggiandole nella cella e nelle colonne vuote. Con la cella libera, il massimo è questo:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Colonne vuote</th><th>Carte spostabili</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>2</td></tr>
+            <tr><td>1</td><td>4</td></tr>
+            <tr><td>2</td><td>8</td></tr>
+            <tr><td>3</td><td>16</td></tr>
+          </tbody>
+        </table>
+        <p>Con la cella occupata questi valori calano.</p>
+
+        <h2>Strategia con una sola cella</h2>
+        <ol>
+          <li><strong>La cella è un passaggio, non un magazzino.</strong> Mettici una carta solo se sblocca subito una mossa, e sappi già come la farai uscire.</li>
+          <li><strong>Le colonne vuote sono tutto.</strong> Con una cella sola, una colonna vuota è l'unico vero spazio di lavoro. Quasi tutte le vittorie nascono dallo svuotarne una presto e tenersela stretta.</li>
+          <li><strong>Studia tutta la distribuzione prima di iniziare.</strong> Trova dove sono sepolti Assi e 2 e conta quante carte hanno sopra. Comincia dalla colonna che ne libera di più.</li>
+          <li><strong>Usa Annulla per esplorare.</strong> Segui una linea di gioco fino in fondo, poi torna all'ultima vera scelta. Con una cella, è così che si risolvono le partite.</li>
+        </ol>
+
+        <h2>FreeCell 1 cella è vincibile?</h2>
+        <p>
+          FreeCell 1 cella è un rompicapo per esperti. Alcune partite si risolvono con un gioco perfetto, ma molte sono
+          perse in partenza, per quanto bene tu giochi. Se dopo qualche tentativo una partita ti sembra impossibile,
+          probabilmente lo è: iniziane un'altra, o scaldati prima con 2 o 3 celle.
+        </p>
+
+        <h2>Altre versioni di FreeCell</h2>
+        <p>
+          Per qualcosa di meno estremo c'è il <Link href={p("/freecell")}>FreeCell classico</Link> a quattro celle,
+          oppure le versioni con <Link href={p("/freecell-3-cells")}>3 celle</Link> e{" "}
+          <Link href={p("/freecell-2-cells")}>2 celle</Link>.
         </p>
       </>
     ),

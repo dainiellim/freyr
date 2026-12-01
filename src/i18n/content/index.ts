@@ -21,12 +21,16 @@ export const CONTENT: Record<Translation, Content> = {
   de: { ...de, ...deGuides },
   fr: { ...fr, ...frGuides },
   it: { ...it, ...itGuides },
+  ja: {},
+  ko: {},
+  zh: {},
+  "zh-tw": {},
 };
 
 /** The pages each translation has: every page, the how-to-play guides included (i18n/content/guides). */
 export const PATHS = [
   "/", "/solitaire-turn-3", "/spider-solitaire", "/spider-solitaire-2-suits", "/spider-solitaire-4-suits",
-  "/freecell", "/pyramid-solitaire", "/spades", "/hearts", "/mahjong",
+  "/freecell", "/freecell-3-cells", "/freecell-2-cells", "/freecell-1-cell", "/pyramid-solitaire", "/spades", "/hearts", "/mahjong",
   "/guides", "/guides/how-to-play-solitaire", "/guides/how-to-play-spider-solitaire", "/guides/how-to-play-freecell",
   "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
   "/all-games", "/about", "/privacy", "/terms",

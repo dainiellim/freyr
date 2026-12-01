@@ -5,7 +5,7 @@ import { moveHint, pickHint } from "../hint";
 import type { Hint } from "../hint";
 
 
-/** "c0"–"c3" (free cells), "f0"–"f3" (foundations), "t0"–"t7" (tableau). */
+/** "c0"–"c3" (free cells, fewer in the 1, 2 and 3 cell games), "f0"–"f3" (foundations), "t0"–"t7" (tableau). */
 export type PileId = string;
 
 export interface FreeCellState {
@@ -16,15 +16,19 @@ export interface FreeCellState {
   moves: number;
 }
 
-export const CELLS = ["c0", "c1", "c2", "c3"];
+/** How many free cells: 4 is classic FreeCell; 3, 2 and 1 are the harder variants, with their own pages. */
+export type CellCount = 1 | 2 | 3 | 4;
+
+/** This game's free cells: "c0" up to "c3". */
+export const cellIds = (s: FreeCellState) => s.cells.map((_, i) => `c${i}`);
 export const FOUNDATIONS = ["f0", "f1", "f2", "f3"];
 export const TABLEAU = Array.from({ length: 8 }, (_, i) => `t${i}`);
 
-export function deal(seed: number): FreeCellState {
+export function deal(seed: number, cells: CellCount = 4): FreeCellState {
   const deck = shuffle(createDeck(), seed).map((c) => flip(c));
   const tableau: Card[][] = Array.from({ length: 8 }, () => []);
   deck.forEach((c, i) => tableau[i % 8].push(c));
-  return { seed, cells: [null, null, null, null], foundations: [[], [], [], []], tableau, moves: 0 };
+  return { seed, cells: Array<Card | null>(cells).fill(null), foundations: [[], [], [], []], tableau, moves: 0 };
 }
 
 export function getPile(s: FreeCellState, id: PileId): Card[] {
@@ -67,7 +71,7 @@ export function canDrop(s: FreeCellState, cards: Card[], id: PileId): boolean {
   const pile = getPile(s, id);
   const top = pile[pile.length - 1];
   const lead = cards[0];
-  if (id[0] === "c") return cards.length === 1 && !top;
+  if (id[0] === "c") return cards.length === 1 && !top && Number(id.slice(1)) < s.cells.length;
   if (id[0] === "f") {
     if (cards.length !== 1) return false;
     return top ? top.suit === lead.suit && lead.rank === top.rank + 1 : lead.rank === 1;
@@ -98,7 +102,7 @@ export function autoTarget(s: FreeCellState, from: PileId, index: number): PileI
   return (
     TABLEAU.find((id) => getPile(s, id).length > 0 && ok(id)) ??
     (from[0] === "t" && index === 0 ? null : TABLEAU.find(ok)) ??
-    (from[0] === "t" ? CELLS.find(ok) : null) ??
+    (from[0] === "t" ? cellIds(s).find(ok) : null) ??
     null
   );
 }
@@ -118,7 +122,7 @@ function isSafe(s: FreeCellState, card: Card): boolean {
 
 /** One automatic move to a foundation, if any card can safely go. */
 export function autoPlayStep(s: FreeCellState): FreeCellState | null {
-  for (const id of [...CELLS, ...TABLEAU]) {
+  for (const id of [...cellIds(s), ...TABLEAU]) {
     const pile = getPile(s, id);
     const top = pile[pile.length - 1];
     if (!top || !isSafe(s, top)) continue;
@@ -147,11 +151,11 @@ const homeCount = (s: FreeCellState) => s.foundations.reduce((n, f) => n + f.len
 
 function nextStates(s: FreeCellState): FreeCellState[] {
   const out: FreeCellState[] = [];
-  for (const from of [...CELLS, ...TABLEAU]) {
+  for (const from of [...cellIds(s), ...TABLEAU]) {
     const pile = getPile(s, from);
     for (let index = 0; index < pile.length; index++) {
       if (!canPick(s, from, index)) continue;
-      for (const to of [...FOUNDATIONS, ...TABLEAU, ...(from[0] === "t" && index === pile.length - 1 ? CELLS : [])]) {
+      for (const to of [...FOUNDATIONS, ...TABLEAU, ...(from[0] === "t" && index === pile.length - 1 ? cellIds(s) : [])]) {
         const next = move(s, from, index, to);
         if (next) out.push(next);
       }
@@ -175,7 +179,7 @@ export function isStuck(s: FreeCellState): boolean {
 export function hint(s: FreeCellState): Hint | null {
   const hints: Hint[] = [];
   const parking: Hint[] = [];
-  for (const from of [...CELLS, ...TABLEAU]) {
+  for (const from of [...cellIds(s), ...TABLEAU]) {
     const pile = getPile(s, from);
     for (let index = 0; index < pile.length; index++) {
       if (!canPick(s, from, index)) continue;
@@ -195,7 +199,7 @@ export function hint(s: FreeCellState): Hint | null {
         if (worth) hints.push(moveHint(cards, onto, to));
       }
       if (from[0] === "t" && index === pile.length - 1) {
-        const cell = CELLS.find((id) => canDrop(s, cards, id));
+        const cell = cellIds(s).find((id) => canDrop(s, cards, id));
         if (cell) parking.push(moveHint(cards, [], cell));
       }
     }

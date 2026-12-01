@@ -8,7 +8,8 @@
     "start": "npx serve out",
     "test": "vitest run",
     "deploy": "next build && wrangler deploy",
-    "guides": "node scripts/guide-shots.mjs"
+    "guides": "node scripts/guide-shots.mjs",
+    "dup-audit": "node scripts/dup-audit.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

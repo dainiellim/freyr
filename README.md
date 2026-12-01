@@ -30,6 +30,7 @@ npm test
 npm run build    # → out/
 npx wrangler deploy
 npm run guides   # with dev running: re-take the labelled table pictures in public/guides
+npm run dup-audit  # after a build: sentences repeated across pages of one language (duplicate-content check)
 ```
 
 ## Deploy (Cloudflare Workers Builds)
@@ -77,6 +78,10 @@ Six languages are live: English (at the root), Spanish, Brazilian Portuguese, Ge
 
 ## To do
 
+- [ ] **More FreeCell-family games**, each its own page with its own article (not a copy of FreeCell's):
+  Baker's Game (build down by suit), Eight Off (8 cells, 4 pre-filled, Kings only in empty columns), Seahaven
+  Towers (10 columns, by suit), Forecell (cells start full), Challenge FreeCell (Aces and 2s buried), Double
+  FreeCell (two decks). FreeCell 1, 2 and 3 cells are done (`/freecell-1-cell`, `-2-cells`, `-3-cells`).
 - [ ] **Character avatars:** the owner will download 8 avatars from Flaticon's Spring Avatars pack
   (https://www.flaticon.com/packs/spring-avatars-12) as 512px PNGs. None are in use yet: all 8
   characters keep their drawn portraits until then (one is ready at `public/characters/daniel.webp`,

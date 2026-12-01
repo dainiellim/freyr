@@ -50,14 +50,10 @@ export default function Page() {
       <p>
         Two shuffled decks: 54 cards in ten columns with the top card face up, and 50 in the stock for five deals of ten.
       </p>
-      <h3>Rules</h3>
-      <ul>
-        <li>Put any card on a card one rank higher, whatever its suit.</li>
-        <li>Pick up a run only if it&apos;s one suit and in order.</li>
-        <li>Any card or run can go into an empty column.</li>
-        <li>Deal from the stock when you&apos;re stuck; every column needs a card first.</li>
-        <li>A complete King-to-Ace run of one suit is removed automatically.</li>
-      </ul>
+      <h3>What changes with four suits</h3>
+      <p>
+        The rules are those of <Link href="/spider-solitaire-2-suits">2 suit Spider</Link>: any card can go on one a rank higher, and any card or run can fill an empty column. What changes is the deck. With two ordinary decks, three out of every four cards that fit by rank are the wrong suit, so mixed runs pile up fast. They can&apos;t be moved as one, and only a single-suit run from King to Ace leaves the table.
+      </p>
 
       <h2>Tips for 4 suits</h2>
       <ol>

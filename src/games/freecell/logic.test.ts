@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Card } from "@/cards";
-import { canDrop, autoTarget, deal, isStuck, maxRun, move, settle } from "./logic";
+import { canDrop, autoTarget, cellIds, deal, isStuck, maxRun, move, settle } from "./logic";
 
 const c = (rank: number, suit: Card["suit"]): Card => ({ id: `${suit}${rank}`, suit, rank: rank as Card["rank"], faceUp: true });
 
@@ -52,5 +52,28 @@ describe("freecell", () => {
     expect(autoTarget(s, "t1", 0)).toBe("t0");
     // Alone in its column with nothing to go on: a free cell.
     expect(autoTarget(s, "t0", 0)).toBe("c1");
+  });
+
+  it("deals 1, 2 or 3 free cells for the harder variants", () => {
+    expect(deal(5).cells).toHaveLength(4);
+    for (const n of [1, 2, 3] as const) {
+      const s = deal(5, n);
+      expect(s.cells).toHaveLength(n);
+      expect(cellIds(s)).toEqual(Array.from({ length: n }, (_, i) => `c${i}`));
+      expect(s.tableau.flat()).toHaveLength(52);
+    }
+  });
+
+  it("never uses a free cell the variant doesn't have", () => {
+    const s = { ...deal(5, 2), tableau: [[c(8, "H")], [c(5, "S")], [], [], [], [], [], []].map((p) => p) };
+    expect(canDrop(s, [c(8, "H")], "c1")).toBe(true);
+    expect(canDrop(s, [c(8, "H")], "c2")).toBe(false);
+    expect(move(s, "t0", 0, "c3")).toBeNull();
+  });
+
+  it("allows shorter runs with fewer free cells", () => {
+    const s = { ...deal(5, 1), tableau: [[c(9, "S")], [c(2, "S")], [c(3, "S")], [c(4, "S")], [c(5, "S")], [c(6, "S")], [c(7, "S")], [c(8, "S")]] };
+    // 1 free cell, no empty columns: (1+1) * 2^0
+    expect(maxRun(s, "t0")).toBe(2);
   });
 });

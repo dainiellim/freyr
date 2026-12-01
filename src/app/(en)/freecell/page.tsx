@@ -34,6 +34,10 @@ const FAQ: Faq[] = [
     a: "Cards are played home automatically once nothing could still need them in the columns. It saves clicks without ever costing you a move.",
   },
   {
+    q: "Can I play FreeCell with fewer free cells?",
+    a: "Yes. The tabs above the table switch between 4, 3, 2 and 1 free cells. The rules stay the same, but every cell you take away makes the game harder.",
+  },
+  {
     q: "Is FreeCell the same as Solitaire?",
     a: "It's a solitaire game, but different from Klondike: every card is face up, there's no stock, and you have four free cells. It's almost entirely skill.",
   },
@@ -84,6 +88,23 @@ export default function Page() {
         hard is planning. A careless early move can fill your cells and leave you stuck. If you like that kind of
         puzzle, try <Link href="/spider-solitaire-2-suits">Spider 2 Suits</Link> next.
       </p>
+
+      <h2>4, 3, 2 or 1 free cells?</h2>
+      <p>
+        Classic FreeCell has four free cells. Take some away and the same deal gets much harder: fewer cards can move
+        at once and there&apos;s less room to sort the columns. Use the tabs above the table to switch.
+      </p>
+      <table className="compare">
+        <thead>
+          <tr><th>Free cells</th><th>Difficulty</th><th>Play</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>4</td><td>Classic: almost every deal winnable</td><td>This page</td></tr>
+          <tr><td>3</td><td>A little harder, most deals winnable</td><td><Link href="/freecell-3-cells">FreeCell 3 Cells</Link></td></tr>
+          <tr><td>2</td><td>Hard: many deals winnable, not all</td><td><Link href="/freecell-2-cells">FreeCell 2 Cells</Link></td></tr>
+          <tr><td>1</td><td>Expert: many deals can&apos;t be won</td><td><Link href="/freecell-1-cell">FreeCell 1 Cell</Link></td></tr>
+        </tbody>
+      </table>
     </GamePage>
   );
 }

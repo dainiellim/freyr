@@ -420,14 +420,10 @@ export const de: Content = {
           Zwei gemischte Kartenspiele: 54 Karten in zehn Spalten mit der obersten Karte offen und 50 im Talon für fünf
           Runden zu je zehn Karten.
         </p>
-        <h3>Regeln</h3>
-        <ul>
-          <li>Leg jede Karte auf eine Karte, die einen Wert höher ist, egal in welcher Farbe.</li>
-          <li>Eine Folge darfst du nur bewegen, wenn sie in einer Farbe und in der richtigen Reihenfolge ist.</li>
-          <li>Jede Karte oder Folge darf in eine leere Spalte.</li>
-          <li>Teil vom Talon aus, wenn du feststeckst; vorher braucht jede Spalte eine Karte.</li>
-          <li>Eine vollständige Folge vom König bis zum Ass in einer Farbe verschwindet automatisch vom Tisch.</li>
-        </ul>
+        <h3>Was sich mit vier Farben ändert</h3>
+        <p>
+          Es gelten die Regeln von <Link href={p("/spider-solitaire-2-suits")}>Spider mit 2 Farben</Link>: Jede Karte darf auf eine um einen Wert höhere, und jede Karte oder Folge darf in eine leere Spalte. Anders ist das Blatt. Mit zwei normalen Kartenspielen haben drei von vier Karten, die vom Wert her passen, die falsche Farbe, deshalb entstehen schnell gemischte Folgen. Sie lassen sich nicht als Ganzes bewegen, und nur eine Folge vom König bis zum Ass in einer Farbe verlässt den Tisch.
+        </p>
 
         <h2>Tipps für 4 Farben</h2>
         <ol>
@@ -471,6 +467,10 @@ export const de: Content = {
       {
         q: "Warum wandern Karten von selbst auf die Zielstapel?",
         a: "Karten werden automatisch abgelegt, sobald sie in den Spalten nicht mehr gebraucht werden können. Das spart dir Klicks, ohne dich je einen Zug zu kosten.",
+      },
+      {
+        q: "Kann ich FreeCell mit weniger freien Zellen spielen?",
+        a: "Ja. Über die Reiter über dem Spieltisch wechselst du zwischen vier, drei, zwei und einer freien Zelle. Die Regeln bleiben gleich, aber mit jeder Zelle weniger wird das Spiel schwerer.",
       },
       {
         q: "Ist FreeCell dasselbe wie Solitär?",
@@ -522,6 +522,271 @@ export const de: Content = {
           lösbar. Schwer ist das Planen. Ein unbedachter Zug am Anfang kann deine Zellen füllen und dich in eine
           Sackgasse führen. Wenn dir diese Art von Herausforderung gefällt, probier danach{" "}
           <Link href={p("/spider-solitaire-2-suits")}>Spider mit 2 Farben</Link>.
+        </p>
+
+        <h2>Wie viele freie Zellen: 4, 3, 2 oder 1?</h2>
+        <p>
+          Klassisches FreeCell hat vier freie Zellen. Nimmst du welche weg, wird dasselbe Spiel deutlich schwerer: Du
+          kannst weniger Karten auf einmal bewegen und hast weniger Platz, um die Spalten zu ordnen. Gewechselt wird
+          über die Reiter über dem Spieltisch.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Freie Zellen</th><th>Schwierigkeit</th><th>Spielen</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4</td><td>Klassisch: fast jedes Spiel lösbar</td><td>Diese Seite</td></tr>
+            <tr><td>3</td><td>Etwas schwerer, die meisten Spiele lösbar</td><td><Link href={p("/freecell-3-cells")}>FreeCell 3 Zellen</Link></td></tr>
+            <tr><td>2</td><td>Schwer: viele Spiele lösbar, aber nicht alle</td><td><Link href={p("/freecell-2-cells")}>FreeCell 2 Zellen</Link></td></tr>
+            <tr><td>1</td><td>Für Profis: viele Spiele sind unlösbar</td><td><Link href={p("/freecell-1-cell")}>FreeCell 1 Zelle</Link></td></tr>
+          </tbody>
+        </table>
+      </>
+    ),
+  },
+
+  "/freecell-3-cells": {
+    title: "FreeCell 3 Zellen (3 Cells) – kostenlos spielen",
+    description:
+      "Spiel FreeCell mit 3 freien Zellen (3 Cells) kostenlos: eine Zelle weniger als im Klassiker, jeder Zug zählt. Unbegrenzt Rückgängig und Tipps, ohne Anmeldung.",
+    name: "FreeCell 3 Zellen",
+    faq: [
+      {
+        q: "Wie schwer ist FreeCell mit 3 freien Zellen?",
+        a: "Nur ein wenig schwerer als das klassische FreeCell. Die meisten Spiele bleiben lösbar, doch du hast weniger Spielraum, und Fehler in der Eröffnung wiegen schwerer.",
+      },
+      {
+        q: "Warum kann ich weniger Karten auf einmal verschieben?",
+        a: "Weil eine Folge Karte für Karte über die freien Zellen wandert. Mit drei Zellen und ohne leere Spalte sind bis zu vier Karten drin; jede Karte, die in einer Zelle parkt, senkt diese Zahl.",
+      },
+      {
+        q: "Werden meine Spiele mit 3 Zellen getrennt gezählt?",
+        a: "Ja. Jede FreeCell-Variante führt ihre eigene Statistik über gespielte und gewonnene Spiele, deine Bilanz im klassischen FreeCell bleibt also unberührt.",
+      },
+      {
+        q: "Kann ich wieder zu 4 Zellen wechseln?",
+        a: "Jederzeit. Mit den Reitern über dem Spieltisch stellst du auf vier, drei, zwei oder eine freie Zelle um.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 3 Zellen</h1>
+        <p className="lead">
+          Klassisches FreeCell, nur mit einer freien Zelle weniger. Das ist der sanfteste Schritt über das Original
+          hinaus: Die meisten Spiele lassen sich weiterhin gewinnen, aber für einen achtlosen Zug ist kein Puffer mehr
+          da, und spätestens in der Mitte des Spiels merkst du, dass dir eine Zelle fehlt.
+        </p>
+
+        <h2>Was FreeCell 3 Zellen vom normalen FreeCell unterscheidet</h2>
+        <p>
+          Austeilen, die acht Spalten und sämtliche Regeln stammen unverändert aus dem klassischen FreeCell; neu ist
+          allein, dass du drei statt vier freie Zellen hast. Diese eine Zelle wiegt schwerer, als man denkt, denn sie
+          begrenzt, wie lange Folgen du in einem Zug verschieben darfst. Du kennst das Spiel noch nicht? Die Regeln
+          findest du auf der Seite <Link href={p("/freecell")}>FreeCell</Link>.
+        </p>
+
+        <h2>Wie viele Karten bewegst du mit 3 Zellen?</h2>
+        <p>
+          Eine Folge darf nur dann am Stück wandern, wenn du sie auch einzeln über leere Zellen und Spalten umsetzen
+          könntest. Mit drei freien Zellen sind das höchstens so viele Karten auf eine andere Spalte:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Leere Spalten</th><th>Karten pro Zug</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>4</td></tr>
+            <tr><td>1</td><td>8</td></tr>
+            <tr><td>2</td><td>16</td></tr>
+            <tr><td>3</td><td>32</td></tr>
+          </tbody>
+        </table>
+        <p>Jede Karte, die in einer Zelle liegt, senkt diese Werte.</p>
+
+        <h2>Strategie mit 3 Zellen</h2>
+        <ol>
+          <li><strong>Zähl vor jedem langen Zug deine Zellen.</strong> Ohne leere Spalte braucht eine Folge aus vier Karten alle drei Zellen frei. Liegt dort auch nur eine Karte, geht der Zug nicht.</li>
+          <li><strong>Park keine Karte, die du nicht bald wieder loswirst.</strong> Im klassischen FreeCell ist eine festsitzende Karte in einer Zelle lästig; mit drei Zellen kostet sie dich ein Drittel deines Platzes.</li>
+          <li><strong>Arbeite früh auf eine leere Spalte hin.</strong> Sie verdoppelt jede Folge, die du verschieben kannst, und gleicht die fehlende Zelle mehr als aus.</li>
+          <li><strong>Befrei zuerst Asse und Zweien.</strong> Niedrige Karten tief in langen Spalten sind es, die deine Zellen verstopfen; grab sie vor allem anderen aus.</li>
+        </ol>
+
+        <h2>Kann man FreeCell 3 Zellen gewinnen?</h2>
+        <p>
+          Die meisten Spiele von FreeCell 3 Zellen sind lösbar. Den Unterschied zum Klassiker spürst du im Mittelspiel,
+          wenn lange Folgen umziehen müssen und du sie wegen der fehlenden Zelle in kleinere Züge zerlegen musst.
+          Gewinnst du das normale FreeCell mühelos, ist das hier die logische nächste Herausforderung.
+        </p>
+
+        <h2>Weitere FreeCell-Spiele</h2>
+        <p>
+          Spiel <Link href={p("/freecell")}>klassisches FreeCell</Link> mit vier freien Zellen oder versuch dich an{" "}
+          <Link href={p("/freecell-2-cells")}>2 Zellen</Link> und <Link href={p("/freecell-1-cell")}>1 Zelle</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-2-cells": {
+    title: "FreeCell 2 Zellen (2 Cells): Solitär kostenlos",
+    description:
+      "FreeCell mit nur 2 freien Zellen (2 Cells) kostenlos: halb so viel Platz wie im Klassiker, eine echte Planungsprobe. Mit Rückgängig und Tipps, ohne Download.",
+    name: "FreeCell 2 Zellen",
+    faq: [
+      {
+        q: "Ist jedes Spiel bei FreeCell 2 Zellen lösbar?",
+        a: "Nein. Viele Spiele gewinnst du mit sorgfältiger Planung, manche aber nicht, weil schlicht der Platz fehlt, um die benötigten Karten freizulegen.",
+      },
+      {
+        q: "Wie eröffne ich am besten mit 2 Zellen?",
+        a: "Such die Spalte, die du mit den wenigsten Zügen leer bekommst, vor allem wenn darin Asse oder Zweien stecken. Eine früh geleerte Spalte ist mehr wert als beide freien Zellen.",
+      },
+      {
+        q: "Wie viele Karten darf ich mit 2 Zellen auf einmal ziehen?",
+        a: "Bis zu drei ohne leere Spalte, sechs mit einer leeren Spalte und zwölf mit zweien.",
+      },
+      {
+        q: "Sind 2 Zellen schwerer als 3?",
+        a: "Ja, und zwar spürbar. Mit drei Zellen sind die meisten Spiele lösbar; mit zwei musst du viel weiter vorausdenken.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 2 Zellen</h1>
+        <p className="lead">
+          FreeCell mit halb so viel Parkfläche wie gewohnt. Mit nur zwei freien Zellen lässt sich eine verpatzte
+          Eröffnung nicht durch Hin- und Herschieben retten: Du musst das Blatt lesen, entscheiden, welche Spalte du
+          zuerst räumst, und dann bei deinem Plan bleiben. Viele Spiele sind trotzdem zu gewinnen, aber eben nicht alle.
+        </p>
+
+        <h2>Worin sich FreeCell 2 Zellen vom Original unterscheidet</h2>
+        <p>
+          Bis auf die freien Zellen ist alles wie im klassischen FreeCell: dasselbe Austeilen, dieselben acht Spalten,
+          dieselben Regeln. Zwei Zellen statt vier halbieren deinen Spielraum beim Ordnen der Spalten und verkürzen die
+          Folgen, die du bewegen darfst. Wer die Grundregeln erst lernen möchte, liest sie am besten auf der{" "}
+          <Link href={p("/freecell")}>FreeCell-Seite</Link> nach.
+        </p>
+
+        <h2>Wie viele Karten lassen sich mit 2 Zellen verschieben?</h2>
+        <p>
+          Mehrere Karten am Stück darfst du nur bewegen, wenn es auch Karte für Karte über leere Zellen und Spalten
+          ginge. Bei zwei freien Zellen ergibt das folgende Höchstwerte für einen Zug auf eine andere Spalte:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Leere Spalten</th><th>Höchstens bewegbare Karten</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>3</td></tr>
+            <tr><td>1</td><td>6</td></tr>
+            <tr><td>2</td><td>12</td></tr>
+            <tr><td>3</td><td>24</td></tr>
+          </tbody>
+        </table>
+        <p>Belegst du eine der Zellen, sinken die Zahlen entsprechend.</p>
+
+        <h2>Strategie mit 2 Zellen</h2>
+        <ol>
+          <li><strong>Such dir eine Spalte zum Leeren aus und zieh es durch.</strong> Mit zwei Zellen ist eine leere Spalte deine eigentliche Arbeitsfläche: Sie leistet mehr als beide Zellen zusammen. Nimm die kürzeste Spalte oder die, in der die meisten niedrigen Karten stecken.</li>
+          <li><strong>Halte so lange wie möglich eine Zelle frei.</strong> Sind beide Zellen voll, bewegst du nur noch einzelne Karten, und das Spiel kann binnen weniger Züge festfahren.</li>
+          <li><strong>Baue lange Folgen nur dort, wo sie liegen bleiben können.</strong> Eine Folge aus fünf Karten lässt sich mit zwei Zellen nur mithilfe einer leeren Spalte umsetzen. Leg Folgen also auf Spalten an, die du später nicht mehr bewegen musst.</li>
+          <li><strong>Nimm Züge früh zurück, nicht erst am Ende.</strong> Sind beide Zellen belegt und keine Karte kann auf die Zielstapel, geh zurück bis zu dem Zug, der die zweite Zelle gefüllt hat, und probier einen anderen Weg.</li>
+        </ol>
+
+        <h2>Ist FreeCell 2 Zellen lösbar?</h2>
+        <p>
+          FreeCell 2 Zellen spielt sich wie ein eigenes Spiel: Viele Partien lassen sich mit Bedacht gewinnen, manche
+          jedoch nicht, weil der Raum einfach nicht reicht, um die nötigen Karten auszugraben. Es belohnt alle, die gern
+          schon beim ersten Blick auf den Tisch die ganze Partie durchplanen.
+        </p>
+
+        <h2>Mehr FreeCell-Varianten</h2>
+        <p>
+          Zurück zum <Link href={p("/freecell")}>klassischen FreeCell</Link> mit vier freien Zellen, oder probier{" "}
+          <Link href={p("/freecell-3-cells")}>3 Zellen</Link> und <Link href={p("/freecell-1-cell")}>1 Zelle</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  "/freecell-1-cell": {
+    title: "FreeCell 1 Zelle (1 Cell) – Solitär für Profis",
+    description:
+      "FreeCell mit nur einer freien Zelle (1 Cell) kostenlos: die schwerste Variante, für Profis. Gleiches Austeilen, gleiche Regeln. Rückgängig und Tipps inklusive.",
+    name: "FreeCell 1 Zelle",
+    faq: [
+      {
+        q: "Kann man FreeCell mit 1 Zelle gewinnen?",
+        a: "Manche Spiele schon, mit sehr genauem Spiel, viele aber überhaupt nicht. Es ist eher eine Herausforderung für Erfahrene als ein Spiel zum Entspannen.",
+      },
+      {
+        q: "Wie viele Karten kann ich mit 1 Zelle auf einmal bewegen?",
+        a: "Zwei ohne leere Spalte, vier mit einer leeren Spalte. Ist die Zelle belegt, bewegst du ohne leere Spalte nur noch einzelne Karten.",
+      },
+      {
+        q: "Ist FreeCell mit 1 Zelle die schwerste Variante?",
+        a: "Von den vier Varianten auf Zolitaire ja. Am leichtesten ist das klassische FreeCell mit vier Zellen, danach folgen 3, 2 und 1 Zelle.",
+      },
+      {
+        q: "Womit fange ich an, wenn 1 Zelle zu schwer ist?",
+        a: "Probier über die Reiter über dem Spieltisch zuerst FreeCell 2 Zellen oder 3 Zellen und komm zurück, wenn du dort regelmäßig gewinnst.",
+      },
+    ],
+    body: (
+      <>
+        <h1>FreeCell 1 Zelle</h1>
+        <p className="lead">
+          Das schwerste FreeCell: eine einzige freie Zelle und sonst kein Spielraum. Fast jeder Zug will vorausgeplant
+          sein, viele Spiele sind gar nicht zu gewinnen, und ein Sieg hier ist eine echte Leistung. Diese Variante ist
+          für alle gedacht, die das klassische Spiel in- und auswendig kennen.
+        </p>
+
+        <h2>FreeCell 1 Zelle im Vergleich zum klassischen FreeCell</h2>
+        <p>
+          Austeilen und Regeln entsprechen dem klassischen FreeCell; einzig die freien Zellen schrumpfen von vier auf
+          eine. Damit geht es nicht mehr darum, Platz zu verwalten, sondern darum, genau die Zugfolge zu finden, die
+          diesen einen Platz offen hält. Die vollständigen Regeln stehen auf der Seite zu{" "}
+          <Link href={p("/freecell")}>FreeCell</Link>.
+        </p>
+
+        <h2>Wie viele Karten ziehst du mit 1 Zelle?</h2>
+        <p>
+          Ob eine Folge als Ganzes umziehen darf, hängt davon ab, ob du sie auch einzeln über leere Zellen und Spalten
+          verschieben könntest. Mit einer freien Zelle sind das auf eine andere Spalte maximal:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr><th>Leere Spalten</th><th>Karten auf einmal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>2</td></tr>
+            <tr><td>1</td><td>4</td></tr>
+            <tr><td>2</td><td>8</td></tr>
+            <tr><td>3</td><td>16</td></tr>
+          </tbody>
+        </table>
+        <p>Liegt schon eine Karte in der Zelle, gelten kleinere Werte.</p>
+
+        <h2>Strategie mit 1 Zelle</h2>
+        <ol>
+          <li><strong>Sieh die Zelle als Zwischenschritt, nicht als Lager.</strong> Leg nur dann eine Karte hinein, wenn sie sofort einen Zug ermöglicht, und überleg dir vorher, wie sie wieder herauskommt.</li>
+          <li><strong>Leere Spalten entscheiden alles.</strong> Mit einer Zelle ist eine leere Spalte dein einziger echter Arbeitsplatz. Die meisten Siege beginnen damit, früh eine Spalte zu räumen und sie frei zu halten.</li>
+          <li><strong>Lies zuerst das ganze Blatt.</strong> Finde heraus, wo Asse und Zweien vergraben sind, und zähl, wie viele Karten jeweils darüber liegen. Beginne mit der Spalte, die am meisten freilegt.</li>
+          <li><strong>Nutze Rückgängig zum Ausprobieren.</strong> Spiel eine Zugfolge bis zum Ende durch und geh dann zur letzten echten Entscheidung zurück. Mit einer Zelle löst man Spiele genau so.</li>
+        </ol>
+
+        <h2>Lässt sich FreeCell 1 Zelle gewinnen?</h2>
+        <p>
+          FreeCell 1 Zelle ist ein Denkspiel für Profis. Manche Spiele knackst du mit exaktem Spiel, viele sind aber
+          unlösbar, egal wie gut du spielst. Wirkt ein Spiel nach ein paar Versuchen aussichtslos, ist es das womöglich
+          auch: Starte ein neues oder wärm dich mit 2 oder 3 Zellen auf.
+        </p>
+
+        <h2>Andere FreeCell-Spiele</h2>
+        <p>
+          Spiel das <Link href={p("/freecell")}>klassische FreeCell</Link> mit vier freien Zellen, oder geh eine Stufe
+          zurück zu <Link href={p("/freecell-3-cells")}>3 Zellen</Link> oder{" "}
+          <Link href={p("/freecell-2-cells")}>2 Zellen</Link>.
         </p>
       </>
     ),
