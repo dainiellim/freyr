@@ -1,6 +1,6 @@
 # Languages
 
-27 languages. ✅ marks the 10 that are live on Zolitaire.
+27 languages. ✅ marks the 12 that are live on Zolitaire.
 
 | # | Language | Code | Live |
 |--:|---|---|:-:|
@@ -14,8 +14,8 @@
 | 8 | Korean | ko | ✅ |
 | 9 | Chinese (Simplified) | zh | ✅ |
 | 10 | Chinese (Traditional) | zh-TW | ✅ |
-| 11 | Dutch | nl | |
-| 12 | Polish | pl | |
+| 11 | Dutch | nl | ✅ |
+| 12 | Polish | pl | ✅ |
 | 13 | Czech | cs | |
 | 14 | Norwegian | no | |
 | 15 | Hindi | hi | |

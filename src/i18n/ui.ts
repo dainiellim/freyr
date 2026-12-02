@@ -9,6 +9,8 @@ import { ja } from "./ui-ja";
 import { ko } from "./ui-ko";
 import { zh } from "./ui-zh";
 import { zhTw } from "./ui-zh-tw";
+import { pl } from "./ui-pl";
+import { nl } from "./ui-nl";
 
 /**
  * Every piece of interface text: the header and footer, the frame around the articles, and
@@ -28,4 +30,4 @@ import type { Ui } from "./ui-en";
 export type { Ui };
 export { cardName, tileName, characterName } from "./ui-names";
 
-export const UI: Record<Locale, Ui> = { en, es, pt, de, fr, it, ja, ko, zh, "zh-tw": zhTw };
+export const UI: Record<Locale, Ui> = { en, es, pt, de, fr, it, ja, ko, zh, "zh-tw": zhTw, pl, nl };

@@ -9,6 +9,8 @@ import { koGuides } from "./guides/ko";
 import { zhGuides } from "./guides/zh";
 import { zhTwGuides } from "./guides/zh-tw";
 import { ptGuides } from "./guides/pt";
+import { plGuides } from "./guides/pl";
+import { nlGuides } from "./guides/nl";
 import { de } from "./de";
 import { es } from "./es";
 import { fr } from "./fr";
@@ -18,6 +20,8 @@ import { ko } from "./ko";
 import { zh } from "./zh";
 import { zhTw } from "./zh-tw";
 import { pt } from "./pt";
+import { pl } from "./pl";
+import { nl } from "./nl";
 
 /**
  * Every translated page, by language. A language's pages go in i18n/content/<code>.tsx and are
@@ -33,6 +37,8 @@ export const CONTENT: Record<Translation, Content> = {
   ko: { ...ko, ...koGuides },
   zh: { ...zh, ...zhGuides },
   "zh-tw": { ...zhTw, ...zhTwGuides },
+  pl: { ...pl, ...plGuides },
+  nl: { ...nl, ...nlGuides },
 };
 
 /** The pages each translation has: every page, the how-to-play guides included (i18n/content/guides). */

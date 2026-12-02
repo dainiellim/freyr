@@ -7,7 +7,7 @@ import type { Locale } from "../locales";
 /**
  * One provider per language, each loaded on its own (next/dynamic): the server renders the page's
  * language into the HTML, and the browser then fetches that language's small script and no
- * other. Imported together, the bundler merged all ten into one script every page downloaded.
+ * other. Imported together, the bundler merged them all into one script every page downloaded.
  */
 const PROVIDERS: Record<Locale, ComponentType<{ children: ReactNode }>> = {
   en: dynamic(() => import("./en")),
@@ -20,6 +20,8 @@ const PROVIDERS: Record<Locale, ComponentType<{ children: ReactNode }>> = {
   ko: dynamic(() => import("./ko")),
   zh: dynamic(() => import("./zh")),
   "zh-tw": dynamic(() => import("./zh-tw")),
+  pl: dynamic(() => import("./pl")),
+  nl: dynamic(() => import("./nl")),
 };
 
 /** Gives everything inside it the interface text in `locale`. */

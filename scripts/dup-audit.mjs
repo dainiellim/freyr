@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
-const LANGS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"];
+const LANGS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw", "pl", "nl"];
 // Japanese, Korean and Chinese characters are about twice as wide as Latin letters, so they count double.
 const width = (t) => t.length + (t.match(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/g)?.length ?? 0);
 const files = (dir) => readdirSync(dir).flatMap((f) => {

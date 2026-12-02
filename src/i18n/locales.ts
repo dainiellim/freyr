@@ -5,20 +5,20 @@
  *
  * English first, then the five with the best return for solitaire and card games: Spanish,
  * Portuguese (Brazilian, where most players are), German, French and Italian. Then Japanese,
- * Korean and Chinese, with the same codes as the sister sites (see freya's LOCALIZATION.md):
+ * Korean and Chinese, then Polish and Dutch, with the same codes as the sister sites (see freya's LOCALIZATION.md):
  * /zh is Simplified Chinese and /zh-tw Traditional (Taiwan and Hong Kong).
  */
-export const LOCALES = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"] as const;
+export const LOCALES = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw", "pl", "nl"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const TRANSLATIONS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"] as const;
+export const TRANSLATIONS = ["es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw", "pl", "nl"] as const;
 export type Translation = (typeof TRANSLATIONS)[number];
 
 /**
  * The languages that are live: built, linked from the language menu and listed in hreflang.
  * The others show in the menu as "coming soon". Add a language here once its pages are written.
  */
-export const LIVE: readonly Locale[] = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw"];
+export const LIVE: readonly Locale[] = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw", "pl", "nl"];
 export const isLive = (locale: Locale) => LIVE.includes(locale);
 
 export const isTranslation = (value: string): value is Translation => (TRANSLATIONS as readonly string[]).includes(value);
@@ -35,11 +35,13 @@ export const LOCALE_INFO: Record<Locale, { label: string; flag: string }> = {
   ko: { label: "한국어", flag: "/flags/kr.svg" },
   zh: { label: "简体中文", flag: "/flags/cn.svg" },
   "zh-tw": { label: "繁體中文", flag: "/flags/tw.svg" },
+  pl: { label: "Polski", flag: "/flags/pl.svg" },
+  nl: { label: "Nederlands", flag: "/flags/nl.svg" },
 };
 
 /** For <html lang>, and for dates and numbers. The script is what tells the two Chineses apart. */
 export const LANG_TAG: Record<Locale, string> = {
-  en: "en", es: "es", pt: "pt-BR", de: "de", fr: "fr", it: "it", ja: "ja", ko: "ko", zh: "zh-Hans", "zh-tw": "zh-Hant",
+  en: "en", es: "es", pt: "pt-BR", de: "de", fr: "fr", it: "it", ja: "ja", ko: "ko", zh: "zh-Hans", "zh-tw": "zh-Hant", pl: "pl", nl: "nl",
 };
 
 /**
@@ -48,12 +50,12 @@ export const LANG_TAG: Record<Locale, string> = {
  * Traditional, get /zh-tw (as on the sister sites).
  */
 export const HREFLANG: Record<Locale, string[]> = {
-  en: ["en"], es: ["es"], pt: ["pt"], de: ["de"], fr: ["fr"], it: ["it"], ja: ["ja"], ko: ["ko"], zh: ["zh"], "zh-tw": ["zh-TW", "zh-HK"],
+  en: ["en"], es: ["es"], pt: ["pt"], de: ["de"], fr: ["fr"], it: ["it"], ja: ["ja"], ko: ["ko"], zh: ["zh"], "zh-tw": ["zh-TW", "zh-HK"], pl: ["pl"], nl: ["nl"],
 };
 
 /** For og:locale. */
 export const OG_LOCALE: Record<Locale, string> = {
-  en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", it: "it_IT", ja: "ja_JP", ko: "ko_KR", zh: "zh_CN", "zh-tw": "zh_TW",
+  en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", fr: "fr_FR", it: "it_IT", ja: "ja_JP", ko: "ko_KR", zh: "zh_CN", "zh-tw": "zh_TW", pl: "pl_PL", nl: "nl_NL",
 };
 
 /** `path` (an English path like "/freecell") in `locale`. An English-only page stays at its English path. */
