@@ -23,7 +23,7 @@ export const ptGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "Como jogar Paciência: virar 1 ou 3 cartas",
     description:
-      "As regras da Paciência (Klondike) virando 1 ou 3 cartas: a distribuição, cada regra, como o monte funciona em cada modo, a pontuação e a estratégia para vencer.",
+      "Regras da Paciência (Klondike) virando 1 ou 3 cartas (Turn 1 / Draw 1 e Turn 3 / Draw 3): a distribuição, cada regra, o monte, a pontuação e a estratégia.",
     h1: "Como jogar Paciência virando 1 ou 3 cartas: regras e estratégia",
     faq: [
       {

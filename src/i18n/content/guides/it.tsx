@@ -22,7 +22,7 @@ export const itGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "Come giocare al Solitario: 1 carta o 3 carte",
     description:
-      "Le regole del Solitario (Klondike) pescando 1 carta o 3 carte: la distribuzione, ogni regola, come cambia il mazzo in ciascuna modalità, punteggio e strategia.",
+      "Regole del Solitario (Klondike) pescando 1 o 3 carte (Turn 1 / Draw 1 e Turn 3 / Draw 3): la distribuzione, ogni regola, il mazzo, punteggio e strategia.",
     h1: "Come giocare al Solitario pescando 1 o 3 carte: regole e strategia",
     faq: [
       {

@@ -22,7 +22,7 @@ export const zhGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "纸牌接龙怎么玩：一次翻 1 张与 3 张规则",
     description:
-      "纸牌接龙（Klondike）规则详解，分一次翻 1 张和一次翻 3 张两种玩法讲：怎么发牌、每条规则、两种玩法下牌堆怎么用、计分方式，以及取胜策略。",
+      "纸牌接龙（Klondike）规则详解：一次翻 1 张（Turn 1 / Draw 1）和一次翻 3 张（Turn 3 / Draw 3）怎么玩，发牌、牌堆、计分和取胜策略。",
     h1: "纸牌接龙怎么玩：一次翻 1 张与 3 张的规则和技巧",
     faq: [
       {

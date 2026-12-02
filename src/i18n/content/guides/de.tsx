@@ -21,7 +21,7 @@ export const deGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "Solitär Regeln: 1 Karte oder 3 Karten ziehen",
     description:
-      "Die Solitär-Regeln (Klondike) für 1 Karte und 3 Karten: Austeilen, jede Regel, wie sich der Talon je nach Variante verhält, Wertung und Strategie zum Gewinnen.",
+      "Solitär-Regeln (Klondike) mit 1 oder 3 Karten (Turn 1 / Draw 1 und Turn 3 / Draw 3): Austeilen, jede Regel, der Talon, Wertung und Strategie zum Gewinnen.",
     h1: "Solitär-Regeln mit 1 oder 3 Karten: Aufbau, Spiel und Strategie",
     faq: [
       {

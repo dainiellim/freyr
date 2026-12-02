@@ -618,7 +618,7 @@ export const pt: Content = {
   },
 
   "/freecell-2-cells": {
-    title: "FreeCell 2 células – Paciência grátis",
+    title: "FreeCell 2 células (2 Cells) – Paciência grátis",
     description:
       "FreeCell 2 Cells grátis online: só 2 células livres, metade do clássico. Um teste de verdade para o seu planejamento. Desfazer ilimitado e dicas, sem cadastro.",
     name: "FreeCell 2 células",

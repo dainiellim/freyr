@@ -22,7 +22,7 @@ export const esGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "Cómo jugar al Solitario: 1 carta y 3 cartas",
     description:
-      "Las reglas del Solitario (Klondike) para robar 1 carta o 3 cartas: el reparto, cada regla, cómo funciona el mazo en cada modo, la puntuación y la estrategia.",
+      "Reglas del Solitario (Klondike) robando 1 o 3 cartas (Turn 1 / Draw 1 y Turn 3 / Draw 3): el reparto, cada regla, el mazo, la puntuación y la estrategia.",
     h1: "Cómo jugar al Solitario robando 1 o 3 cartas: reglas y estrategia",
     faq: [
       {

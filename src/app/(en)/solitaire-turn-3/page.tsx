@@ -56,7 +56,7 @@ export default function Turn3() {
       faq={FAQ}
       game={<Solitaire drawCount={3} title="Solitaire" />}
     >
-      <h1>Play Solitaire Turn 3 online</h1>
+      <h1>Classic Solitaire, Turn 3 (Draw 3)</h1>
       <p className="lead">
         Turn 3 is Solitaire the traditional way: the stock is dealt three cards at a time and only the top one can be
         played. It's the version many people grew up with on Windows, and the one that rewards patience and planning.

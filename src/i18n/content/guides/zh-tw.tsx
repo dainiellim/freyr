@@ -22,7 +22,7 @@ export const zhTwGuides: Content = {
   "/guides/how-to-play-solitaire": {
     title: "接龍怎麼玩：一次翻 1 張與 3 張規則",
     description:
-      "接龍（Klondike）規則詳解，分一次翻 1 張和一次翻 3 張兩種玩法說明：怎麼發牌、每條規則、兩種玩法下牌堆怎麼用、計分方式，以及致勝策略。",
+      "接龍（Klondike）規則詳解：一次翻 1 張（Turn 1 / Draw 1）和一次翻 3 張（Turn 3 / Draw 3）怎麼玩，發牌、牌堆、計分和致勝策略。",
     h1: "接龍怎麼玩：一次翻 1 張與 3 張的規則和技巧",
     faq: [
       {
