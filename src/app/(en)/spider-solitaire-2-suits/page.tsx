@@ -68,9 +68,17 @@ export default function Page() {
         <li><strong>Undo freely.</strong> Explore a line of play and come back if it fails.</li>
       </ol>
 
+      <h2>When to deal from the stock</h2>
+      <p>
+        The stock holds five deals of ten cards, one card on each column, and the Deals counter shows how many are
+        left. A deal can bury a run you were building, so make every useful move first: turn over hidden cards, join
+        runs of the same suit, and fill any empty column, since you can&apos;t deal while one is empty.
+      </p>
+
       <h2>Other Spider games</h2>
       <p>
-        New to Spider? Start with <Link href="/spider-solitaire">1 suit</Link>. Want the hardest version? Try{" "}
+        2 suits is the middle of the three Spider games: a real step up from 1 suit, without the constant suit
+        clashes of 4. New to Spider? Start with <Link href="/spider-solitaire">1 suit</Link>. Want the hardest version? Try{" "}
         <Link href="/spider-solitaire-4-suits">Spider Solitaire 4 Suits</Link>.
       </p>
     </GamePage>

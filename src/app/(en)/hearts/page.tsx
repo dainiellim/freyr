@@ -36,6 +36,14 @@ const FAQ: Faq[] = [
     q: "When can hearts be led?",
     a: "After a heart has been played on another suit, or when you hold only hearts.",
   },
+  {
+    q: "How many players are in Hearts?",
+    a: "Four, each playing for themselves. Here you play against three computer players, and you choose who they are.",
+  },
+  {
+    q: "Is Hearts the same as Black Lady?",
+    a: "Yes. Black Lady is another name for Hearts, after the Queen of Spades. Black Maria is a British relative with extra penalty cards.",
+  },
 ];
 
 export default function Page() {
@@ -69,12 +77,35 @@ export default function Page() {
         <li>Shoot the moon (take all 26 points) and everyone else gets 26 instead.</li>
       </ul>
 
+      <h2>Passing strategy</h2>
+      <p>The three cards you pass shape the whole hand, so pass with a plan.</p>
+      <ul>
+        <li><strong>Pass the Ace and King of spades</strong> if you have few spades. Either one can win the trick the Queen is thrown on.</li>
+        <li><strong>Keep the Queen of Spades</strong> if you hold four or more lower spades to hide her behind.</li>
+        <li><strong>Empty a suit.</strong> Passing your last two or three clubs or diamonds lets you throw away hearts sooner.</li>
+        <li><strong>Read what you get.</strong> The cards passed to you are marked: they tell you what that player wanted to lose.</li>
+      </ul>
+
       <h2>Quick tips</h2>
       <ol>
-        <li><strong>Pass the high spades</strong> unless you have plenty of low ones to protect them.</li>
-        <li><strong>Get rid of a short suit</strong> so you can throw points on others&apos; tricks.</li>
+        <li><strong>Count the points.</strong> Every hand holds 26. Once the Queen and most hearts are gone, winning tricks is safe.</li>
+        <li><strong>Lead low spades to flush out the Queen</strong> when you don&apos;t hold her.</li>
         <li><strong>Stop a moon shot</strong> by taking one heart yourself.</li>
       </ol>
+
+      <h2>Also known as Black Lady</h2>
+      <p>
+        Hearts is one of the best-loved card games in the world: four players, a standard 52-card deck, and no
+        partners. It&apos;s also known as Black Lady, after the Queen of Spades, and many people first played it on
+        Windows. The rules here are the familiar ones: pass three cards, the 2 of clubs leads, and hearts must be
+        broken before they&apos;re led.
+      </p>
+
+      <h2>Your opponents</h2>
+      <p>
+        Choose who you play against with the Characters button, from eight players such as Robert, a retired teacher,
+        and Margaret, the bridge club champion. Play to 100 points for a full game or 50 for a quick one.
+      </p>
       <p>
         Want to play with a partner? Try <Link href="/spades">Spades</Link>.
       </p>

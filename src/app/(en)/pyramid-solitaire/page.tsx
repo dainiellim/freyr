@@ -33,6 +33,10 @@ const FAQ: Faq[] = [
     q: "Is Pyramid Solitaire hard?",
     a: "It's one of the tougher solitaires, especially with one pass. Unlimited passes make far more deals winnable.",
   },
+  {
+    q: "Can every game of Pyramid Solitaire be won?",
+    a: "No. In some deals a card ends up sitting on the very cards it needs, however you play. Undo and more passes help you win more often, but not every time.",
+  },
 ];
 
 export default function Page() {
@@ -72,7 +76,23 @@ export default function Page() {
         <li><strong>Choose pairs that free new cards.</strong> A pyramid pair beats a waste pair.</li>
         <li><strong>Work both sides.</strong> Each card is held by two below it.</li>
         <li><strong>Remember the stock.</strong> It comes round in the same order on each pass.</li>
+        <li><strong>Save a waste card if you can.</strong> If the pyramid card it pairs with will soon be free, wait for it.</li>
       </ol>
+
+      <h2>1 pass, 3 passes or unlimited</h2>
+      <ul>
+        <li><strong>1 pass:</strong> you go through the stock once. The strictest rule and the hardest to win.</li>
+        <li><strong>3 passes:</strong> the waste turns over twice, for three trips through the stock. The usual rule.</li>
+        <li><strong>Unlimited:</strong> turn the waste over as often as you like. The most relaxed game, and the best for learning.</li>
+      </ul>
+
+      <h2>Why some deals can&apos;t be won</h2>
+      <p>
+        Pyramid is a game of hidden blockers. A card is stuck for good when the cards it pairs with are underneath it:
+        a 6 resting on two 7s, say, when the other two 7s have already gone. No number of passes can free it. That&apos;s
+        why the order you take pairs in matters so much. Before you clear a pair, check which cards it uncovers and
+        whether their partners are still in play.
+      </p>
 
       <h2>Pairs that make 13</h2>
       <table className="compare">

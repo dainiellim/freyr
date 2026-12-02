@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const FAQ: Faq[] = [
   {
     q: "Can every FreeCell 2 Cells game be won?",
-    a: "No. Many deals can be won with careful planning, but some can't, because there isn't enough room to free the cards you need.",
+    a: "No. Most need a clear plan from the first move, and in some the low cards are buried too deep to reach with two cells, whatever you do.",
   },
   {
     q: "What's the best opening in 2 cell FreeCell?",

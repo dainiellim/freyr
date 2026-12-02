@@ -29,8 +29,12 @@ const FAQ: Faq[] = [
     a: "Undo to try another order, or press Shuffle to mix the remaining tiles into a layout that can still be cleared.",
   },
   {
-    q: "Is this the same as traditional Mahjong?",
-    a: "No. Traditional Mahjong is a four-player game. Mahjong Solitaire uses the same tiles for a one-player matching puzzle.",
+    q: "How many tiles are in Mahjong Solitaire?",
+    a: "136: four copies of each of 34 different tiles (27 suit tiles, 4 winds and 3 dragons).",
+  },
+  {
+    q: "Is there a time limit?",
+    a: "No. The clock only records how long a game took. Take as long as you like over every move.",
   },
 ];
 
@@ -55,8 +59,38 @@ export default function Page() {
       </ul>
       <h3>The tiles</h3>
       <p>
-        Three suits numbered 1 to 9 (dots, bamboo and characters), four winds and three dragons, four of each: 136
-        tiles in all.
+        Three suits numbered 1 to 9, four winds and three dragons, four of each: 136 tiles in all. There are no flower
+        or season tiles, so a tile only ever matches its exact twin.
+      </p>
+      <ul>
+        <li><strong>Dots</strong> (also called circles or coins): one to nine circles.</li>
+        <li><strong>Bamboo</strong> (or sticks): one to nine sticks. The 1 of bamboo is drawn as a bird.</li>
+        <li><strong>Characters</strong> (or cracks): the Chinese numbers 一 to 九 above the red sign 萬.</li>
+        <li><strong>Winds</strong>: East 東, South 南, West 西 and North 北.</li>
+        <li><strong>Dragons</strong>: red 中, green 發 and white, a plain tile with a blue frame.</li>
+      </ul>
+      <p>
+        The <Link href="/guides/how-to-play-mahjong">Mahjong Solitaire guide</Link> goes through every tile in detail.
+      </p>
+
+      <h2>The board: four layers, one Lantern</h2>
+      <p>
+        Every game uses the same layout, the Lantern: four layers of tiles, widest at the bottom, with a small
+        tower in the middle. The shape stays the same but the tiles are placed afresh each game, so no two deals play
+        alike.
+      </p>
+      <p>
+        Two counters under the board keep you on track. <strong>Tiles</strong> shows how many are left to clear.{" "}
+        <strong>Pairs</strong> shows how many matching pairs are free right now. When it falls to one or two, slow down
+        and choose carefully.
+      </p>
+
+      <h2>Mahjong Solitaire, Shanghai and Mahjong</h2>
+      <p>
+        The puzzle goes by several names: Mahjong Solitaire, Shanghai, tile matching, or just Mahjong. They all mean
+        this one-player game of clearing pairs. Traditional Mahjong is different: a four-player game from China in
+        which players draw and discard tiles to build a winning hand, rather like rummy. The tiles are the same; the
+        games are not.
       </p>
 
       <h2>Quick tips</h2>
@@ -64,6 +98,8 @@ export default function Page() {
         <li><strong>Free the tall stacks first.</strong> Tiles under them are locked until they&apos;re gone.</li>
         <li><strong>Work long rows from both ends.</strong></li>
         <li><strong>When three of a kind are free, think.</strong> Choose the pair that leaves the fourth tile reachable.</li>
+        <li><strong>Take pairs that uncover tiles.</strong> Given a choice, clear the pair that frees something underneath.</li>
+        <li><strong>Don&apos;t race.</strong> There&apos;s no time limit, and the slow, careful game usually wins.</li>
       </ol>
       <p>
         Like matching pairs? Try <Link href="/pyramid-solitaire">Pyramid Solitaire</Link>, where cards pair up to 13.

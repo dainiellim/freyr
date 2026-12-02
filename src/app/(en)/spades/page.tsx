@@ -36,6 +36,14 @@ const FAQ: Faq[] = [
     q: "Can I play against other people?",
     a: "Not yet. You play with a computer partner against two computer opponents.",
   },
+  {
+    q: "How many points do you need to win Spades?",
+    a: "500 is the standard game, or choose 250 for a shorter one. If both teams pass the target in the same hand, the higher score wins; if the scores are tied, play goes on.",
+  },
+  {
+    q: "Can I bid Blind Nil?",
+    a: "No. Blind Nil (bidding Nil before you look at your cards) is a house rule in some games. This version plays regular Nil only.",
+  },
 ];
 
 export default function Page() {
@@ -50,6 +58,11 @@ export default function Page() {
       <h2>How to play Spades</h2>
       <h3>Objective</h3>
       <p>Be the first team to reach 500 points (or 250 for a quick game) by making your bids.</p>
+      <h3>Cards and trumps</h3>
+      <p>
+        A standard 52-card deck, 13 cards each. Aces are high and 2s are low. Spades are always trumps: any spade
+        beats any card of another suit.
+      </p>
       <h3>Bidding</h3>
       <ul>
         <li>Each player gets 13 cards and bids how many tricks they expect to win, from 0 to 13.</li>
@@ -69,11 +82,34 @@ export default function Page() {
         <li>Every 10 bags: −100.</li>
       </ul>
 
+      <h2>Spades scoring examples</h2>
+      <table className="compare">
+        <thead>
+          <tr><th>Your team</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bids 5 (3 + 2), takes 7 tricks</td><td>+52, and 2 bags</td></tr>
+          <tr><td>Bids 6, takes 5 tricks</td><td>−60</td></tr>
+          <tr><td>You bid Nil and take none; partner bids 4 and takes 4</td><td>+140</td></tr>
+          <tr><td>You bid Nil but take 2; partner bids 4 and takes 4</td><td>−58, and 2 bags</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Tricks taken by a Nil bidder never count towards their partner&apos;s bid. They only add bags.
+      </p>
+
+      <h2>How a hand goes</h2>
+      <p>
+        The deal moves one seat to the left each hand. The player on the dealer&apos;s left bids first, then each player
+        in turn, and the same player leads the first trick.
+      </p>
+
       <h2>Quick tips</h2>
       <ol>
         <li><strong>Count your sure tricks.</strong> Aces, Kings with protection, and high spades.</li>
         <li><strong>Help your partner.</strong> If they bid high, don&apos;t steal their tricks; if they bid 0, cover them.</li>
         <li><strong>Duck once you&apos;ve made it.</strong> Extra tricks become bags.</li>
+        <li><strong>Watch the bag count.</strong> At 7 or 8 bags, bid a trick higher rather than risk the penalty.</li>
       </ol>
       <p>
         Prefer every player for themselves? Play <Link href="/hearts">Hearts</Link>.
