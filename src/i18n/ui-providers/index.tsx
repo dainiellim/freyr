@@ -22,6 +22,8 @@ const PROVIDERS: Record<Locale, ComponentType<{ children: ReactNode }>> = {
   "zh-tw": dynamic(() => import("./zh-tw")),
   pl: dynamic(() => import("./pl")),
   nl: dynamic(() => import("./nl")),
+  cs: dynamic(() => import("./cs")),
+  no: dynamic(() => import("./no")),
 };
 
 /** Gives everything inside it the interface text in `locale`. */

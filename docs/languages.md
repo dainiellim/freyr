@@ -1,6 +1,6 @@
 # Languages
 
-27 languages. ✅ marks the 12 that are live on Zolitaire.
+27 languages. ✅ marks the 14 that are live on Zolitaire.
 
 | # | Language | Code | Live |
 |--:|---|---|:-:|
@@ -16,8 +16,8 @@
 | 10 | Chinese (Traditional) | zh-TW | ✅ |
 | 11 | Dutch | nl | ✅ |
 | 12 | Polish | pl | ✅ |
-| 13 | Czech | cs | |
-| 14 | Norwegian | no | |
+| 13 | Czech | cs | ✅ |
+| 14 | Norwegian (Bokmål) | no | ✅ |
 | 15 | Hindi | hi | |
 | 16 | Swedish | sv | |
 | 17 | Danish | da | |
