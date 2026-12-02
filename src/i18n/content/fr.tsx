@@ -371,8 +371,18 @@ export const fr: Content = {
           <li><strong>Annulez sans crainte.</strong> Explorez un coup et revenez en arrière s’il ne donne rien.</li>
         </ol>
 
+
+        <h2>Quand distribuer la pioche</h2>
+        <p>
+          La pioche contient cinq donnes de dix cartes, une par colonne, et le compteur Donnes indique combien il en
+          reste. Une donne peut recouvrir une suite que vous étiez en train de construire : jouez donc d’abord tous les
+          coups utiles. Retournez les cartes cachées, réunissez les suites de même couleur et remplissez les colonnes
+          vides, car on ne peut pas distribuer tant qu’il en reste une.
+        </p>
+
         <h2>Les autres Spider</h2>
         <p>
+          Le 2 couleurs est le juste milieu des trois Spider : un vrai cran au-dessus du 1 couleur, sans les conflits de couleurs permanents du 4.
           Nouveau au Spider ? Commencez par le <Link href={p("/spider-solitaire")}>1 couleur</Link>. Vous voulez la
           version la plus difficile ? Essayez le <Link href={p("/spider-solitaire-4-suits")}>Spider Solitaire 4 couleurs</Link>.
         </p>
@@ -388,7 +398,7 @@ export const fr: Content = {
     faq: [
       {
         q: "Le Spider 4 couleurs est-il difficile ?",
-        a: "C’est la version courante la plus difficile du Spider. Presque toujours, la carte qui s’emboîte par sa valeur est d’une autre couleur, et les suites se bloquent. Les joueurs expérimentés gagnent une bonne partie de leurs donnes, mais loin de toutes.",
+        a: "C’est le plus difficile des trois Spider : plus que le 2 couleurs, et bien plus que le 1 couleur. La plupart du temps, la carte qui convient par son rang est de la mauvaise couleur, et les suites se bloquent. Les bons joueurs en gagnent une bonne part, mais loin de toutes.",
       },
       {
         q: "Peut-on gagner toutes les parties de Spider 4 couleurs ?",
@@ -431,6 +441,15 @@ export const fr: Content = {
           <li><strong>Privilégiez la même couleur.</strong> Si deux cartes s’emboîtent, choisissez toujours celle de la même couleur.</li>
           <li><strong>Ne distribuez pas trop tôt.</strong> Chaque donne recouvre vos colonnes de dix nouvelles cartes. Jouez d’abord tous les coups utiles.</li>
           <li><strong>Anticipez plusieurs coups et annulez.</strong> Avec l’annulation illimitée, le Spider 4 couleurs n’est plus une affaire de chance mais un casse-tête.</li>
+        </ol>
+
+
+        <h2>Un plan pour gagner au Spider 4 couleurs</h2>
+        <ol>
+          <li><strong>Ouverture :</strong> retournez le plus de cartes cachées possible et visez une colonne vide avant la première donne.</li>
+          <li><strong>Milieu de partie :</strong> servez-vous des colonnes vides pour défaire les suites mélangées et les reconstruire par couleur.</li>
+          <li><strong>Avant chaque donne :</strong> placez les suites mélangées là où elles gênent le moins, car dix nouvelles cartes vont tomber dessus.</li>
+          <li><strong>Fin de partie :</strong> une fois la pioche épuisée, chaque suite terminée libère de la place. Finissez d’abord les couleurs les plus avancées.</li>
         </ol>
 
         <h2>Les autres Spider</h2>
@@ -636,7 +655,7 @@ export const fr: Content = {
     faq: [
       {
         q: "Toutes les parties de FreeCell 2 cellules sont-elles gagnables ?",
-        a: "Non. Avec un plan soigné, beaucoup de donnes se gagnent, mais pas toutes : parfois, la place manque tout simplement pour dégager les cartes dont vous avez besoin.",
+        a: "Non. La plupart demandent un plan clair dès le premier coup, et dans certaines, les petites cartes sont trop enfouies pour être atteintes avec deux cellules, quoi que vous fassiez.",
       },
       {
         q: "Quelle est la meilleure ouverture au FreeCell à 2 cellules ?",
@@ -817,6 +836,10 @@ export const fr: Content = {
         q: "Le Solitaire Pyramide est-il difficile ?",
         a: "C’est l’un des solitaires les plus durs, surtout avec un seul passage. Avec des passages illimités, on gagne beaucoup plus de parties.",
       },
+      {
+        q: "Peut-on gagner toutes les parties de Solitaire Pyramide ?",
+        a: "Non. Dans certaines donnes, une carte finit posée sur les cartes mêmes dont elle a besoin, quoi que vous fassiez. L’annulation et les passages supplémentaires vous font gagner plus souvent, mais pas à chaque fois.",
+      },
     ],
     body: (
       <>
@@ -855,7 +878,24 @@ export const fr: Content = {
           <li><strong>Choisissez les paires qui libèrent de nouvelles cartes.</strong> Une paire prise dans la pyramide vaut mieux qu’une paire avec la défausse.</li>
           <li><strong>Travaillez des deux côtés.</strong> Chaque carte est retenue par deux cartes en dessous.</li>
           <li><strong>Retenez la pioche.</strong> Elle sort dans le même ordre à chaque passage.</li>
+          <li><strong>Gardez une carte de la défausse si possible.</strong> Si la carte de la pyramide qui lui correspond va bientôt se libérer, attendez-la.</li>
         </ol>
+
+
+        <h2>1 passage, 3 passages ou illimité</h2>
+        <ul>
+          <li><strong>1 passage :</strong> vous parcourez la pioche une seule fois. La règle la plus stricte, et la plus difficile à gagner.</li>
+          <li><strong>3 passages :</strong> la défausse se retourne deux fois, pour trois tours de pioche. La règle habituelle.</li>
+          <li><strong>Illimité :</strong> retournez la défausse autant de fois que vous voulez. La partie la plus détendue, idéale pour apprendre.</li>
+        </ul>
+
+        <h2>Pourquoi certaines donnes sont impossibles</h2>
+        <p>
+          La Pyramide est un jeu de blocages cachés. Une carte est coincée pour de bon quand les cartes qui lui
+          correspondent sont en dessous d’elle : par exemple un 6 posé sur deux 7, alors que les deux autres 7 sont déjà
+          partis. Aucun passage dans la pioche ne peut le libérer. C’est pourquoi l’ordre des paires compte autant :
+          avant de retirer une paire, regardez quelles cartes elle découvre et si leurs partenaires sont encore en jeu.
+        </p>
 
         <h2>Les paires qui font 13</h2>
         <table className="compare">
@@ -909,6 +949,14 @@ export const fr: Content = {
         q: "Puis-je jouer contre d’autres personnes ?",
         a: "Pas encore. Vous jouez avec un partenaire de l’ordinateur contre deux adversaires de l’ordinateur.",
       },
+      {
+        q: "Combien de points faut-il pour gagner au Spades ?",
+        a: "500 pour une partie classique, ou 250 pour une partie plus courte. Si les deux équipes dépassent l’objectif dans la même manche, le score le plus élevé l’emporte ; en cas d’égalité, la partie continue.",
+      },
+      {
+        q: "Peut-on annoncer un Blind Nil ?",
+        a: "Non. Le Blind Nil (annoncer Nil avant de regarder ses cartes) est une règle maison de certaines tables. Ici, seul le Nil classique est possible.",
+      },
     ],
     body: (
       <>
@@ -922,6 +970,13 @@ export const fr: Content = {
         <h2>Comment jouer au Spades</h2>
         <h3>But du jeu</h3>
         <p>Être la première équipe à atteindre 500 points (ou 250 pour une partie rapide) en réussissant vos annonces.</p>
+
+        <h3>Cartes et atout</h3>
+        <p>
+          Un jeu de 52 cartes, 13 par joueur. L’As est la carte la plus forte et le 2 la plus faible. Le pique est
+          toujours atout : n’importe quel pique bat n’importe quelle carte d’une autre couleur.
+        </p>
+
         <h3>Les annonces</h3>
         <ul>
           <li>Chaque joueur reçoit 13 cartes et annonce combien de plis il pense faire, de 0 à 13.</li>
@@ -941,11 +996,33 @@ export const fr: Content = {
           <li>Tous les 10 plis en trop : −100.</li>
         </ul>
 
+
+        <h2>Exemples de décompte</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>Votre équipe</th><th>Points</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Annonce 5 (3 + 2) et fait 7 plis</td><td>+52, et 2 plis en trop</td></tr>
+            <tr><td>Annonce 6 et fait 5 plis</td><td>−60</td></tr>
+            <tr><td>Vous annoncez Nil et ne faites aucun pli ; votre partenaire annonce 4 et en fait 4</td><td>+140</td></tr>
+            <tr><td>Vous annoncez Nil mais faites 2 plis ; votre partenaire annonce 4 et en fait 4</td><td>−58, et 2 plis en trop</td></tr>
+          </tbody>
+        </table>
+        <p>Les plis du joueur qui a annoncé Nil ne comptent jamais pour l’annonce de son partenaire : ils deviennent seulement des plis en trop.</p>
+
+        <h2>Le déroulement d’une manche</h2>
+        <p>
+          La donne passe d’une place vers la gauche à chaque manche. Le joueur à gauche du donneur annonce le premier,
+          puis les autres chacun à leur tour, et c’est ce même joueur qui entame le premier pli.
+        </p>
+
         <h2>Conseils rapides</h2>
         <ol>
           <li><strong>Comptez vos plis sûrs.</strong> Les As, les Rois bien gardés et les gros piques.</li>
           <li><strong>Soutenez votre partenaire.</strong> S’il annonce haut, ne lui prenez pas ses plis ; s’il annonce 0, couvrez-le.</li>
           <li><strong>Faites-vous discret une fois le contrat rempli.</strong> Les plis supplémentaires deviennent des plis en trop.</li>
+          <li><strong>Surveillez vos plis en trop.</strong> À 7 ou 8, annoncez un pli de plus plutôt que de risquer la pénalité.</li>
         </ol>
         <p>
           Vous préférez jouer chacun pour soi ? Jouez à la <Link href={p("/hearts")}>Dame de pique</Link>.
@@ -980,6 +1057,14 @@ export const fr: Content = {
         q: "Quand peut-on entamer à cœur ?",
         a: "Une fois qu’un cœur a été joué sur une autre couleur, ou quand il ne vous reste que des cœurs.",
       },
+      {
+        q: "Combien de joueurs à la Dame de pique ?",
+        a: "Quatre, chacun pour soi. Ici, vous jouez contre trois joueurs de l’ordinateur, et c’est vous qui les choisissez.",
+      },
+      {
+        q: "La Dame de pique, c’est le même jeu que Hearts et Black Lady ?",
+        a: "Oui. Hearts est le nom anglais du jeu, et Black Lady un autre nom anglais, d’après la Dame de pique. Black Maria est une variante britannique avec des cartes de pénalité en plus.",
+      },
     ],
     body: (
       <>
@@ -1012,12 +1097,36 @@ export const fr: Content = {
           <li>Si vous réussissez le grand chelem (les 26 points), ce sont les autres qui marquent 26 chacun à votre place.</li>
         </ul>
 
+        <h2>Bien choisir les cartes à passer</h2>
+        <p>Les trois cartes que vous passez orientent toute la manche : passez-les avec un plan.</p>
+        <ul>
+          <li><strong>Passez l’As et le Roi de pique</strong> si vous avez peu de piques. L’un comme l’autre peut remporter le pli sur lequel tombe la Dame.</li>
+          <li><strong>Gardez la Dame de pique</strong> si vous avez quatre piques plus petits ou davantage pour la protéger.</li>
+          <li><strong>Videz une couleur.</strong> Passer vos deux ou trois derniers trèfles ou carreaux vous permet de vous défausser de vos cœurs plus tôt.</li>
+          <li><strong>Lisez ce que vous recevez.</strong> Les cartes qu’on vous passe sont signalées : elles montrent ce dont ce joueur voulait se débarrasser.</li>
+        </ul>
+
         <h2>Conseils rapides</h2>
         <ol>
-          <li><strong>Passez les gros piques</strong>, sauf si vous avez assez de petits piques pour les protéger.</li>
-          <li><strong>Débarrassez-vous d’une couleur courte</strong> pour pouvoir défausser des points sur les plis des autres.</li>
-          <li><strong>Bloquez un grand chelem</strong> en ramassant vous-même un cœur.</li>
+          <li><strong>Comptez les points.</strong> Chaque manche en contient 26. Une fois la Dame et la plupart des cœurs tombés, vous pouvez remporter des plis sans risque.</li>
+          <li><strong>Entamez à petit pique pour faire tomber la Dame</strong> quand ce n’est pas vous qui l’avez.</li>
+          <li><strong>Empêchez un grand chelem</strong> en ramassant vous-même un cœur.</li>
         </ol>
+
+        <h2>Dame de pique, Hearts et Black Lady</h2>
+        <p>
+          La Dame de pique est l’un des jeux de cartes les plus appréciés au monde : quatre joueurs, un jeu de 52 cartes
+          et pas de partenaire. En anglais, on l’appelle Hearts, ou Black Lady, et beaucoup l’ont découvert sous Windows.
+          Les règles sont celles que l’on connaît : on passe trois cartes, le 2 de trèfle entame, et les cœurs doivent
+          être ouverts avant qu’on puisse entamer à cœur.
+        </p>
+
+        <h2>Vos adversaires</h2>
+        <p>
+          Choisissez vos adversaires avec le bouton Personnages, parmi huit joueurs comme Robert, professeur à la
+          retraite, et Margaret, championne du club de bridge. Jouez en 100 points pour une partie complète ou en 50
+          pour une partie rapide.
+        </p>
         <p>
           Envie de jouer avec un partenaire ? Essayez le <Link href={p("/spades")}>Spades</Link>.
         </p>
@@ -1028,7 +1137,7 @@ export const fr: Content = {
   "/mahjong": {
     title: "Mahjong gratuit – Mahjong Solitaire en ligne",
     description:
-      "Jouez gratuitement au Mahjong Solitaire en ligne. Associez les tuiles libres identiques par paires pour vider le plateau ; chaque partie a une solution.",
+      "Jouez gratuitement au Mahjong Solitaire, aussi appelé Shanghai : associez les tuiles libres identiques pour vider le plateau. Chaque partie a une solution.",
     name: "Mahjong Solitaire",
     faq: [
       {
@@ -1044,8 +1153,12 @@ export const fr: Content = {
         a: "Annulez pour essayer un autre ordre, ou appuyez sur Mélanger pour redisposer les tuiles restantes en une disposition encore résoluble.",
       },
       {
-        q: "Est-ce la même chose que le Mahjong traditionnel ?",
-        a: "Non. Le Mahjong traditionnel se joue à quatre. Le Mahjong Solitaire utilise les mêmes tuiles dans un casse-tête de paires pour un seul joueur.",
+        q: "Combien de tuiles compte le Mahjong Solitaire ?",
+        a: "136 : quatre exemplaires de chacune des 34 tuiles différentes (27 tuiles de famille, 4 vents et 3 dragons).",
+      },
+      {
+        q: "Y a-t-il une limite de temps ?",
+        a: "Non. L’horloge indique seulement la durée de la partie. Prenez tout le temps que vous voulez pour chaque coup.",
       },
     ],
     body: (
@@ -1073,11 +1186,46 @@ export const fr: Content = {
           quatre exemplaires : 136 tuiles en tout.
         </p>
 
+
+        <p>Il n’y a ni fleurs ni saisons dans ce jeu : chaque tuile ne s’associe qu’avec sa jumelle exacte.</p>
+        <ul>
+          <li><strong>Cercles</strong> (aussi appelés ronds ou pièces) : de un à neuf cercles.</li>
+          <li><strong>Bambous</strong> : de un à neuf bambous. Le 1 de bambou est dessiné sous la forme d’un oiseau.</li>
+          <li><strong>Caractères</strong> : les chiffres chinois 一 à 九 au-dessus du signe rouge 萬.</li>
+          <li><strong>Vents</strong> : Est 東, Sud 南, Ouest 西 et Nord 北.</li>
+          <li><strong>Dragons</strong> : rouge 中, vert 發 et blanc, une tuile unie encadrée de bleu.</li>
+        </ul>
+        <p>
+          Le <Link href={p("/guides/how-to-play-mahjong")}>guide du Mahjong Solitaire</Link> présente chaque tuile en détail.
+        </p>
+
+        <h2>Le plateau : quatre couches, une Lanterne</h2>
+        <p>
+          Toutes les parties utilisent la même disposition, la Lanterne : quatre couches de tuiles, plus large à la base,
+          avec une petite tour au centre. La forme ne change pas, mais les tuiles sont replacées à chaque partie : deux
+          donnes ne se ressemblent jamais.
+        </p>
+        <p>
+          Deux compteurs sous le plateau vous guident. <strong>Tuiles</strong> indique combien il en reste à retirer.{" "}
+          <strong>Paires</strong> indique combien de paires identiques sont libres en ce moment. Quand il tombe à une ou
+          deux, ralentissez et choisissez avec soin.
+        </p>
+
+        <h2>Mahjong Solitaire, Shanghai et Mahjong</h2>
+        <p>
+          Ce casse-tête porte plusieurs noms : Mahjong Solitaire, Shanghai, Mahjong de paires ou simplement Mahjong. Tous
+          désignent ce jeu de paires pour un seul joueur. Le Mahjong traditionnel, lui, est un jeu chinois à quatre
+          joueurs où l’on pioche et défausse des tuiles pour former une main gagnante, un peu comme au rami. Les tuiles
+          sont les mêmes ; les jeux, non.
+        </p>
+
         <h2>Conseils rapides</h2>
         <ol>
           <li><strong>Dégagez d’abord les piles hautes.</strong> Les tuiles du dessous restent bloquées tant qu’elles n’ont pas disparu.</li>
           <li><strong>Attaquez les longues rangées par les deux bouts.</strong></li>
           <li><strong>Si trois tuiles identiques sont libres, réfléchissez.</strong> Choisissez la paire qui laisse la quatrième à votre portée.</li>
+          <li><strong>Préférez les paires qui découvrent des tuiles.</strong> Si vous avez le choix, retirez la paire qui libère une tuile en dessous.</li>
+          <li><strong>Rien ne presse.</strong> Il n’y a pas de limite de temps, et c’est souvent la partie lente et réfléchie qui l’emporte.</li>
         </ol>
         <p>
           Vous aimez associer ? Essayez le <Link href={p("/pyramid-solitaire")}>Solitaire Pyramide</Link>, où les

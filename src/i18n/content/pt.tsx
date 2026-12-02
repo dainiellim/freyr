@@ -365,8 +365,18 @@ export const pt: Content = {
           <li><strong>Desfaça sem medo.</strong> Explore uma jogada e volte se não der certo.</li>
         </ol>
 
+
+        <h2>Quando distribuir do monte</h2>
+        <p>
+          O monte guarda cinco distribuições de dez cartas, uma em cada coluna, e o contador Distribuições mostra
+          quantas faltam. Uma distribuição pode enterrar uma sequência que você estava montando, então faça antes todas
+          as jogadas úteis: revele cartas escondidas, junte sequências do mesmo naipe e preencha qualquer coluna vazia,
+          já que não dá para distribuir enquanto houver uma.
+        </p>
+
         <h2>Outros Spider</h2>
         <p>
+          O Spider 2 naipes é o meio-termo dos três: um passo claro acima do de 1 naipe, sem os choques constantes de naipes do de 4.
           Novo no Spider? Comece com <Link href={p("/spider-solitaire")}>1 naipe</Link>. Quer a versão mais difícil?
           Experimente a <Link href={p("/spider-solitaire-4-suits")}>Paciência Spider 4 naipes</Link>.
         </p>
@@ -382,7 +392,7 @@ export const pt: Content = {
     faq: [
       {
         q: "Qual é a dificuldade do Spider 4 naipes?",
-        a: "É a versão padrão mais difícil do Spider. Quase sempre, a carta que encaixa pelo número é de outro naipe, então as sequências travam. Jogadores experientes ganham uma boa parte das partidas, mas longe de todas.",
+        a: "É o mais difícil dos três Spider: mais que o de 2 naipes e muito mais que o de 1. Quase sempre, a carta que encaixa pelo número é de outro naipe, então as sequências travam. Jogadores experientes ganham uma boa parte das partidas, mas longe de todas.",
       },
       {
         q: "Dá para ganhar todas as partidas de Spider 4 naipes?",
@@ -424,6 +434,15 @@ export const pt: Content = {
           <li><strong>Priorize o mesmo naipe.</strong> Se duas cartas encaixam, escolha sempre a do mesmo naipe.</li>
           <li><strong>Não distribua cedo demais.</strong> Cada distribuição enterra suas colunas sob dez cartas novas. Faça antes todas as jogadas úteis.</li>
           <li><strong>Pense várias jogadas à frente e desfaça.</strong> Com o desfazer ilimitado, o Spider 4 naipes deixa de ser sorte e vira um quebra-cabeça.</li>
+        </ol>
+
+
+        <h2>Um plano para vencer o Spider 4 naipes</h2>
+        <ol>
+          <li><strong>Abertura:</strong> revele o máximo de cartas escondidas que puder e tente abrir uma coluna vazia antes da primeira distribuição.</li>
+          <li><strong>Meio do jogo:</strong> use as colunas vazias para desmontar sequências misturadas e remontá-las por naipe.</li>
+          <li><strong>Antes de cada distribuição:</strong> deixe as sequências misturadas onde atrapalham menos, porque dez cartas novas vão cair por cima.</li>
+          <li><strong>Final:</strong> quando o monte acabar, cada sequência que você completa libera espaço. Termine primeiro os naipes mais perto de se completar.</li>
         </ol>
 
         <h2>Outros Spider</h2>
@@ -625,7 +644,7 @@ export const pt: Content = {
     faq: [
       {
         q: "Toda partida de FreeCell 2 células tem solução?",
-        a: "Não. Muitas podem ser vencidas com bom planejamento, mas algumas não, porque simplesmente falta espaço para liberar as cartas necessárias.",
+        a: "Não. A maioria exige um plano claro desde a primeira jogada, e em algumas as cartas baixas estão tão enterradas que não dá para alcançá-las com duas células, faça o que fizer.",
       },
       {
         q: "Qual é a melhor abertura no FreeCell com 2 células?",
@@ -805,6 +824,10 @@ export const pt: Content = {
         q: "A Paciência Pirâmide é difícil?",
         a: "É uma das paciências mais duras, principalmente com uma volta só. Com voltas ilimitadas dá para ganhar muito mais partidas.",
       },
+      {
+        q: "Dá para ganhar todas as partidas de Paciência Pirâmide?",
+        a: "Não. Em algumas partidas uma carta acaba em cima das próprias cartas de que precisa, jogue como jogar. O desfazer e mais voltas ajudam a ganhar mais vezes, mas não sempre.",
+      },
     ],
     body: (
       <>
@@ -842,7 +865,24 @@ export const pt: Content = {
           <li><strong>Escolha pares que liberem cartas novas.</strong> Um par da pirâmide vale mais do que um do descarte.</li>
           <li><strong>Trabalhe os dois lados.</strong> Cada carta fica presa por duas de baixo.</li>
           <li><strong>Lembre-se do monte.</strong> Ele sai na mesma ordem em cada volta.</li>
+          <li><strong>Guarde uma carta do descarte se puder.</strong> Se a carta da pirâmide que forma par com ela vai ficar livre logo, espere por ela.</li>
         </ol>
+
+
+        <h2>1 volta, 3 voltas ou ilimitadas</h2>
+        <ul>
+          <li><strong>1 volta:</strong> você passa pelo monte uma vez só. A regra mais rígida e a mais difícil de ganhar.</li>
+          <li><strong>3 voltas:</strong> o descarte é virado duas vezes, para três passagens pelo monte. A regra mais comum.</li>
+          <li><strong>Ilimitadas:</strong> vire o descarte quantas vezes quiser. A partida mais tranquila, e a melhor para aprender.</li>
+        </ul>
+
+        <h2>Por que algumas partidas não têm solução</h2>
+        <p>
+          A Pirâmide é um jogo de bloqueios escondidos. Uma carta fica presa de vez quando as cartas que formam par com
+          ela estão embaixo dela: por exemplo, um 6 em cima de dois 7 quando os outros dois 7 já saíram. Nenhuma volta
+          pelo monte consegue soltá-lo. Por isso a ordem em que você tira os pares importa tanto: antes de tirar um,
+          veja quais cartas ele revela e se os pares delas ainda estão em jogo.
+        </p>
 
         <h2>Pares que somam 13</h2>
         <table className="compare">
@@ -896,6 +936,14 @@ export const pt: Content = {
         q: "Posso jogar contra outras pessoas?",
         a: "Ainda não. Você joga com um parceiro do computador contra dois adversários do computador.",
       },
+      {
+        q: "Quantos pontos são precisos para ganhar no Spades?",
+        a: "500 é a partida padrão; escolha 250 para uma mais curta. Se as duas duplas passarem do objetivo na mesma mão, vence a maior pontuação, e se houver empate o jogo continua.",
+      },
+      {
+        q: "Posso apostar Blind Nil?",
+        a: "Não. O Blind Nil (apostar Nil antes de olhar as cartas) é uma regra da casa em algumas mesas. Aqui se joga só o Nil normal.",
+      },
     ],
     body: (
       <>
@@ -909,6 +957,13 @@ export const pt: Content = {
         <h2>Como jogar Spades</h2>
         <h3>Objetivo</h3>
         <p>Ser a primeira dupla a chegar a 500 pontos (ou 250 numa partida rápida) cumprindo suas apostas.</p>
+
+        <h3>Cartas e trunfo</h3>
+        <p>
+          Um baralho comum de 52 cartas, 13 para cada jogador. O Ás é a carta mais alta e o 2 a mais baixa. As espadas
+          são sempre trunfo: qualquer espada ganha de qualquer carta de outro naipe.
+        </p>
+
         <h3>A aposta</h3>
         <ul>
           <li>Cada jogador recebe 13 cartas e aposta quantas vazas acha que vai fazer, de 0 a 13.</li>
@@ -928,11 +983,33 @@ export const pt: Content = {
           <li>A cada 10 vazas a mais: −100.</li>
         </ul>
 
+
+        <h2>Exemplos de pontuação</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>Sua dupla</th><th>Pontos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Aposta 5 (3 + 2) e faz 7 vazas</td><td>+52, e 2 vazas a mais</td></tr>
+            <tr><td>Aposta 6 e faz 5 vazas</td><td>−60</td></tr>
+            <tr><td>Você aposta Nil e não faz nenhuma; seu parceiro aposta 4 e faz 4</td><td>+140</td></tr>
+            <tr><td>Você aposta Nil mas faz 2; seu parceiro aposta 4 e faz 4</td><td>−58, e 2 vazas a mais</td></tr>
+          </tbody>
+        </table>
+        <p>As vazas de quem apostou Nil nunca contam para a aposta do parceiro: elas só viram vazas a mais.</p>
+
+        <h2>Como funciona uma mão</h2>
+        <p>
+          A vez de dar as cartas passa um lugar para a esquerda a cada mão. Aposta primeiro o jogador à esquerda de
+          quem deu as cartas, depois os outros na vez, e esse mesmo jogador abre a primeira vaza.
+        </p>
+
         <h2>Dicas rápidas</h2>
         <ol>
           <li><strong>Conte suas vazas garantidas.</strong> Ases, Reis bem protegidos e espadas altas.</li>
           <li><strong>Ajude seu parceiro.</strong> Se ele apostar alto, não roube as vazas dele; se apostar 0, proteja-o.</li>
           <li><strong>Esconda-se depois de cumprir a aposta.</strong> As vazas extras viram vazas a mais.</li>
+          <li><strong>Fique de olho nas vazas a mais.</strong> Com 7 ou 8 acumuladas, aposte uma vaza a mais em vez de arriscar a penalidade.</li>
         </ol>
         <p>
           Prefere que cada um jogue por si? Jogue <Link href={p("/hearts")}>Copas</Link>.
@@ -967,6 +1044,14 @@ export const pt: Content = {
         q: "Quando se pode abrir a vaza com copas?",
         a: "Depois que uma carta de copas foi jogada sobre outro naipe, ou quando você só tem copas.",
       },
+      {
+        q: "Quantos jogadores tem o Copas?",
+        a: "Quatro, cada um por si. Aqui você joga contra três jogadores do computador e escolhe quem eles são.",
+      },
+      {
+        q: "Copas é a mesma coisa que Black Lady?",
+        a: "É. Black Lady é outro nome do Copas (Hearts) em inglês, por causa da Dama de espadas. Black Maria é uma variante britânica com mais cartas de penalidade.",
+      },
     ],
     body: (
       <>
@@ -998,12 +1083,36 @@ export const pt: Content = {
           <li>Se você atirar na lua (levar os 26 pontos), cada um dos outros marca 26 no seu lugar.</li>
         </ul>
 
+        <h2>Estratégia para a troca</h2>
+        <p>As três cartas que você passa definem a mão inteira, então passe com um plano.</p>
+        <ul>
+          <li><strong>Passe o Ás e o Rei de espadas</strong> se tiver poucas espadas. Qualquer um dos dois pode levar a vaza em que a Dama cair.</li>
+          <li><strong>Fique com a Dama de espadas</strong> se tiver quatro ou mais espadas menores para escondê-la atrás.</li>
+          <li><strong>Zere um naipe.</strong> Passar as suas últimas duas ou três cartas de paus ou de ouros deixa você descartar copas mais cedo.</li>
+          <li><strong>Leia o que você recebe.</strong> As cartas passadas para você ficam marcadas: elas mostram do que aquele jogador queria se livrar.</li>
+        </ul>
+
         <h2>Dicas rápidas</h2>
         <ol>
-          <li><strong>Passe as espadas altas</strong>, a não ser que você tenha muitas espadas baixas para protegê-las.</li>
-          <li><strong>Livre-se de um naipe curto</strong> para poder descartar pontos nas vazas dos outros.</li>
+          <li><strong>Conte os pontos.</strong> Cada mão tem 26. Depois que a Dama e quase todas as copas já saíram, fazer vazas é seguro.</li>
+          <li><strong>Abra com espadas baixas para fazer a Dama cair</strong> quando ela não estiver com você.</li>
           <li><strong>Impeça quem quer atirar na lua</strong> levando você mesmo uma carta de copas.</li>
         </ol>
+
+        <h2>Copas, Hearts e Black Lady</h2>
+        <p>
+          Copas é um dos jogos de cartas mais queridos do mundo: quatro jogadores, um baralho comum de 52 cartas e
+          ninguém joga em dupla. Em inglês se chama Hearts, e também Black Lady, por causa da Dama de espadas; muita
+          gente jogou pela primeira vez no Windows. As regras são as de sempre: passam-se três cartas, o 2 de paus abre
+          e as copas precisam ser quebradas antes de abrir uma vaza com elas.
+        </p>
+
+        <h2>Seus adversários</h2>
+        <p>
+          Escolha contra quem você joga com o botão Personagens, entre oito jogadores como o Robert, professor
+          aposentado, e a Margaret, campeã do clube de bridge. Jogue até 100 pontos numa partida completa ou até 50
+          numa rápida.
+        </p>
         <p>
           Quer jogar com parceiro? Experimente o <Link href={p("/spades")}>Spades</Link>.
         </p>
@@ -1014,7 +1123,7 @@ export const pt: Content = {
   "/mahjong": {
     title: "Mahjong Solitário (Mahjong Solitaire) grátis",
     description:
-      "Jogue Mahjong Solitário (Mahjong Solitaire) grátis online. Forme pares de peças livres iguais até limpar o tabuleiro; todas as partidas têm solução.",
+      "Jogue Mahjong Solitário (Mahjong Solitaire), também chamado Shanghai, grátis: forme pares de peças livres iguais até limpar o tabuleiro. Todas têm solução.",
     name: "Mahjong Solitário",
     faq: [
       {
@@ -1030,8 +1139,12 @@ export const pt: Content = {
         a: "Desfaça para tentar outra ordem, ou clique em Embaralhar para reorganizar as peças restantes numa disposição que ainda tem solução.",
       },
       {
-        q: "É a mesma coisa que o Mahjong tradicional?",
-        a: "Não. O Mahjong tradicional é um jogo para quatro pessoas. O Mahjong Solitário usa as mesmas peças num quebra-cabeça de pares para um jogador só.",
+        q: "Quantas peças tem o Mahjong Solitário?",
+        a: "136: quatro cópias de cada uma de 34 peças diferentes (27 dos naipes, 4 ventos e 3 dragões).",
+      },
+      {
+        q: "Tem limite de tempo?",
+        a: "Não. O relógio só registra quanto tempo a partida durou. Leve o tempo que quiser em cada jogada.",
       },
     ],
     body: (
@@ -1058,11 +1171,46 @@ export const pt: Content = {
           136 peças no total.
         </p>
 
+
+        <p>Não há peças de flores nem de estações, então cada peça só forma par com a sua gêmea exata.</p>
+        <ul>
+          <li><strong>Círculos</strong> (também chamados de bolas ou moedas): de um a nove círculos.</li>
+          <li><strong>Bambu</strong> (ou varetas): de uma a nove varetas. O 1 de bambu é desenhado como um pássaro.</li>
+          <li><strong>Caracteres</strong>: os números chineses 一 a 九 sobre o sinal vermelho 萬.</li>
+          <li><strong>Ventos</strong>: Leste 東, Sul 南, Oeste 西 e Norte 北.</li>
+          <li><strong>Dragões</strong>: vermelho 中, verde 發 e branco, uma peça lisa com moldura azul.</li>
+        </ul>
+        <p>
+          O <Link href={p("/guides/how-to-play-mahjong")}>guia do Mahjong Solitário</Link> explica cada peça em detalhes.
+        </p>
+
+        <h2>O tabuleiro: quatro camadas, uma Lanterna</h2>
+        <p>
+          Todas as partidas usam a mesma disposição, a Lanterna: quatro camadas de peças, mais larga embaixo e com uma
+          pequena torre no meio. O formato não muda, mas as peças são colocadas de novo a cada partida, então nenhuma é
+          igual à outra.
+        </p>
+        <p>
+          Dois contadores embaixo do tabuleiro ajudam você. <strong>Peças</strong> mostra quantas ainda faltam tirar.{" "}
+          <strong>Pares</strong> mostra quantos pares iguais estão livres agora. Quando cair para um ou dois, vá com
+          calma e escolha bem.
+        </p>
+
+        <h2>Mahjong Solitário, Shanghai e Mahjong</h2>
+        <p>
+          Esse quebra-cabeça tem vários nomes: Mahjong Solitário, Shanghai, Mahjong de pares ou simplesmente Mahjong.
+          Todos querem dizer este jogo de pares para um jogador só. O Mahjong tradicional é outra coisa: um jogo chinês
+          para quatro pessoas, em que se compram e descartam peças para formar uma mão vencedora, mais ou menos como no
+          buraco. As peças são as mesmas; os jogos, não.
+        </p>
+
         <h2>Dicas rápidas</h2>
         <ol>
           <li><strong>Libere primeiro as pilhas altas.</strong> As peças de baixo ficam bloqueadas até elas saírem.</li>
           <li><strong>Ataque as fileiras longas pelas duas pontas.</strong></li>
           <li><strong>Se houver três peças iguais livres, pense bem.</strong> Escolha o par que deixa a quarta ao seu alcance.</li>
+          <li><strong>Prefira pares que revelem peças.</strong> Quando puder escolher, tire o par que libera alguma peça embaixo.</li>
+          <li><strong>Sem pressa.</strong> Não há limite de tempo, e a partida calma e cuidadosa costuma ser a que vence.</li>
         </ol>
         <p>
           Gosta de formar pares? Experimente a <Link href={p("/pyramid-solitaire")}>Paciência Pirâmide</Link>, em que

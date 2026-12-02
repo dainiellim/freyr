@@ -362,8 +362,18 @@ export const it: Content = {
           <li><strong>Annulla senza paura.</strong> Esplora una mossa e torna indietro se non funziona.</li>
         </ol>
 
+
+        <h2>Quando distribuire dal mazzo</h2>
+        <p>
+          Il mazzo contiene cinque distribuzioni da dieci carte, una per colonna, e il contatore Distribuzioni indica
+          quante ne restano. Una distribuzione può seppellire una scala che stavi costruendo, quindi fai prima tutte le
+          mosse utili: scopri le carte nascoste, unisci le scale dello stesso seme e riempi ogni colonna vuota, perché
+          non si può distribuire finché ce n'è una.
+        </p>
+
         <h2>Altri Spider</h2>
         <p>
+          Lo Spider a 2 semi è la via di mezzo dei tre: un passo deciso oltre quello a 1 seme, senza i continui scontri di semi di quello a 4.
           Sei nuovo dello Spider? Inizia con <Link href={p("/spider-solitaire")}>1 seme</Link>. Vuoi la versione più
           difficile? Prova il <Link href={p("/spider-solitaire-4-suits")}>Solitario Spider a 4 semi</Link>.
         </p>
@@ -379,7 +389,7 @@ export const it: Content = {
     faq: [
       {
         q: "Quanto è difficile lo Spider a 4 semi?",
-        a: "È la versione standard più difficile dello Spider. Quasi sempre la carta che si incastra per numero è di un altro seme, quindi le scale si bloccano. I giocatori esperti vincono una buona parte delle partite, ma non certo tutte.",
+        a: "È il più difficile dei tre Spider: più di quello a 2 semi e molto più di quello a 1. Quasi sempre la carta che va bene per valore è del seme sbagliato, quindi le scale si bloccano. I giocatori esperti vincono una buona parte delle partite, ma tutt'altro che tutte.",
       },
       {
         q: "Si possono vincere tutte le partite di Spider a 4 semi?",
@@ -421,6 +431,15 @@ export const it: Content = {
           <li><strong>Dai la priorità allo stesso seme.</strong> Se due carte si incastrano, scegli sempre quella dello stesso seme.</li>
           <li><strong>Non distribuire troppo presto.</strong> Ogni distribuzione seppellisce le colonne sotto dieci carte nuove. Fai prima tutte le mosse utili.</li>
           <li><strong>Pensa a più mosse in anticipo e annulla.</strong> Con l'annulla illimitato, lo Spider a 4 semi smette di essere una questione di fortuna e diventa un rompicapo.</li>
+        </ol>
+
+
+        <h2>Un piano per vincere allo Spider a 4 semi</h2>
+        <ol>
+          <li><strong>Apertura:</strong> scopri più carte nascoste che puoi e punta a liberare una colonna prima della prima distribuzione.</li>
+          <li><strong>Mediogioco:</strong> usa le colonne vuote per sciogliere le scale miste e ricostruirle per seme.</li>
+          <li><strong>Prima di ogni distribuzione:</strong> lascia le scale miste dove danno meno fastidio, perché stanno per cadere dieci carte nuove.</li>
+          <li><strong>Finale:</strong> quando il mazzo è finito, ogni scala completata libera spazio. Chiudi prima i semi più vicini al completamento.</li>
         </ol>
 
         <h2>Altri Spider</h2>
@@ -626,7 +645,7 @@ export const it: Content = {
     faq: [
       {
         q: "Tutte le partite di FreeCell 2 celle si possono vincere?",
-        a: "No. Con un piano attento se ne vincono molte, ma alcune no: semplicemente manca lo spazio per liberare le carte che servono.",
+        a: "No. La maggior parte richiede un piano chiaro fin dalla prima mossa, e in alcune le carte basse sono sepolte così in fondo che con due celle non si raggiungono, qualunque cosa tu faccia.",
       },
       {
         q: "Qual è l'apertura migliore con 2 celle?",
@@ -804,6 +823,10 @@ export const it: Content = {
         q: "Il Solitario Piramide è difficile?",
         a: "È uno dei solitari più duri, soprattutto con un solo giro. Con i giri illimitati si possono vincere molte più partite.",
       },
+      {
+        q: "Si possono vincere tutte le partite di Solitario Piramide?",
+        a: "No. In alcune partite una carta finisce sopra proprio le carte di cui ha bisogno, comunque tu giochi. L'annulla e più giri del mazzo ti aiutano a vincere più spesso, ma non sempre.",
+      },
     ],
     body: (
       <>
@@ -841,7 +864,24 @@ export const it: Content = {
           <li><strong>Scegli le coppie che liberano carte nuove.</strong> Una coppia dalla piramide vale più di una dagli scarti.</li>
           <li><strong>Lavora su entrambi i lati.</strong> Ogni carta è tenuta ferma da due carte sotto.</li>
           <li><strong>Ricorda il mazzo.</strong> Esce nello stesso ordine a ogni giro.</li>
+          <li><strong>Tieni da parte una carta degli scarti, se puoi.</strong> Se la carta della piramide con cui si abbina sta per liberarsi, aspettala.</li>
         </ol>
+
+
+        <h2>1 giro, 3 giri o illimitati</h2>
+        <ul>
+          <li><strong>1 giro:</strong> passi il mazzo una sola volta. La regola più severa e la più difficile da vincere.</li>
+          <li><strong>3 giri:</strong> gli scarti si rigirano due volte, per tre passaggi nel mazzo. La regola più comune.</li>
+          <li><strong>Illimitati:</strong> rigira gli scarti tutte le volte che vuoi. La partita più rilassata, e la migliore per imparare.</li>
+        </ul>
+
+        <h2>Perché alcune partite non si possono vincere</h2>
+        <p>
+          La Piramide è un gioco di blocchi nascosti. Una carta resta bloccata per sempre quando le carte con cui si
+          abbina sono sotto di lei: per esempio un 6 appoggiato su due 7, quando gli altri due 7 sono già usciti.
+          Nessun giro del mazzo può liberarlo. Per questo l'ordine in cui togli le coppie conta così tanto: prima di
+          togliere una coppia, guarda quali carte scopre e se le loro compagne sono ancora in gioco.
+        </p>
 
         <h2>Coppie che sommano 13</h2>
         <table className="compare">
@@ -895,6 +935,14 @@ export const it: Content = {
         q: "Posso giocare contro altre persone?",
         a: "Non ancora. Giochi con un compagno controllato dal computer contro due avversari del computer.",
       },
+      {
+        q: "Quanti punti servono per vincere a Spades?",
+        a: "500 è la partita standard; scegli 250 per una più breve. Se entrambe le squadre superano l'obiettivo nella stessa mano, vince il punteggio più alto, e in caso di parità si continua a giocare.",
+      },
+      {
+        q: "Si può dichiarare Blind Nil?",
+        a: "No. Il Blind Nil (dichiarare Nil prima di guardare le carte) è una regola della casa di alcuni tavoli. Qui si gioca solo il Nil normale.",
+      },
     ],
     body: (
       <>
@@ -908,6 +956,13 @@ export const it: Content = {
         <h2>Come giocare a Spades</h2>
         <h3>Obiettivo</h3>
         <p>Essere la prima squadra ad arrivare a 500 punti (o 250 in una partita veloce) rispettando le vostre dichiarazioni.</p>
+
+        <h3>Carte e briscola</h3>
+        <p>
+          Un mazzo francese da 52 carte, 13 per giocatore. L'Asso è la carta più alta e il 2 la più bassa. Le picche
+          sono sempre briscola: qualsiasi picche batte qualsiasi carta di un altro seme.
+        </p>
+
         <h3>La dichiarazione</h3>
         <ul>
           <li>Ogni giocatore riceve 13 carte e dichiara quante prese pensa di fare, da 0 a 13.</li>
@@ -927,11 +982,33 @@ export const it: Content = {
           <li>Ogni 10 prese in più: −100.</li>
         </ul>
 
+
+        <h2>Esempi di punteggio</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>La tua squadra</th><th>Punti</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dichiara 5 (3 + 2) e fa 7 prese</td><td>+52, e 2 prese in più</td></tr>
+            <tr><td>Dichiara 6 e fa 5 prese</td><td>−60</td></tr>
+            <tr><td>Dichiari Nil e non fai prese; il tuo compagno dichiara 4 e ne fa 4</td><td>+140</td></tr>
+            <tr><td>Dichiari Nil ma fai 2 prese; il tuo compagno dichiara 4 e ne fa 4</td><td>−58, e 2 prese in più</td></tr>
+          </tbody>
+        </table>
+        <p>Le prese di chi ha dichiarato Nil non contano mai per la dichiarazione del compagno: diventano solo prese in più.</p>
+
+        <h2>Come si svolge una mano</h2>
+        <p>
+          A ogni mano il mazziere cambia, spostandosi di un posto a sinistra. Dichiara per primo il giocatore alla
+          sinistra del mazziere, poi gli altri a turno, e lo stesso giocatore apre la prima presa.
+        </p>
+
         <h2>Consigli rapidi</h2>
         <ol>
           <li><strong>Conta le tue prese sicure.</strong> Assi, Re ben protetti e picche alte.</li>
           <li><strong>Aiuta il tuo compagno.</strong> Se dichiara alto, non rubargli le prese; se dichiara 0, coprilo.</li>
           <li><strong>Stai basso quando hai già fatto la tua dichiarazione.</strong> Le prese extra diventano prese in più.</li>
+          <li><strong>Tieni d'occhio le prese in più.</strong> Con 7 o 8 accumulate, dichiara una presa in più piuttosto che rischiare la penalità.</li>
         </ol>
         <p>
           Preferisci che ognuno giochi per conto suo? Gioca a <Link href={p("/hearts")}>Cuori</Link>.
@@ -966,6 +1043,14 @@ export const it: Content = {
         q: "Quando si può aprire a cuori?",
         a: "Quando è già stato giocato un cuori su un altro seme, oppure quando ti restano solo cuori.",
       },
+      {
+        q: "In quanti si gioca a Cuori?",
+        a: "In quattro, ognuno per sé. Qui giochi contro tre giocatori del computer e scegli tu chi sono.",
+      },
+      {
+        q: "Cuori è lo stesso gioco di Black Lady?",
+        a: "Sì. Black Lady è un altro nome inglese di Cuori (Hearts), dalla Donna di picche. Black Maria è una variante britannica con altre carte di penalità.",
+      },
     ],
     body: (
       <>
@@ -997,12 +1082,36 @@ export const it: Content = {
           <li>Se fai cappotto (tutti i 26 punti), gli altri prendono 26 punti ciascuno al posto tuo.</li>
         </ul>
 
+        <h2>Strategia per il passaggio</h2>
+        <p>Le tre carte che passi decidono tutta la mano, quindi passale con un piano.</p>
+        <ul>
+          <li><strong>Passa l'Asso e il Re di picche</strong> se hai poche picche. Ognuno dei due può vincere la presa in cui cade la Donna.</li>
+          <li><strong>Tieni la Donna di picche</strong> se hai quattro o più picche più basse dietro cui nasconderla.</li>
+          <li><strong>Liberati di un seme.</strong> Passare le tue ultime due o tre carte di fiori o di quadri ti permette di scartare cuori prima.</li>
+          <li><strong>Leggi quello che ricevi.</strong> Le carte che ti passano sono segnalate: ti dicono di cosa voleva liberarsi quel giocatore.</li>
+        </ul>
+
         <h2>Consigli rapidi</h2>
         <ol>
-          <li><strong>Passa le picche alte</strong> a meno che tu non abbia tante picche basse per proteggerle.</li>
-          <li><strong>Liberati di un seme corto</strong> così potrai scaricare punti sulle prese degli altri.</li>
+          <li><strong>Conta i punti.</strong> Ogni mano ne contiene 26. Quando la Donna e quasi tutti i cuori sono usciti, fare prese è sicuro.</li>
+          <li><strong>Apri con picche basse per far cadere la Donna</strong> quando non ce l'hai tu.</li>
           <li><strong>Ferma chi vuole fare cappotto</strong> prendendo tu un cuori.</li>
         </ol>
+
+        <h2>Cuori, Hearts e Black Lady</h2>
+        <p>
+          Cuori è uno dei giochi di carte più amati al mondo: quattro giocatori, un mazzo francese da 52 carte e
+          nessuna coppia. In inglese si chiama Hearts, e anche Black Lady, per via della Donna di picche; molti ci hanno
+          giocato per la prima volta su Windows. Le regole sono quelle di sempre: si passano tre carte, apre il 2 di
+          fiori e i cuori vanno rotti prima di poter aprire a cuori.
+        </p>
+
+        <h2>I tuoi avversari</h2>
+        <p>
+          Scegli contro chi giocare con il pulsante Personaggi, tra otto giocatori come Robert, insegnante in pensione,
+          e Margaret, campionessa del circolo di bridge. Gioca a 100 punti per una partita completa o a 50 per una
+          veloce.
+        </p>
         <p>
           Vuoi giocare in coppia? Prova <Link href={p("/spades")}>Spades</Link>.
         </p>
@@ -1013,7 +1122,7 @@ export const it: Content = {
   "/mahjong": {
     title: "Mahjong gratis online (Mahjong Solitaire)",
     description:
-      "Gioca gratis al Mahjong Solitario (Mahjong Solitaire) online. Abbina le tessere libere uguali fino a svuotare il tavolo: ogni partita ha una soluzione.",
+      "Gioca gratis online al Mahjong Solitario, detto anche Shanghai: abbina le tessere libere uguali fino a svuotare il tavolo. Ogni partita ha una soluzione.",
     name: "Mahjong Solitario",
     faq: [
       {
@@ -1029,8 +1138,12 @@ export const it: Content = {
         a: "Annulla per provare un altro ordine, oppure premi Mescola per ridisporre le tessere rimaste in uno schema ancora risolvibile.",
       },
       {
-        q: "È lo stesso del Mahjong tradizionale?",
-        a: "No. Il Mahjong tradizionale è un gioco per quattro persone. Il Mahjong Solitario usa le stesse tessere in un rompicapo di coppie per un solo giocatore.",
+        q: "Quante tessere ha il Mahjong Solitario?",
+        a: "136: quattro copie di ciascuna delle 34 tessere diverse (27 dei semi, 4 venti e 3 draghi).",
+      },
+      {
+        q: "C'è un limite di tempo?",
+        a: "No. L'orologio registra solo quanto è durata la partita. Prenditi tutto il tempo che vuoi per ogni mossa.",
       },
     ],
     body: (
@@ -1057,11 +1170,46 @@ export const it: Content = {
           tessere in tutto.
         </p>
 
+
+        <p>Non ci sono tessere dei fiori né delle stagioni, quindi ogni tessera si abbina solo alla sua gemella esatta.</p>
+        <ul>
+          <li><strong>Cerchi</strong> (detti anche palle o monete): da uno a nove cerchi.</li>
+          <li><strong>Bambù</strong> (o canne): da una a nove canne. L'1 di bambù è disegnato come un uccello.</li>
+          <li><strong>Caratteri</strong>: i numeri cinesi da 一 a 九 sopra il segno rosso 萬.</li>
+          <li><strong>Venti</strong>: Est 東, Sud 南, Ovest 西 e Nord 北.</li>
+          <li><strong>Draghi</strong>: rosso 中, verde 發 e bianco, una tessera liscia con una cornice blu.</li>
+        </ul>
+        <p>
+          La <Link href={p("/guides/how-to-play-mahjong")}>guida al Mahjong Solitario</Link> spiega ogni tessera nel dettaglio.
+        </p>
+
+        <h2>Il tavolo: quattro strati, una Lanterna</h2>
+        <p>
+          Tutte le partite usano lo stesso schema, la Lanterna: quattro strati di tessere, più largo in basso, con una
+          piccola torre al centro. La forma resta la stessa, ma le tessere vengono disposte di nuovo a ogni partita,
+          quindi non ce n'è una uguale all'altra.
+        </p>
+        <p>
+          Due contatori sotto il tavolo ti guidano. <strong>Tessere</strong> indica quante ne restano da togliere.{" "}
+          <strong>Coppie</strong> indica quante coppie uguali sono libere in questo momento. Quando scende a una o due,
+          rallenta e scegli con attenzione.
+        </p>
+
+        <h2>Mahjong Solitario, Shanghai e Mahjong</h2>
+        <p>
+          Questo rompicapo ha diversi nomi: Mahjong Solitario, Shanghai, Mahjong delle coppie o semplicemente Mahjong.
+          Indicano tutti questo gioco di coppie per un solo giocatore. Il Mahjong tradizionale è un'altra cosa: un gioco
+          cinese per quattro persone in cui si pescano e si scartano tessere per comporre una mano vincente, un po' come
+          a ramino. Le tessere sono le stesse; i giochi no.
+        </p>
+
         <h2>Consigli rapidi</h2>
         <ol>
           <li><strong>Libera prima le pile alte.</strong> Le tessere sotto restano bloccate finché quelle sopra non spariscono.</li>
           <li><strong>Attacca le file lunghe da entrambe le estremità.</strong></li>
           <li><strong>Se ci sono tre tessere uguali libere, rifletti.</strong> Scegli la coppia che lascia la quarta alla tua portata.</li>
+          <li><strong>Preferisci le coppie che scoprono tessere.</strong> Se puoi scegliere, togli la coppia che libera qualcosa sotto.</li>
+          <li><strong>Niente fretta.</strong> Non c'è limite di tempo, e di solito vince la partita lenta e attenta.</li>
         </ol>
         <p>
           Ti piace abbinare? Prova il <Link href={p("/pyramid-solitaire")}>Solitario Piramide</Link>, dove le carte si

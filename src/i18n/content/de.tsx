@@ -368,8 +368,18 @@ export const de: Content = {
           <li><strong>Mach ohne Scheu rückgängig.</strong> Probier einen Zug aus und geh zurück, wenn er nicht aufgeht.</li>
         </ol>
 
+
+        <h2>Wann du vom Talon austeilst</h2>
+        <p>
+          Der Talon enthält fünf Runden zu je zehn Karten, eine pro Spalte, und der Zähler Runden zeigt, wie viele noch
+          übrig sind. Eine Runde kann eine Folge begraben, an der du gerade baust. Mach deshalb vorher alle sinnvollen
+          Züge: Deck verdeckte Karten auf, verbinde Folgen derselben Farbe und füll jede leere Spalte, denn solange eine
+          leer ist, kannst du nicht austeilen.
+        </p>
+
         <h2>Weitere Spider-Varianten</h2>
         <p>
+          Spider mit 2 Farben ist die Mitte der drei Varianten: ein klarer Schritt über 1 Farbe hinaus, ohne die ständigen Farbkonflikte von 4 Farben.
           Neu bei Spider? Fang mit <Link href={p("/spider-solitaire")}>1 Farbe</Link> an. Du willst die schwerste
           Version? Probier <Link href={p("/spider-solitaire-4-suits")}>Spider Solitär mit 4 Farben</Link>.
         </p>
@@ -385,7 +395,7 @@ export const de: Content = {
     faq: [
       {
         q: "Wie schwer ist Spider mit 4 Farben?",
-        a: "Es ist die schwerste übliche Spider-Variante. Fast immer hat die Karte, die vom Wert her passt, eine andere Farbe, die Folgen blockieren sich also. Erfahrene Spieler gewinnen einen guten Teil der Spiele, aber längst nicht alle.",
+        a: "Es ist die schwerste der drei Spider-Varianten: schwerer als 2 Farben und viel schwerer als 1 Farbe. Meistens hat die Karte, die vom Wert her passt, die falsche Farbe, deshalb blockieren die Folgen. Gute Spieler gewinnen einen ordentlichen Teil der Spiele, aber längst nicht alle.",
       },
       {
         q: "Kann man jedes Spiel Spider mit 4 Farben gewinnen?",
@@ -428,6 +438,15 @@ export const de: Content = {
           <li><strong>Gleiche Farbe zuerst.</strong> Passen zwei Karten, nimm immer die in derselben Farbe.</li>
           <li><strong>Teil nicht zu früh aus.</strong> Jede Runde begräbt deine Spalten unter zehn neuen Karten. Mach vorher alle sinnvollen Züge.</li>
           <li><strong>Denk mehrere Züge voraus und mach rückgängig.</strong> Mit unbegrenztem Rückgängig wird Spider mit 4 Farben vom Glücksspiel zum Rätsel.</li>
+        </ol>
+
+
+        <h2>Ein Plan für Spider mit 4 Farben</h2>
+        <ol>
+          <li><strong>Eröffnung:</strong> Deck so viele verdeckte Karten auf wie möglich und versuch, vor der ersten Runde eine Spalte zu leeren.</li>
+          <li><strong>Mittelspiel:</strong> Nutz leere Spalten, um gemischte Folgen aufzulösen und sie in einer Farbe neu zu bauen.</li>
+          <li><strong>Vor jeder Runde:</strong> Leg gemischte Folgen dorthin, wo sie am wenigsten stören, denn gleich landen zehn neue Karten darauf.</li>
+          <li><strong>Endspiel:</strong> Ist der Talon leer, schafft jede fertige Folge Platz. Schließ zuerst die Farben ab, die am weitesten sind.</li>
         </ol>
 
         <h2>Weitere Spider-Varianten</h2>
@@ -632,7 +651,7 @@ export const de: Content = {
     faq: [
       {
         q: "Ist jedes Spiel bei FreeCell 2 Zellen lösbar?",
-        a: "Nein. Viele Spiele gewinnst du mit sorgfältiger Planung, manche aber nicht, weil schlicht der Platz fehlt, um die benötigten Karten freizulegen.",
+        a: "Nein. Die meisten brauchen ab dem ersten Zug einen klaren Plan, und in manchen liegen die niedrigen Karten so tief, dass du sie mit zwei Zellen nicht erreichst, egal was du tust.",
       },
       {
         q: "Wie eröffne ich am besten mit 2 Zellen?",
@@ -811,6 +830,10 @@ export const de: Content = {
         q: "Ist Pyramide Solitär schwer?",
         a: "Es gehört zu den härteren Patiencen, vor allem mit nur einem Durchgang. Mit unbegrenzt vielen Durchgängen lassen sich deutlich mehr Spiele gewinnen.",
       },
+      {
+        q: "Kann man jedes Spiel Pyramide Solitär gewinnen?",
+        a: "Nein. In manchen Spielen liegt eine Karte am Ende genau auf den Karten, die sie braucht, egal wie du spielst. Rückgängig und mehr Durchgänge helfen dir, öfter zu gewinnen, aber nicht immer.",
+      },
     ],
     body: (
       <>
@@ -849,7 +872,24 @@ export const de: Content = {
           <li><strong>Wähl Paare, die neue Karten freilegen.</strong> Ein Paar aus der Pyramide ist mehr wert als eines von der Ablage.</li>
           <li><strong>Arbeite an beiden Seiten.</strong> Jede Karte wird von zwei Karten darunter festgehalten.</li>
           <li><strong>Merk dir den Talon.</strong> Er kommt in jedem Durchgang in derselben Reihenfolge.</li>
+          <li><strong>Heb dir eine Ablagekarte auf, wenn es geht.</strong> Wird ihre Partnerkarte in der Pyramide bald frei, warte darauf.</li>
         </ol>
+
+
+        <h2>1 Durchgang, 3 Durchgänge oder unbegrenzt</h2>
+        <ul>
+          <li><strong>1 Durchgang:</strong> Du gehst den Talon nur einmal durch. Die strengste Regel und am schwersten zu gewinnen.</li>
+          <li><strong>3 Durchgänge:</strong> Die Ablage wird zweimal umgedreht, für drei Durchgänge durch den Talon. Die übliche Regel.</li>
+          <li><strong>Unbegrenzt:</strong> Dreh die Ablage so oft um, wie du willst. Das entspannteste Spiel und am besten zum Lernen.</li>
+        </ul>
+
+        <h2>Warum manche Spiele nicht lösbar sind</h2>
+        <p>
+          Pyramide ist ein Spiel versteckter Blockaden. Eine Karte sitzt endgültig fest, wenn die Karten, mit denen sie
+          ein Paar bilden kann, unter ihr liegen: etwa eine 6 auf zwei 7en, wenn die anderen beiden 7en schon weg sind.
+          Kein Durchgang durch den Talon kann sie befreien. Deshalb ist die Reihenfolge der Paare so wichtig: Bevor du
+          ein Paar entfernst, schau, welche Karten es freilegt und ob deren Partner noch im Spiel sind.
+        </p>
 
         <h2>Paare mit der Summe 13</h2>
         <table className="compare">
@@ -903,6 +943,14 @@ export const de: Content = {
         q: "Kann ich gegen andere Menschen spielen?",
         a: "Noch nicht. Du spielst mit einem Computer-Partner gegen zwei Computer-Gegner.",
       },
+      {
+        q: "Wie viele Punkte braucht man, um Spades zu gewinnen?",
+        a: "500 ist das Standardspiel, 250 die kürzere Variante. Überschreiten beide Teams das Ziel in derselben Runde, gewinnt der höhere Punktestand; bei Gleichstand wird weitergespielt.",
+      },
+      {
+        q: "Kann ich Blind Nil ansagen?",
+        a: "Nein. Blind Nil (Nil ansagen, bevor man die eigenen Karten ansieht) ist eine Hausregel mancher Runden. Hier gibt es nur das normale Nil.",
+      },
     ],
     body: (
       <>
@@ -916,6 +964,13 @@ export const de: Content = {
         <h2>So spielst du Spades</h2>
         <h3>Ziel</h3>
         <p>Erreiche mit deinem Team als Erstes 500 Punkte (oder 250 bei einem kurzen Spiel), indem ihr eure Ansagen erfüllt.</p>
+
+        <h3>Karten und Trumpf</h3>
+        <p>
+          Ein normales Blatt mit 52 Karten, 13 für jeden. Das Ass ist die höchste Karte, die 2 die niedrigste. Pik ist
+          immer Trumpf: Jedes Pik schlägt jede Karte einer anderen Farbe.
+        </p>
+
         <h3>Die Ansage</h3>
         <ul>
           <li>Jeder bekommt 13 Karten und sagt an, wie viele Stiche er erwartet, von 0 bis 13.</li>
@@ -935,11 +990,33 @@ export const de: Content = {
           <li>Alle 10 Überstiche: −100.</li>
         </ul>
 
+
+        <h2>Beispiele für die Wertung</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>Dein Team</th><th>Punkte</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sagt 5 an (3 + 2) und macht 7 Stiche</td><td>+52 und 2 Überstiche</td></tr>
+            <tr><td>Sagt 6 an und macht 5 Stiche</td><td>−60</td></tr>
+            <tr><td>Du sagst Nil an und machst keinen Stich; dein Partner sagt 4 an und macht 4</td><td>+140</td></tr>
+            <tr><td>Du sagst Nil an, machst aber 2; dein Partner sagt 4 an und macht 4</td><td>−58 und 2 Überstiche</td></tr>
+          </tbody>
+        </table>
+        <p>Stiche eines Nil-Spielers zählen nie für die Ansage seines Partners. Sie werden nur zu Überstichen.</p>
+
+        <h2>So läuft eine Runde</h2>
+        <p>
+          Der Geber wechselt jede Runde einen Platz nach links. Der Spieler links vom Geber sagt zuerst an, dann die
+          anderen der Reihe nach, und derselbe Spieler spielt zum ersten Stich aus.
+        </p>
+
         <h2>Kurze Tipps</h2>
         <ol>
           <li><strong>Zähl deine sicheren Stiche.</strong> Asse, gut geschützte Könige und hohe Pik.</li>
           <li><strong>Hilf deinem Partner.</strong> Sagt er hoch an, nimm ihm keine Stiche weg; sagt er 0 an, deck ihn.</li>
           <li><strong>Duck dich, sobald du deine Ansage hast.</strong> Zusätzliche Stiche werden zu Überstichen.</li>
+          <li><strong>Behalte die Überstiche im Blick.</strong> Bei 7 oder 8 sag lieber einen Stich mehr an, statt die Strafe zu riskieren.</li>
         </ol>
         <p>
           Lieber jeder gegen jeden? Spiel <Link href={p("/hearts")}>Hearts</Link>.
@@ -974,6 +1051,14 @@ export const de: Content = {
         q: "Wann darf ich Herz ausspielen?",
         a: "Wenn schon eine Herzkarte auf eine andere Farbe gespielt wurde, oder wenn du nur noch Herz hast.",
       },
+      {
+        q: "Wie viele Spieler hat Hearts?",
+        a: "Vier, jeder spielt für sich. Hier spielst du gegen drei Computer-Spieler und suchst dir aus, wer sie sind.",
+      },
+      {
+        q: "Ist Hearts dasselbe wie Schwarze Lady?",
+        a: "Ja. Schwarze Lady (englisch Black Lady) ist ein anderer Name für Hearts, nach der Pik-Dame. Black Maria ist eine britische Verwandte mit zusätzlichen Strafkarten.",
+      },
     ],
     body: (
       <>
@@ -1006,12 +1091,36 @@ export const de: Content = {
           <li>Holst du dir alle Punkte (alle 26), bekommen stattdessen alle anderen je 26.</li>
         </ul>
 
+        <h2>Strategie beim Weitergeben</h2>
+        <p>Die drei Karten, die du weitergibst, prägen die ganze Runde. Gib sie also mit Plan weiter.</p>
+        <ul>
+          <li><strong>Gib Pik-Ass und Pik-König weiter,</strong> wenn du wenig Pik hast. Jede der beiden kann den Stich gewinnen, auf den die Pik-Dame fällt.</li>
+          <li><strong>Behalte die Pik-Dame,</strong> wenn du vier oder mehr niedrigere Pik hast, hinter denen du sie verstecken kannst.</li>
+          <li><strong>Spiel eine Farbe blank.</strong> Gibst du deine letzten zwei oder drei Kreuz oder Karo weiter, kannst du früher Herz abwerfen.</li>
+          <li><strong>Lies, was du bekommst.</strong> Die Karten, die dir weitergegeben werden, sind markiert: Sie verraten, was der Spieler loswerden wollte.</li>
+        </ul>
+
         <h2>Kurze Tipps</h2>
         <ol>
-          <li><strong>Gib hohe Pik weiter,</strong> außer du hast viele niedrige Pik, die sie schützen.</li>
-          <li><strong>Spiel eine kurze Farbe blank,</strong> damit du in fremden Stichen Punkte abwerfen kannst.</li>
-          <li><strong>Stopp jeden, der alle Punkte holen will,</strong> indem du selbst eine Herzkarte nimmst.</li>
+          <li><strong>Zähl die Punkte mit.</strong> In jeder Runde gibt es 26. Sind die Pik-Dame und die meisten Herzkarten weg, kannst du gefahrlos Stiche machen.</li>
+          <li><strong>Spiel niedrige Pik aus, um die Pik-Dame herauszulocken,</strong> wenn du sie nicht selbst hast.</li>
+          <li><strong>Verhindere, dass jemand alle Punkte holt,</strong> indem du selbst eine Herzkarte nimmst.</li>
         </ol>
+
+        <h2>Hearts, Schwarze Lady und der Windows-Klassiker</h2>
+        <p>
+          Hearts ist eines der beliebtesten Kartenspiele der Welt: vier Spieler, ein normales Blatt mit 52 Karten und
+          keine Partner. Im Deutschen heißt es auch Schwarze Lady, nach der Pik-Dame, und viele haben es zuerst unter
+          Windows gespielt. Es gelten die bekannten Regeln: drei Karten weitergeben, die Kreuz-2 spielt aus, und Herz
+          muss gebrochen sein, bevor es ausgespielt werden darf.
+        </p>
+
+        <h2>Deine Gegner</h2>
+        <p>
+          Mit der Taste Mitspieler wählst du, gegen wen du spielst: aus acht Figuren wie Robert, Lehrer im Ruhestand,
+          und Margaret, der Bridge-Club-Meisterin. Spiel bis 100 Punkte für eine ganze Partie oder bis 50 für eine
+          kurze.
+        </p>
         <p>
           Lieber mit Partner spielen? Probier <Link href={p("/spades")}>Spades</Link>.
         </p>
@@ -1022,7 +1131,7 @@ export const de: Content = {
   "/mahjong": {
     title: "Mahjong kostenlos spielen – Mahjong Solitär",
     description:
-      "Spiel Mahjong Solitär (Mahjong Solitaire) kostenlos online. Finde Paare gleicher freier Steine, bis das Brett leer ist; jedes Spiel ist lösbar.",
+      "Spiel Mahjong Solitär, auch Shanghai genannt, kostenlos online. Finde Paare gleicher freier Steine, bis das Brett leer ist; jedes Spiel ist lösbar.",
     name: "Mahjong Solitär",
     faq: [
       {
@@ -1038,8 +1147,12 @@ export const de: Content = {
         a: "Mach etwas rückgängig, um eine andere Reihenfolge zu probieren, oder tipp auf Mischen, um die übrigen Steine neu anzuordnen, sodass das Spiel noch lösbar ist.",
       },
       {
-        q: "Ist das dasselbe wie traditionelles Mahjong?",
-        a: "Nein. Traditionelles Mahjong ist ein Spiel für vier Personen. Mahjong Solitär nutzt dieselben Steine für ein Paar-Rätsel für eine Person.",
+        q: "Wie viele Steine hat Mahjong Solitär?",
+        a: "136: je vier Exemplare von 34 verschiedenen Steinen (27 Zahlensteine, 4 Winde und 3 Drachen).",
+      },
+      {
+        q: "Gibt es ein Zeitlimit?",
+        a: "Nein. Die Uhr zeigt nur, wie lange ein Spiel gedauert hat. Lass dir bei jedem Zug so viel Zeit, wie du willst.",
       },
     ],
     body: (
@@ -1066,11 +1179,46 @@ export const de: Content = {
           Stück: insgesamt 136 Steine.
         </p>
 
+
+        <p>Blumen- und Jahreszeitensteine gibt es hier nicht, deshalb passt jeder Stein nur zu seinem genauen Zwilling.</p>
+        <ul>
+          <li><strong>Kreise</strong> (auch Punkte oder Münzen genannt): ein bis neun Kreise.</li>
+          <li><strong>Bambus</strong> (oder Stäbe): ein bis neun Stäbe. Die Bambus-1 ist als Vogel gezeichnet.</li>
+          <li><strong>Zeichen</strong>: die chinesischen Zahlen 一 bis 九 über dem roten Zeichen 萬.</li>
+          <li><strong>Winde</strong>: Ost 東, Süd 南, West 西 und Nord 北.</li>
+          <li><strong>Drachen</strong>: Rot 中, Grün 發 und Weiß, ein schlichter Stein mit blauem Rahmen.</li>
+        </ul>
+        <p>
+          Die <Link href={p("/guides/how-to-play-mahjong")}>Anleitung zu Mahjong Solitär</Link> erklärt jeden Stein im Detail.
+        </p>
+
+        <h2>Das Brett: vier Schichten, eine Laterne</h2>
+        <p>
+          Jedes Spiel nutzt dieselbe Aufstellung, die Laterne: vier Schichten aus Steinen, unten am breitesten, mit einem
+          kleinen Turm in der Mitte. Die Form bleibt gleich, aber die Steine werden jedes Mal neu verteilt, deshalb
+          spielt sich kein Spiel wie das andere.
+        </p>
+        <p>
+          Zwei Zähler unter dem Brett helfen dir. <strong>Steine</strong> zeigt, wie viele noch abzuräumen sind.{" "}
+          <strong>Paare</strong> zeigt, wie viele passende Paare gerade frei sind. Fällt der Wert auf eins oder zwei,
+          lass dir Zeit und wähl sorgfältig.
+        </p>
+
+        <h2>Mahjong Solitär, Shanghai und Mahjong</h2>
+        <p>
+          Das Legespiel hat viele Namen: Mahjong Solitär, Shanghai, Mahjong-Paare oder einfach Mahjong. Gemeint ist immer
+          dieses Spiel für eine Person, bei dem Paare abgeräumt werden. Das traditionelle Mahjong ist etwas anderes: ein
+          chinesisches Spiel für vier Personen, bei dem man Steine zieht und ablegt, um eine Gewinnhand zu bilden,
+          ähnlich wie bei Rommé. Die Steine sind dieselben, die Spiele nicht.
+        </p>
+
         <h2>Kurze Tipps</h2>
         <ol>
           <li><strong>Befrei zuerst die hohen Stapel.</strong> Die Steine darunter sind blockiert, bis die oberen weg sind.</li>
           <li><strong>Arbeite lange Reihen von beiden Enden ab.</strong></li>
           <li><strong>Sind drei gleiche Steine frei, überleg kurz.</strong> Wähl das Paar, das den vierten erreichbar lässt.</li>
+          <li><strong>Nimm Paare, die Steine freilegen.</strong> Hast du die Wahl, räum das Paar ab, unter dem etwas frei wird.</li>
+          <li><strong>Keine Eile.</strong> Es gibt kein Zeitlimit, und das ruhige, sorgfältige Spiel gewinnt meistens.</li>
         </ol>
         <p>
           Du magst Paare bilden? Probier <Link href={p("/pyramid-solitaire")}>Pyramide Solitär</Link>, bei dem Karten

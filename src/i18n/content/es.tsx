@@ -364,8 +364,18 @@ export const es: Content = {
           <li><strong>Deshaz sin miedo.</strong> Explora una jugada y vuelve atrás si no sale bien.</li>
         </ol>
 
+
+        <h2>Cuándo repartir del mazo</h2>
+        <p>
+          El mazo guarda cinco repartos de diez cartas, una en cada columna, y el contador Repartos indica cuántos
+          quedan. Un reparto puede enterrar una escalera que estabas formando, así que haz antes todas las jugadas
+          útiles: destapa cartas ocultas, une escaleras del mismo palo y llena cualquier columna vacía, porque no se
+          puede repartir mientras haya una.
+        </p>
+
         <h2>Otros Spider</h2>
         <p>
+          El de 2 palos es el término medio de los tres Spider: un salto claro desde el de 1 palo, sin los choques de palos constantes del de 4.
           ¿Nuevo en el Spider? Empieza con <Link href={p("/spider-solitaire")}>1 palo</Link>. ¿Quieres la versión más
           difícil? Prueba el <Link href={p("/spider-solitaire-4-suits")}>Solitario Spider de 4 palos</Link>.
         </p>
@@ -381,7 +391,7 @@ export const es: Content = {
     faq: [
       {
         q: "¿Qué dificultad tiene el Spider de 4 palos?",
-        a: "Es la versión habitual más difícil del Spider. Casi siempre, la carta que encaja por número es de otro palo, así que las escaleras se bloquean. Los jugadores expertos ganan una buena parte de las partidas, pero ni mucho menos todas.",
+        a: "Es el más difícil de los tres Spider: más que el de 2 palos y mucho más que el de 1. Casi siempre, la carta que encaja por número es de otro palo, así que las escaleras se bloquean. Los jugadores expertos ganan una buena parte de las partidas, pero ni mucho menos todas.",
       },
       {
         q: "¿Se pueden ganar todas las partidas de Spider de 4 palos?",
@@ -423,6 +433,15 @@ export const es: Content = {
           <li><strong>Prioriza el mismo palo.</strong> Si dos cartas encajan, elige siempre la del mismo palo.</li>
           <li><strong>No repartas demasiado pronto.</strong> Cada reparto entierra tus columnas bajo diez cartas nuevas. Haz antes todas las jugadas útiles.</li>
           <li><strong>Piensa varias jugadas por delante y deshaz.</strong> Con deshacer ilimitado, el Spider de 4 palos deja de ser cuestión de suerte y se convierte en un rompecabezas.</li>
+        </ol>
+
+
+        <h2>Un plan para ganar al Spider de 4 palos</h2>
+        <ol>
+          <li><strong>Apertura:</strong> destapa todas las cartas ocultas que puedas y busca una columna vacía antes del primer reparto.</li>
+          <li><strong>Medio juego:</strong> usa las columnas vacías para deshacer escaleras mezcladas y rehacerlas por palo.</li>
+          <li><strong>Antes de cada reparto:</strong> deja las escaleras mezcladas donde menos estorben, porque van a caer diez cartas nuevas encima.</li>
+          <li><strong>Final:</strong> cuando se acaba el mazo, cada escalera que completas libera espacio. Termina primero los palos que estén más cerca de completarse.</li>
         </ol>
 
         <h2>Otros Spider</h2>
@@ -620,14 +639,14 @@ export const es: Content = {
   },
 
   "/freecell-2-cells": {
-    title: "Carta Blanca 2 celdas (FreeCell 2 Cells)",
+    title: "Carta Blanca 2 celdas (FreeCell 2 Cells) gratis",
     description:
       "FreeCell 2 Cells gratis online: Carta Blanca con solo 2 celdas libres, la mitad que el clásico. Una prueba real de planificación, con pistas y sin registro.",
     name: "Carta Blanca 2 celdas (FreeCell)",
     faq: [
       {
         q: "¿Todas las partidas de FreeCell con 2 celdas tienen solución?",
-        a: "No. Con buena planificación se ganan muchas, pero en algunas sencillamente no hay hueco suficiente para liberar las cartas que necesitas.",
+        a: "No. La mayoría exige un plan claro desde la primera jugada, y en algunas las cartas bajas están tan enterradas que no se pueden alcanzar con dos celdas, hagas lo que hagas.",
       },
       {
         q: "¿Cuál es la mejor apertura con 2 celdas?",
@@ -806,6 +825,10 @@ export const es: Content = {
         q: "¿Es difícil el Solitario Pirámide?",
         a: "Es uno de los solitarios más duros, sobre todo con una sola vuelta. Con vueltas ilimitadas se pueden ganar muchas más partidas.",
       },
+      {
+        q: "¿Se pueden ganar todas las partidas del Solitario Pirámide?",
+        a: "No. En algunas partidas una carta acaba encima de las mismas cartas que necesita, juegues como juegues. Deshacer y más vueltas te ayudan a ganar más a menudo, pero no siempre.",
+      },
     ],
     body: (
       <>
@@ -843,7 +866,24 @@ export const es: Content = {
           <li><strong>Elige parejas que liberen cartas nuevas.</strong> Una pareja de la pirámide vale más que una del descarte.</li>
           <li><strong>Trabaja los dos lados.</strong> Cada carta está sujeta por dos de debajo.</li>
           <li><strong>Recuerda el mazo.</strong> Sale en el mismo orden en cada vuelta.</li>
+          <li><strong>Guarda una carta del descarte si puedes.</strong> Si la carta de la pirámide con la que empareja va a quedar libre pronto, espérala.</li>
         </ol>
+
+
+        <h2>1 vuelta, 3 vueltas o ilimitadas</h2>
+        <ul>
+          <li><strong>1 vuelta:</strong> recorres el mazo una sola vez. La regla más estricta y la más difícil de ganar.</li>
+          <li><strong>3 vueltas:</strong> el descarte se da la vuelta dos veces, para recorrer el mazo tres veces. La regla habitual.</li>
+          <li><strong>Ilimitadas:</strong> da la vuelta al descarte tantas veces como quieras. La partida más relajada, y la mejor para aprender.</li>
+        </ul>
+
+        <h2>Por qué algunas partidas no se pueden ganar</h2>
+        <p>
+          La Pirámide es un juego de bloqueos ocultos. Una carta queda atascada para siempre cuando las cartas con las
+          que empareja están debajo de ella: por ejemplo, un 6 encima de dos 7 cuando los otros dos 7 ya se han ido.
+          Ninguna vuelta al mazo puede liberarlo. Por eso importa tanto el orden en que quitas las parejas: antes de
+          retirar una, mira qué cartas destapa y si sus parejas siguen en juego.
+        </p>
 
         <h2>Parejas que suman 13</h2>
         <table className="compare">
@@ -897,6 +937,14 @@ export const es: Content = {
         q: "¿Puedo jugar contra otras personas?",
         a: "Todavía no. Juegas con un compañero del ordenador contra dos rivales del ordenador.",
       },
+      {
+        q: "¿Cuántos puntos hacen falta para ganar al Spades?",
+        a: "500 es la partida estándar; elige 250 para una más corta. Si los dos equipos pasan del objetivo en la misma mano, gana la puntuación más alta, y si hay empate se sigue jugando.",
+      },
+      {
+        q: "¿Se puede apostar Blind Nil?",
+        a: "No. El Blind Nil (apostar Nil antes de mirar tus cartas) es una regla de casa en algunas mesas. Aquí solo se juega el Nil normal.",
+      },
     ],
     body: (
       <>
@@ -910,6 +958,13 @@ export const es: Content = {
         <h2>Cómo jugar al Spades</h2>
         <h3>Objetivo</h3>
         <p>Ser el primer equipo en llegar a 500 puntos (o 250 en una partida rápida) cumpliendo vuestras apuestas.</p>
+
+        <h3>Cartas y triunfo</h3>
+        <p>
+          Una baraja francesa de 52 cartas, 13 para cada jugador. El As es la carta más alta y el 2 la más baja. Las
+          picas siempre son triunfo: cualquier pica gana a cualquier carta de otro palo.
+        </p>
+
         <h3>La apuesta</h3>
         <ul>
           <li>Cada jugador recibe 13 cartas y apuesta cuántas bazas cree que ganará, de 0 a 13.</li>
@@ -929,11 +984,33 @@ export const es: Content = {
           <li>Cada 10 bazas de más: −100.</li>
         </ul>
 
+
+        <h2>Ejemplos de puntuación</h2>
+        <table className="compare">
+          <thead>
+            <tr><th>Tu equipo</th><th>Puntos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Apuesta 5 (3 + 2) y gana 7 bazas</td><td>+52, y 2 bazas de más</td></tr>
+            <tr><td>Apuesta 6 y gana 5 bazas</td><td>−60</td></tr>
+            <tr><td>Apuestas Nil y no ganas ninguna; tu compañero apuesta 4 y gana 4</td><td>+140</td></tr>
+            <tr><td>Apuestas Nil pero ganas 2; tu compañero apuesta 4 y gana 4</td><td>−58, y 2 bazas de más</td></tr>
+          </tbody>
+        </table>
+        <p>Las bazas de quien apuesta Nil nunca cuentan para la apuesta de su compañero: solo suman bazas de más.</p>
+
+        <h2>Cómo transcurre una mano</h2>
+        <p>
+          El reparto pasa un puesto a la izquierda en cada mano. Apuesta primero el jugador a la izquierda de quien
+          reparte, luego los demás por turno, y ese mismo jugador sale en la primera baza.
+        </p>
+
         <h2>Consejos rápidos</h2>
         <ol>
           <li><strong>Cuenta tus bazas seguras.</strong> Ases, Reyes bien protegidos y picas altas.</li>
           <li><strong>Ayuda a tu compañero.</strong> Si apuesta alto, no le robes las bazas; si apuesta 0, cúbrelo.</li>
           <li><strong>Escóndete cuando ya hayas cumplido.</strong> Las bazas extra se convierten en bazas de más.</li>
+          <li><strong>Vigila las bazas de más.</strong> Con 7 u 8 acumuladas, apuesta una baza más antes que arriesgarte a la penalización.</li>
         </ol>
         <p>
           ¿Prefieres que cada uno juegue por su cuenta? Juega a <Link href={p("/hearts")}>Corazones</Link>.
@@ -968,6 +1045,14 @@ export const es: Content = {
         q: "¿Cuándo se puede salir con corazones?",
         a: "Cuando ya se ha jugado un corazón sobre otro palo, o cuando solo te quedan corazones.",
       },
+      {
+        q: "¿Cuántos jugadores tiene Corazones?",
+        a: "Cuatro, cada uno por su cuenta. Aquí juegas contra tres jugadores del ordenador y eliges quiénes son.",
+      },
+      {
+        q: "¿Corazones es lo mismo que Black Lady?",
+        a: "Sí. Black Lady es otro nombre en inglés de Corazones (Hearts), por la Reina de picas. Black Maria es una variante británica con más cartas de penalización.",
+      },
     ],
     body: (
       <>
@@ -999,12 +1084,35 @@ export const es: Content = {
           <li>Si te lo llevas todo (los 26 puntos), los demás suman 26 cada uno en tu lugar.</li>
         </ul>
 
+        <h2>Estrategia para el pase</h2>
+        <p>Las tres cartas que pasas marcan toda la mano, así que pásalas con un plan.</p>
+        <ul>
+          <li><strong>Pasa el As y el Rey de picas</strong> si tienes pocas picas. Cualquiera de los dos puede ganar la baza en la que caiga la Reina.</li>
+          <li><strong>Quédate la Reina de picas</strong> si tienes cuatro o más picas más bajas para esconderla detrás.</li>
+          <li><strong>Vacía un palo.</strong> Pasar tus últimos dos o tres tréboles o diamantes te permite soltar corazones antes.</li>
+          <li><strong>Lee lo que recibes.</strong> Las cartas que te pasan quedan marcadas: te dicen de qué quería librarse ese jugador.</li>
+        </ul>
+
         <h2>Consejos rápidos</h2>
         <ol>
-          <li><strong>Pasa las picas altas</strong> salvo que tengas muchas picas bajas para protegerlas.</li>
-          <li><strong>Quédate sin un palo corto</strong> para poder soltar puntos en las bazas de los demás.</li>
+          <li><strong>Cuenta los puntos.</strong> Cada mano reparte 26. Cuando ya han salido la Reina y casi todos los corazones, ganar bazas es seguro.</li>
+          <li><strong>Sal con picas bajas para hacer caer la Reina</strong> cuando no la tienes tú.</li>
           <li><strong>Frena a quien quiera llevárselo todo</strong> ganando tú un corazón.</li>
         </ol>
+
+        <h2>Corazones, Hearts y Black Lady</h2>
+        <p>
+          Corazones es uno de los juegos de cartas más queridos del mundo: cuatro jugadores, una baraja francesa de 52
+          cartas y nadie juega en pareja. En inglés se llama Hearts, y también Black Lady, por la Reina de picas; mucha
+          gente lo jugó por primera vez en Windows. Las reglas son las de siempre: se pasan tres cartas, sale el 2 de
+          tréboles y los corazones tienen que romperse antes de poder salir con ellos.
+        </p>
+
+        <h2>Tus rivales</h2>
+        <p>
+          Elige contra quién juegas con el botón Personajes, entre ocho jugadores como Robert, profesor jubilado, y
+          Margaret, campeona del club de bridge. Juega a 100 puntos para una partida completa o a 50 para una rápida.
+        </p>
         <p>
           ¿Quieres jugar con compañero? Prueba el <Link href={p("/spades")}>Spades</Link>.
         </p>
@@ -1015,7 +1123,7 @@ export const es: Content = {
   "/mahjong": {
     title: "Mahjong Solitario (Mahjong Solitaire) gratis",
     description:
-      "Juega gratis al Mahjong Solitario (Mahjong Solitaire) online. Empareja fichas libres iguales hasta vaciar el tablero; todas las partidas tienen solución.",
+      "Juega gratis al Mahjong Solitario (Mahjong Solitaire), también llamado Shanghai: empareja fichas libres iguales hasta vaciar el tablero. Todas tienen solución.",
     name: "Mahjong Solitario",
     faq: [
       {
@@ -1031,8 +1139,12 @@ export const es: Content = {
         a: "Deshaz para probar otro orden, o pulsa Mezclar para recolocar las fichas restantes en una disposición que todavía se pueda resolver.",
       },
       {
-        q: "¿Es lo mismo que el Mahjong tradicional?",
-        a: "No. El Mahjong tradicional es un juego para cuatro personas. El Mahjong Solitario usa las mismas fichas en un rompecabezas de parejas para un solo jugador.",
+        q: "¿Cuántas fichas tiene el Mahjong Solitario?",
+        a: "136: cuatro copias de cada una de 34 fichas distintas (27 de los palos, 4 vientos y 3 dragones).",
+      },
+      {
+        q: "¿Hay límite de tiempo?",
+        a: "No. El reloj solo registra cuánto ha durado la partida. Tómate el tiempo que quieras en cada jugada.",
       },
     ],
     body: (
@@ -1059,11 +1171,46 @@ export const es: Content = {
           cada una: 136 fichas en total.
         </p>
 
+
+        <p>No hay fichas de flores ni de estaciones, así que cada ficha solo empareja con su gemela exacta.</p>
+        <ul>
+          <li><strong>Círculos</strong> (también llamados puntos o monedas): de uno a nueve círculos.</li>
+          <li><strong>Bambú</strong> (o cañas): de una a nueve cañas. El 1 de bambú se dibuja como un pájaro.</li>
+          <li><strong>Caracteres</strong>: los números chinos 一 a 九 sobre el signo rojo 萬.</li>
+          <li><strong>Vientos</strong>: Este 東, Sur 南, Oeste 西 y Norte 北.</li>
+          <li><strong>Dragones</strong>: rojo 中, verde 發 y blanco, una ficha lisa con un marco azul.</li>
+        </ul>
+        <p>
+          La <Link href={p("/guides/how-to-play-mahjong")}>guía del Mahjong Solitario</Link> explica cada ficha en detalle.
+        </p>
+
+        <h2>El tablero: cuatro capas, una Linterna</h2>
+        <p>
+          Todas las partidas usan la misma disposición, la Linterna: cuatro capas de fichas, más ancha abajo y con una
+          pequeña torre en el centro. La forma no cambia, pero las fichas se colocan de nuevo en cada partida, así que
+          no hay dos iguales.
+        </p>
+        <p>
+          Dos contadores bajo el tablero te orientan. <strong>Fichas</strong> indica cuántas quedan por retirar.{" "}
+          <strong>Parejas</strong> indica cuántas parejas iguales están libres ahora mismo. Cuando baja a una o dos, ve
+          despacio y elige con cuidado.
+        </p>
+
+        <h2>Mahjong Solitario, Shanghai y Mahjong</h2>
+        <p>
+          Este rompecabezas tiene varios nombres: Mahjong Solitario, Shanghai, Mahjong de parejas o simplemente Mahjong.
+          Todos se refieren a este juego de parejas para un solo jugador. El Mahjong tradicional es otra cosa: un juego
+          chino para cuatro personas en el que se roban y descartan fichas para formar una mano ganadora, algo parecido
+          al rummy. Las fichas son las mismas; los juegos, no.
+        </p>
+
         <h2>Consejos rápidos</h2>
         <ol>
           <li><strong>Libera primero las pilas altas.</strong> Las fichas de debajo están bloqueadas hasta que desaparecen.</li>
           <li><strong>Ataca las filas largas por los dos extremos.</strong></li>
           <li><strong>Si hay tres fichas iguales libres, piénsalo.</strong> Elige la pareja que deje la cuarta a tu alcance.</li>
+          <li><strong>Elige parejas que destapen fichas.</strong> Si puedes elegir, quita la pareja que libera algo debajo.</li>
+          <li><strong>Sin prisas.</strong> No hay límite de tiempo, y la partida lenta y cuidadosa suele ser la que gana.</li>
         </ol>
         <p>
           ¿Te gusta emparejar? Prueba el <Link href={p("/pyramid-solitaire")}>Solitario Pirámide</Link>, donde las
