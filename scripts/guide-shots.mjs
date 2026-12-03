@@ -1,18 +1,19 @@
 // Labelled pictures of each game's table for the how-to-play guides, taken from the real game.
 //
 //   npm run dev                      (or serve a build)
-//   node scripts/guide-shots.mjs [http://localhost:3000]
+//   node scripts/guide-shots.mjs [http://localhost:3000] [name ...]   (names: only those pictures)
 //
 // For each shot: open the game on a fixed deal (so the picture never changes by chance), let the
 // deal settle, run any setup clicks, outline the named areas with labels, crop to the table and
 // save public/guides/<name>.webp. The page's own data-pile attributes say where each area is.
 import { chromium } from "playwright";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const BASE = process.argv[2] || "http://localhost:3000";
 /** Sizes of the saved pictures, read by the site for <img width height> (src/lib/guide-images.json). */
 const SIZES = new URL("../src/lib/guide-images.json", import.meta.url);
-const sizes = {};
+const sizes = JSON.parse(readFileSync(SIZES, "utf8"));
+const ONLY = process.argv.slice(3);
 const OUT = new URL("../public/guides/", import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
@@ -71,6 +72,16 @@ const SHOTS = [
       { label: "Waste", select: ['[data-pile="waste"]'] },
       { label: "Pyramid", select: ['[data-pile="p0"]'], box: false },
       { label: "Discards", select: ['[data-pile="discard"]'] },
+    ],
+  },
+  {
+    name: "tripeaks-layout",
+    path: "/tripeaks-solitaire?deal=7",
+    areas: [
+      { label: "Peaks: 18 cards face down", select: ['[data-pile="t1"]'], box: false },
+      { label: "Bottom row: 10 face up", select: Array.from({ length: 10 }, (_, i) => `[data-pile="t${18 + i}"]`) },
+      { label: "Stock", select: ['[data-pile="stock"]'] },
+      { label: "Waste", select: ['[data-pile="waste"]'] },
     ],
   },
 ];
@@ -139,7 +150,7 @@ const browser = await chromium.launch();
 // Wide enough that the ad column shows, so the table has its desktop size. 1× gives ~1100px
 // pictures, sharp in the 780px article column even on 1.4× screens, at a fraction of the bytes.
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
-for (const shot of SHOTS) {
+for (const shot of SHOTS.filter((s) => !ONLY.length || ONLY.includes(s.name))) {
   const page = await context.newPage();
   await page.goto(BASE + shot.path);
   await page.waitForSelector(".game-felt [data-card]", { timeout: 90000 });

@@ -26,20 +26,28 @@ import { pl } from "./pl";
 import { nl } from "./nl";
 import { cs } from "./cs";
 import { no } from "./no";
+import { esTriPeaks } from "./tripeaks/es";
+import { ptTriPeaks } from "./tripeaks/pt";
+import { deTriPeaks } from "./tripeaks/de";
+import { frTriPeaks } from "./tripeaks/fr";
+import { itTriPeaks } from "./tripeaks/it";
+import { jaTriPeaks } from "./tripeaks/ja";
+import { koTriPeaks } from "./tripeaks/ko";
+import { zhTriPeaks } from "./tripeaks/zh";
 
 /**
  * Every translated page, by language. A language's pages go in i18n/content/<code>.tsx and are
  * added here; the language goes live when it's also added to LIVE in i18n/locales.ts.
  */
 export const CONTENT: Record<Translation, Content> = {
-  es: { ...es, ...esGuides },
-  pt: { ...pt, ...ptGuides },
-  de: { ...de, ...deGuides },
-  fr: { ...fr, ...frGuides },
-  it: { ...it, ...itGuides },
-  ja: { ...ja, ...jaGuides },
-  ko: { ...ko, ...koGuides },
-  zh: { ...zh, ...zhGuides },
+  es: { ...es, ...esGuides, ...esTriPeaks },
+  pt: { ...pt, ...ptGuides, ...ptTriPeaks },
+  de: { ...de, ...deGuides, ...deTriPeaks },
+  fr: { ...fr, ...frGuides, ...frTriPeaks },
+  it: { ...it, ...itGuides, ...itTriPeaks },
+  ja: { ...ja, ...jaGuides, ...jaTriPeaks },
+  ko: { ...ko, ...koGuides, ...koTriPeaks },
+  zh: { ...zh, ...zhGuides, ...zhTriPeaks },
   "zh-tw": { ...zhTw, ...zhTwGuides },
   pl: { ...pl, ...plGuides },
   nl: { ...nl, ...nlGuides },
@@ -47,11 +55,14 @@ export const CONTENT: Record<Translation, Content> = {
   no: { ...no, ...noGuides },
 };
 
-/** The pages each translation has: every page, the how-to-play guides included (i18n/content/guides). */
+/**
+ * The pages each translation has: every page, the how-to-play guides included (i18n/content/guides),
+ * less games not translated into that language yet (`translatedTo` in lib/games.ts).
+ */
 export const PATHS = [
   "/", "/solitaire-turn-3", "/spider-solitaire", "/spider-solitaire-2-suits", "/spider-solitaire-4-suits",
-  "/freecell", "/freecell-3-cells", "/freecell-2-cells", "/freecell-1-cell", "/pyramid-solitaire", "/spades", "/hearts", "/mahjong",
+  "/freecell", "/freecell-3-cells", "/freecell-2-cells", "/freecell-1-cell", "/pyramid-solitaire", "/tripeaks-solitaire", "/spades", "/hearts", "/mahjong",
   "/guides", "/guides/how-to-play-solitaire", "/guides/how-to-play-spider-solitaire", "/guides/how-to-play-freecell",
-  "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
+  "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-tripeaks-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
   "/all-games", "/about", "/privacy", "/terms",
 ];

@@ -812,7 +812,7 @@ export const zh: Content = {
           </tbody>
         </table>
         <p>
-          喜欢配对？试试<Link href={p("/mahjong")}>麻将连连看</Link>。
+          喜欢配对？试试<Link href={p("/mahjong")}>麻将连连看</Link>。想玩节奏更快的，就来一局<Link href={p("/tripeaks-solitaire")}>三峰纸牌</Link>：出大 1 或小 1 的牌，清空三座山峰。
         </p>
       </>
     ),
@@ -1112,7 +1112,7 @@ export const zh: Content = {
   "/all-games": {
     title: "全部游戏：免费纸牌和扑克牌游戏",
     description:
-      "Zolitaire 的全部免费游戏：纸牌接龙（翻 1 张和翻 3 张）、蜘蛛纸牌、空当接龙、金字塔纸牌、黑桃王、红心大战和麻将连连看。在浏览器里直接玩，无需注册。",
+      "Zolitaire 的全部免费游戏：纸牌接龙（翻 1 张和翻 3 张）、蜘蛛纸牌、空当接龙、金字塔纸牌、三峰纸牌、黑桃王、红心大战和麻将连连看。无需注册。",
     h1: "全部游戏",
     lede: "所有游戏都免费，在浏览器里直接玩，无需下载，无需注册。",
   },

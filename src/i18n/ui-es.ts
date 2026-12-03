@@ -46,6 +46,7 @@ export const es: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 celdas", blurb: "Dos celdas libres: una auténtica prueba de planificación." },
     "/freecell-1-cell": { name: "FreeCell 1 celda", blurb: "Una sola celda libre: FreeCell para expertos." },
     "/pyramid-solitaire": { name: "Solitario Pirámide", blurb: "Empareja cartas que sumen 13." },
+    "/tripeaks-solitaire": { name: "Solitario TriPeaks", blurb: "Despeja tres picos, una carta arriba o abajo." },
     "/spades": { name: "Spades", blurb: "Apuesta tus bazas con tu pareja. Las picas siempre son triunfo." },
     "/hearts": { name: "Corazones", blurb: "Evita los corazones y la Reina de picas, o llévatelos todos." },
     "/mahjong": { name: "Mahjong", blurb: "Empareja fichas libres hasta vaciar el tablero." },
@@ -54,7 +55,7 @@ export const es: Ui = {
     "/2048": { name: "2048", blurb: "Desliza y une fichas hasta llegar a 2048." },
   },
   guideGame: {
-    "/": "Solitario", "/spider-solitaire": "Solitario Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitario Pirámide",
+    "/": "Solitario", "/spider-solitaire": "Solitario Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitario Pirámide", "/tripeaks-solitaire": "Solitario TriPeaks",
     "/spades": "Spades", "/hearts": "Corazones", "/mahjong": "Mahjong Solitario",
   },
   guides: {
@@ -62,6 +63,7 @@ export const es: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Cómo jugar al Solitario Spider", blurb: "Dos barajas, diez columnas y en qué se diferencian 1, 2 y 4 palos." },
     "/guides/how-to-play-freecell": { title: "Cómo jugar a Carta Blanca (FreeCell)", blurb: "Celdas libres, mover escaleras y planear la victoria desde la primera jugada." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Cómo jugar al Solitario Pirámide", blurb: "Parejas que suman 13, el mazo y el descarte, y cómo despejar la cima." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Cómo jugar al Solitario TriPeaks", blurb: "Una carta arriba o abajo, los tres picos, el Rey y el As, y escaleras largas." },
     "/guides/how-to-play-spades": { title: "Cómo jugar al Spades (Picas)", blurb: "Apostar con tu pareja, la apuesta 0 (Nil), la puntuación y las bazas de más." },
     "/guides/how-to-play-hearts": { title: "Cómo jugar a Corazones (Hearts)", blurb: "El pase de cartas, la Reina de picas, romper corazones y llevarse todo." },
     "/guides/how-to-play-mahjong": { title: "Cómo jugar al Mahjong Solitario", blurb: "Fichas libres, los palos, vientos y dragones, y cómo vaciar el tablero." },
@@ -86,6 +88,10 @@ export const es: Ui = {
     "pyramid-layout": {
       alt: "Mesa del Solitario Pirámide con la pirámide de 28 cartas, el mazo, el descarte y la pila de parejas retiradas señalados",
       caption: "La mesa del Solitario Pirámide: una pirámide de 28 cartas, con el mazo y el descarte arriba a la izquierda y las parejas retiradas aparte.",
+    },
+    "tripeaks-layout": {
+      alt: "Mesa del Solitario TriPeaks con los tres picos de cartas boca abajo, la fila inferior de diez cartas boca arriba, el mazo y el descarte señalados",
+      caption: "La mesa del TriPeaks: tres picos de 18 cartas boca abajo sobre una fila de diez boca arriba, con el mazo y el descarte debajo.",
     },
   },
   table: {
@@ -185,6 +191,7 @@ export const es: Ui = {
     winsMatch: (name) => `${name} gana la partida.`,
     pts: (n) => `${n} ${n === 1 ? "pt" : "pts"}`,
   },
+  wrap: { label: "Rey y As", on: "Rey–As: sí", off: "Rey–As: no" },
   contact: {
     name: "Nombre", optional: "(opcional)", message: "Mensaje", send: "Enviar mensaje", sending: "Enviando…",
     sent: "Mensaje enviado.", thanks: "Gracias por escribirnos.", error: "Lo sentimos, no se pudo enviar el mensaje. Inténtalo de nuevo.",

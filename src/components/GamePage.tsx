@@ -5,7 +5,7 @@ import { CARD_BACK } from "@/cards/art";
 import AssetGate from "./AssetGate";
 import SolitaireSkeleton from "@/games/solitaire/SolitaireSkeleton";
 import JsonLd from "./JsonLd";
-import { GAMES, GUIDE_PAGES } from "@/lib/games";
+import { GAMES, GUIDE_PAGES, inLocale } from "@/lib/games";
 import { SITE, abs } from "@/lib/site";
 import { guideUrl } from "@/lib/guides";
 import { LANG_TAG, localePath } from "@/i18n/locales";
@@ -41,7 +41,7 @@ export default function GamePage({
   children?: ReactNode;
 }) {
   const entry = GAMES.find((g) => g.path === path);
-  const others = GAMES.filter((g) => g.playable && g.path !== path);
+  const others = GAMES.filter((g) => g.playable && g.path !== path && inLocale(g, locale));
   const images = (entry?.images ?? []).map(guideUrl);
   const ui = UI[locale];
   // The default card back, fetched from the page's <head> before any script runs: Solitaire's

@@ -14,7 +14,7 @@ export const frGuides: Content = {
   "/guides": {
     title: "Comment jouer : guides des jeux de cartes",
     description:
-      "Guides pas à pas du Solitaire, du Spider, du FreeCell, de la Pyramide, du Spades, de la Dame de pique et du Mahjong : mise en place, règles et stratégie.",
+      "Guides pas à pas : Solitaire, Spider, FreeCell, Pyramide, TriPeaks, Spades, Dame de pique et Mahjong. Mise en place, règles, décompte et stratégie.",
     h1: "Comment jouer : les guides",
     lede: "Règles, mise en place, décompte et stratégie pour chaque jeu de Zolitaire, de votre première donne jusqu’à des victoires plus fréquentes.",
   },

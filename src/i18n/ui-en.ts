@@ -58,6 +58,7 @@ export const en = {
     "/freecell-2-cells": { name: "FreeCell 2 Cells", blurb: "Two free cells: a real test of planning." },
     "/freecell-1-cell": { name: "FreeCell 1 Cell", blurb: "One free cell: FreeCell for experts." },
     "/pyramid-solitaire": { name: "Pyramid Solitaire", blurb: "Pair cards that add up to 13." },
+    "/tripeaks-solitaire": { name: "TriPeaks Solitaire", blurb: "Clear three peaks, one card higher or lower." },
     "/spades": { name: "Spades", blurb: "Bid your tricks with a partner. Spades are always trump." },
     "/hearts": { name: "Hearts", blurb: "Avoid hearts and the Queen of Spades, or shoot the moon." },
     "/mahjong": { name: "Mahjong", blurb: "Match pairs of free tiles to clear the board." },
@@ -68,13 +69,14 @@ export const en = {
   /** The game a guide is about, as the guide names it: "How to play Solitaire". */
   guideGame: {
     "/": "Solitaire", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramid Solitaire",
-    "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitaire",
+    "/tripeaks-solitaire": "TriPeaks Solitaire", "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitaire",
   } as Record<string, string>,
   guides: {
     "/guides/how-to-play-solitaire": { title: "How to play Solitaire (Klondike)", blurb: "Setup, every rule, Turn 1 vs Turn 3 and strategies that win more games." },
     "/guides/how-to-play-spider-solitaire": { title: "How to play Spider Solitaire", blurb: "Two decks, ten columns, and how 1, 2 and 4 suit games differ." },
     "/guides/how-to-play-freecell": { title: "How to play FreeCell", blurb: "Free cells, moving runs, and planning a win from the first move." },
     "/guides/how-to-play-pyramid-solitaire": { title: "How to play Pyramid Solitaire", blurb: "Pairs that add up to 13, the stock and waste, and clearing the top." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "How to play TriPeaks Solitaire", blurb: "One card up or down, the three peaks, King–Ace wrap and building long runs." },
     "/guides/how-to-play-spades": { title: "How to play Spades", blurb: "Bidding with your partner, bidding 0 (Nil), scoring and bags." },
     "/guides/how-to-play-hearts": { title: "How to play Hearts", blurb: "Passing, the Queen of Spades, breaking hearts and shooting the moon." },
     "/guides/how-to-play-mahjong": { title: "How to play Mahjong Solitaire", blurb: "Free tiles, the tile suits, winds and dragons, and clearing the board." },
@@ -99,6 +101,10 @@ export const en = {
     "pyramid-layout": {
       alt: "Pyramid Solitaire table with the 28-card pyramid, stock, waste and discard pile labelled",
       caption: "The Pyramid Solitaire table: a 28-card pyramid, with the stock and waste top left and removed pairs on the discard pile.",
+    },
+    "tripeaks-layout": {
+      alt: "TriPeaks Solitaire table with the three peaks of face-down cards, the bottom row of ten face-up cards, the stock and the waste labelled",
+      caption: "The TriPeaks table: three peaks of 18 face-down cards over a row of ten face up, with the stock and the waste below.",
     },
   } as Record<string, Figure>,
   table: {
@@ -199,6 +205,8 @@ export const en = {
     winsMatch: (name: string) => `${name} wins the match.`,
     pts: (n: number) => `${n} ${n === 1 ? "pt" : "pts"}`,
   },
+  /** TriPeaks' King–Ace setting. Optional: only the languages TriPeaks is translated into have it. */
+  wrap: { label: "King and Ace", on: "K–A wrap on", off: "K–A wrap off" },
   contact: {
     name: "Name", optional: "(optional)", message: "Message", send: "Send message", sending: "Sending…",
     sent: "Message sent.", thanks: "Thank you for writing in.", error: "Sorry, the message couldn't be sent. Please try again.",
@@ -206,4 +214,4 @@ export const en = {
 };
 
 /** The shape every language's interface text follows. */
-export type Ui = typeof en;
+export type Ui = Omit<typeof en, "wrap"> & { wrap?: typeof en.wrap };

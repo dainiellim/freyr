@@ -1,6 +1,6 @@
 import Link from "next/link";
 import JsonLd from "./JsonLd";
-import { GAMES, GUIDE_PAGES } from "@/lib/games";
+import { GAMES, GUIDE_PAGES, guideInLocale, inLocale } from "@/lib/games";
 import type { GameEntry } from "@/lib/games";
 import { breadcrumbs, graph } from "@/lib/schema";
 import { abs } from "@/lib/site";
@@ -17,7 +17,7 @@ const GROUPS: GameEntry["group"][] = ["Solitaire games", "Card games", "Other ga
  */
 export function AllGames({ locale, h1, lede }: { locale: Locale; h1: string; lede: string }) {
   const ui = UI[locale];
-  const shown = GAMES.filter((g) => g.playable || g.listed);
+  const shown = GAMES.filter((g) => (g.playable || g.listed) && inLocale(g, locale));
   return (
     <div className="page page-wide">
       <h1>{h1}</h1>
@@ -42,12 +42,13 @@ export function AllGames({ locale, h1, lede }: { locale: Locale; h1: string; led
 export function GuideHub({ locale, h1, lede, description }: { locale: Locale; h1: string; lede: string; description: string }) {
   const ui = UI[locale];
   const p = (to: string) => localePath(locale, to);
+  const guides = GUIDE_PAGES.filter((g) => guideInLocale(g, locale));
   return (
     <div className="page">
       <h1>{h1}</h1>
       <p className="lede">{lede}</p>
       <ul className="guide-list">
-        {GUIDE_PAGES.map((g) => (
+        {guides.map((g) => (
           <li key={g.path}>
             <Link href={p(g.path)}>
               <strong>{ui.guides[g.path].title}</strong>
@@ -64,7 +65,7 @@ export function GuideHub({ locale, h1, lede, description }: { locale: Locale; h1
             url: abs(p("/guides")),
             description,
             inLanguage: LANG_TAG[locale],
-            hasPart: GUIDE_PAGES.map((g) => ({ "@type": "Article", headline: ui.guides[g.path].title, url: abs(p(g.path)) })),
+            hasPart: guides.map((g) => ({ "@type": "Article", headline: ui.guides[g.path].title, url: abs(p(g.path)) })),
           },
           breadcrumbs([[ui.page.home, p("/")], [ui.page.guides, p("/guides")]]),
         )}

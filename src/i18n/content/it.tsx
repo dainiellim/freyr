@@ -899,7 +899,7 @@ export const it: Content = {
           </tbody>
         </table>
         <p>
-          Ti piace abbinare? Prova il <Link href={p("/mahjong")}>Mahjong Solitario</Link>.
+          Ti piace abbinare? Prova il <Link href={p("/mahjong")}>Mahjong Solitario</Link>. Preferisci qualcosa di più veloce con picchi di carte? Gioca al <Link href={p("/tripeaks-solitaire")}>Solitario TriPeaks</Link>, dove liberi tre picchi con carte di un punto superiore o inferiore.
         </p>
       </>
     ),
@@ -1222,7 +1222,7 @@ export const it: Content = {
   "/all-games": {
     title: "Tutti i giochi – Solitari e carte gratis",
     description:
-      "Tutti i giochi gratis di Zolitaire: Solitario 1 e 3 carte, Spider, FreeCell, Piramide, Spades, Cuori e Mahjong. Senza download e senza registrazione.",
+      "Tutti i giochi gratis di Zolitaire: Solitario 1 e 3 carte, Spider, FreeCell, Piramide, TriPeaks, Spades, Cuori e Mahjong. Senza download.",
     h1: "Tutti i giochi",
     lede: "Tutti i giochi sono gratis e si giocano nel browser, senza download e senza registrazione.",
   },

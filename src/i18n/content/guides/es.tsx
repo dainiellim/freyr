@@ -14,7 +14,7 @@ export const esGuides: Content = {
   "/guides": {
     title: "Cómo jugar: guías de juegos de cartas",
     description:
-      "Guías paso a paso de Solitario, Spider, Carta Blanca (FreeCell), Pirámide, Spades, Corazones y Mahjong: preparación, reglas, puntuación y estrategia.",
+      "Guías paso a paso de Solitario, Spider, Carta Blanca (FreeCell), Pirámide, TriPeaks, Spades, Corazones y Mahjong: preparación, reglas y estrategia.",
     h1: "Cómo jugar: guías",
     lede: "Reglas, preparación, puntuación y estrategia de todos los juegos de Zolitaire, desde tu primera partida hasta ganar más a menudo.",
   },

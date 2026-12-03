@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CONTENT, PATHS } from ".";
 import { TRANSLATIONS, isLive } from "../locales";
+import { pageInLocale } from "@/lib/games";
 
 /**
  * Search results cut titles and descriptions by pixel width, not characters. Chinese, Japanese
@@ -13,12 +14,18 @@ export const width = (text: string): number =>
 /** The search-result rules in types.ts, for every live translation. */
 describe.each(TRANSLATIONS.filter(isLive))("%s pages", (locale) => {
   const pages = CONTENT[locale];
+  /** Every page, less games (and their guides) not translated into this language yet. */
+  const paths = PATHS.filter((path) => pageInLocale(path, locale));
 
   it("has every translated page", () => {
-    expect(PATHS.filter((path) => !pages[path])).toEqual([]);
+    expect(paths.filter((path) => !pages[path])).toEqual([]);
   });
 
-  it.each(PATHS)("%s fits in search results", (path) => {
+  it("has no pages for games not translated yet", () => {
+    expect(PATHS.filter((path) => !pageInLocale(path, locale) && pages[path])).toEqual([]);
+  });
+
+  it.each(paths)("%s fits in search results", (path) => {
     const page = pages[path];
     expect(width(page.title), page.title).toBeLessThanOrEqual(48);
     expect(width(page.description), page.description).toBeGreaterThanOrEqual(110);
@@ -26,8 +33,8 @@ describe.each(TRANSLATIONS.filter(isLive))("%s pages", (locale) => {
   });
 
   it("uses a different title and description on every page", () => {
-    const titles = PATHS.map((path) => pages[path].title);
-    const descriptions = PATHS.map((path) => pages[path].description);
+    const titles = paths.map((path) => pages[path].title);
+    const descriptions = paths.map((path) => pages[path].description);
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });

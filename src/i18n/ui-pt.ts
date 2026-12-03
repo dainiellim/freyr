@@ -44,6 +44,7 @@ export const pt: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 células", blurb: "Duas células livres: um verdadeiro teste de planejamento." },
     "/freecell-1-cell": { name: "FreeCell 1 célula", blurb: "Uma única célula livre: FreeCell para especialistas." },
     "/pyramid-solitaire": { name: "Paciência Pirâmide", blurb: "Forme pares de cartas que somam 13." },
+    "/tripeaks-solitaire": { name: "Paciência TriPeaks", blurb: "Limpe três picos, uma carta acima ou abaixo." },
     "/spades": { name: "Spades", blurb: "Aposte suas vazas com um parceiro. Espadas são sempre trunfo." },
     "/hearts": { name: "Copas", blurb: "Fuja das copas e da Dama de espadas, ou leve todas." },
     "/mahjong": { name: "Mahjong", blurb: "Forme pares de peças livres até limpar o tabuleiro." },
@@ -52,7 +53,7 @@ export const pt: Ui = {
     "/2048": { name: "2048", blurb: "Deslize e junte peças até chegar a 2048." },
   },
   guideGame: {
-    "/": "Paciência", "/spider-solitaire": "Paciência Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Paciência Pirâmide",
+    "/": "Paciência", "/spider-solitaire": "Paciência Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Paciência Pirâmide", "/tripeaks-solitaire": "Paciência TriPeaks",
     "/spades": "Spades", "/hearts": "Copas", "/mahjong": "Mahjong Solitário",
   },
   guides: {
@@ -60,6 +61,7 @@ export const pt: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Como jogar Paciência Spider", blurb: "Dois baralhos, dez colunas e as diferenças entre 1, 2 e 4 naipes." },
     "/guides/how-to-play-freecell": { title: "Como jogar FreeCell", blurb: "Células livres, mover sequências e planejar a vitória desde o primeiro lance." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Como jogar Paciência Pirâmide", blurb: "Pares que somam 13, o monte e o descarte, e como limpar o topo." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Como jogar Paciência TriPeaks", blurb: "Uma carta acima ou abaixo, os três picos, Rei e Ás, e sequências longas." },
     "/guides/how-to-play-spades": { title: "Como jogar Spades", blurb: "Apostas com o parceiro, a aposta 0 (Nil), a pontuação e as vazas a mais." },
     "/guides/how-to-play-hearts": { title: "Como jogar Copas (Hearts)", blurb: "A troca de cartas, a Dama de espadas, quebrar copas e atirar na lua." },
     "/guides/how-to-play-mahjong": { title: "Como jogar Mahjong Solitário", blurb: "Peças livres, os naipes, ventos e dragões, e como limpar o tabuleiro." },
@@ -84,6 +86,10 @@ export const pt: Ui = {
     "pyramid-layout": {
       alt: "Mesa de Paciência Pirâmide com a pirâmide de 28 cartas, o monte, o descarte e a pilha de pares removidos indicados",
       caption: "A mesa de Paciência Pirâmide: uma pirâmide de 28 cartas, com o monte e o descarte no alto à esquerda e os pares removidos ao lado.",
+    },
+    "tripeaks-layout": {
+      alt: "Mesa de Paciência TriPeaks com os três picos de cartas viradas para baixo, a fileira de baixo com dez cartas viradas para cima, o monte e o descarte indicados",
+      caption: "A mesa do TriPeaks: três picos de 18 cartas viradas para baixo sobre uma fileira de dez viradas para cima, com o monte e o descarte embaixo.",
     },
   },
   table: {
@@ -183,6 +189,7 @@ export const pt: Ui = {
     winsMatch: (name) => `${name} venceu a partida.`,
     pts: (n) => `${n} ${n === 1 ? "pt" : "pts"}`,
   },
+  wrap: { label: "Rei e Ás", on: "Rei–Ás: sim", off: "Rei–Ás: não" },
   contact: {
     name: "Nome", optional: "(opcional)", message: "Mensagem", send: "Enviar mensagem", sending: "Enviando…",
     sent: "Mensagem enviada.", thanks: "Obrigado por escrever.", error: "Desculpe, não foi possível enviar a mensagem. Tente de novo.",

@@ -27,6 +27,10 @@ export const GUIDES = {
     alt: "Pyramid Solitaire table with the 28-card pyramid, stock, waste and discard pile labelled",
     caption: "The Pyramid Solitaire table: a 28-card pyramid, with the stock and waste top left and removed pairs on the discard pile.",
   },
+  "tripeaks-layout": {
+    alt: "TriPeaks Solitaire table with the three peaks of face-down cards, the bottom row of ten face-up cards, the stock and the waste labelled",
+    caption: "The TriPeaks table: three peaks of 18 face-down cards over a row of ten face up, with the stock and the waste below.",
+  },
 } as const;
 
 export type GuideName = keyof typeof GUIDES;

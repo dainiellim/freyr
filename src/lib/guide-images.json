@@ -18,5 +18,9 @@
   "pyramid-layout": {
     "width": 1096,
     "height": 737
+  },
+  "tripeaks-layout": {
+    "width": 1091,
+    "height": 518
   }
 }

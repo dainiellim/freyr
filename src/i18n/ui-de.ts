@@ -44,6 +44,7 @@ export const de: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 Zellen", blurb: "Zwei freie Zellen: eine echte Planungsprobe." },
     "/freecell-1-cell": { name: "FreeCell 1 Zelle", blurb: "Nur eine freie Zelle: FreeCell für Profis." },
     "/pyramid-solitaire": { name: "Pyramide Solitär", blurb: "Bilde Paare, die zusammen 13 ergeben." },
+    "/tripeaks-solitaire": { name: "TriPeaks Solitär", blurb: "Räum drei Gipfel ab, eine Karte höher oder tiefer." },
     "/spades": { name: "Spades", blurb: "Sag mit deinem Partner Stiche an. Pik ist immer Trumpf." },
     "/hearts": { name: "Hearts", blurb: "Meide Herz und die Pik-Dame oder hol dir alle Punkte." },
     "/mahjong": { name: "Mahjong", blurb: "Räume das Brett ab, Paar für Paar." },
@@ -52,7 +53,7 @@ export const de: Ui = {
     "/2048": { name: "2048", blurb: "Schiebe und verbinde Kacheln bis 2048." },
   },
   guideGame: {
-    "/": "Solitär", "/spider-solitaire": "Spider Solitär", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramide Solitär",
+    "/": "Solitär", "/spider-solitaire": "Spider Solitär", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramide Solitär", "/tripeaks-solitaire": "TriPeaks Solitär",
     "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitär",
   },
   guides: {
@@ -60,6 +61,7 @@ export const de: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Spider Solitär spielen: Anleitung", blurb: "Zwei Kartenspiele, zehn Reihen und der Unterschied zwischen 1, 2 und 4 Farben." },
     "/guides/how-to-play-freecell": { title: "FreeCell spielen: Anleitung", blurb: "Freie Zellen, Reihen verschieben und den Sieg ab dem ersten Zug planen." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Pyramide Solitär spielen: Anleitung", blurb: "Paare mit 13 Augen, Talon und Ablage und wie du die Spitze abräumst." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "TriPeaks Solitär spielen: Anleitung", blurb: "Eine Karte höher oder tiefer, die drei Gipfel, König und Ass und lange Reihen." },
     "/guides/how-to-play-spades": { title: "Spades spielen: Anleitung", blurb: "Ansagen mit dem Partner, die Ansage 0 (Null), Wertung und Überstiche." },
     "/guides/how-to-play-hearts": { title: "Hearts spielen: Anleitung", blurb: "Karten weitergeben, die Pik-Dame, Herz brechen und alle Punkte holen." },
     "/guides/how-to-play-mahjong": { title: "Mahjong Solitär spielen: Anleitung", blurb: "Freie Steine, die Farben, Winde und Drachen und wie du das Brett abräumst." },
@@ -84,6 +86,10 @@ export const de: Ui = {
     "pyramid-layout": {
       alt: "Pyramiden-Solitär-Tisch mit der Pyramide aus 28 Karten, Talon, Ablage und Stapel der entfernten Paare, beschriftet",
       caption: "Der Pyramiden-Solitär-Tisch: eine Pyramide aus 28 Karten, oben links Talon und Ablage, daneben die entfernten Paare.",
+    },
+    "tripeaks-layout": {
+      alt: "TriPeaks-Solitär-Tisch mit den drei Gipfeln aus verdeckten Karten, der unteren Reihe aus zehn offenen Karten, Talon und Ablage beschriftet",
+      caption: "Der TriPeaks-Tisch: drei Gipfel aus 18 verdeckten Karten über einer Reihe aus zehn offenen, darunter Talon und Ablage.",
     },
   },
   table: {
@@ -183,6 +189,7 @@ export const de: Ui = {
     winsMatch: (name) => `${name} gewinnt die Partie.`,
     pts: (n) => `${n} ${n === 1 ? "Pkt." : "Pkt."}`,
   },
+  wrap: { label: "König und Ass", on: "König–Ass an", off: "König–Ass aus" },
   contact: {
     name: "Name", optional: "(freiwillig)", message: "Nachricht", send: "Nachricht senden", sending: "Wird gesendet…",
     sent: "Nachricht gesendet.", thanks: "Danke für deine Nachricht.", error: "Die Nachricht konnte leider nicht gesendet werden. Bitte versuch es noch einmal.",

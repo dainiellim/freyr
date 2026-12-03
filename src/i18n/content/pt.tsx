@@ -900,7 +900,7 @@ export const pt: Content = {
           </tbody>
         </table>
         <p>
-          Gosta de formar pares? Experimente o <Link href={p("/mahjong")}>Mahjong Solitário</Link>.
+          Gosta de formar pares? Experimente o <Link href={p("/mahjong")}>Mahjong Solitário</Link>. Prefere algo mais rápido com picos de cartas? Jogue <Link href={p("/tripeaks-solitaire")}>Paciência TriPeaks</Link>, em que você limpa três picos com cartas uma acima ou abaixo.
         </p>
       </>
     ),
@@ -1223,7 +1223,7 @@ export const pt: Content = {
   "/all-games": {
     title: "Todos os jogos – Paciências e cartas grátis",
     description:
-      "Todos os jogos grátis do Zolitaire: Paciência 1 e 3 cartas, Spider, FreeCell, Pirâmide, Spades, Copas e Mahjong. Sem download e sem cadastro.",
+      "Todos os jogos grátis do Zolitaire: Paciência 1 e 3 cartas, Spider, FreeCell, Pirâmide, TriPeaks, Spades, Copas e Mahjong. Sem download e sem cadastro.",
     h1: "Todos os jogos",
     lede: "Todos os jogos são grátis e rodam no navegador, sem download e sem cadastro.",
   },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GAMES } from "@/lib/games";
+import { GAMES, inLocale } from "@/lib/games";
 import { SITE } from "@/lib/site";
 import { localePath } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
@@ -15,7 +15,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer">
       <nav aria-label={ui.nav.games} className="footer-games">
-        {GAMES.filter((g) => g.ready).map((g) => (
+        {GAMES.filter((g) => g.ready && inLocale(g, locale)).map((g) => (
           <Link key={g.path} href={p(g.path)}>{ui.games[g.path].name}</Link>
         ))}
       </nav>

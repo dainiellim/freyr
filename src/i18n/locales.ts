@@ -9,6 +9,8 @@
  * (see freya's LOCALIZATION.md): /zh is Simplified Chinese and /zh-tw Traditional (Taiwan and Hong Kong), and
  * /no is Norwegian Bokmål (lang="nb", hreflang "no" and "nb").
  */
+import { pageInLocale } from "@/lib/games";
+
 export const LOCALES = ["en", "es", "pt", "de", "fr", "it", "ja", "ko", "zh", "zh-tw", "pl", "nl", "cs", "no"] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -74,9 +76,15 @@ export function splitLocale(pathname: string): { locale: Locale; path: string } 
 
 /** Every language version of a page, keyed by hreflang, plus x-default (English). */
 export const languageUrls = (path: string, url: (p: string) => string = (p) => p) => ({
-  ...Object.fromEntries(LIVE.flatMap((l) => HREFLANG[l].map((tag) => [tag, url(localePath(l, path))]))),
+  ...Object.fromEntries(liveFor(path).flatMap((l) => HREFLANG[l].map((tag) => [tag, url(localePath(l, path))]))),
   "x-default": url(path),
 });
+
+/** The live languages a page exists in. */
+export const liveFor = (path: string) => LIVE.filter((l) => pageInLocale(path, l));
+
+/** This page in language `l`, or that language's home page when the page isn't translated yet. */
+export const localeHref = (l: Locale, path: string) => localePath(l, pageInLocale(path, l) ? path : "/");
 
 /**
  * Metadata `alternates` for a page: its own canonical URL plus every language version, so search
@@ -101,5 +109,5 @@ export const openGraph = (locale: Locale, path: string, og: { title: string; des
   description: og.description,
   locale: OG_LOCALE[locale],
   images: [OG_IMAGE],
-  alternateLocale: LIVE.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+  alternateLocale: liveFor(path).filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
 });

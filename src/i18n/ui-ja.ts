@@ -49,6 +49,7 @@ export const ja: Ui = {
     "/freecell-2-cells": { name: "フリーセル 2セル", blurb: "フリーセル2つ。先を読む力が試されます。" },
     "/freecell-1-cell": { name: "フリーセル 1セル", blurb: "フリーセル1つだけ。上級者向けのフリーセル。" },
     "/pyramid-solitaire": { name: "ピラミッド", blurb: "合計13になる2枚を組み合わせて取り除きます。" },
+    "/tripeaks-solitaire": { name: "トライピークス", blurb: "1つ上か下のカードを出して、3つのピークを崩します。" },
     "/spades": { name: "スペード", blurb: "パートナーと取るトリック数をビッド。スペードはいつも切り札。" },
     "/hearts": { name: "ハーツ", blurb: "ハートとスペードのQを避けるか、すべて取ってシュート・ザ・ムーン。" },
     "/mahjong": { name: "麻雀ソリティア", blurb: "自由な牌を2枚ずつ取って盤面を空にします。" },
@@ -57,7 +58,7 @@ export const ja: Ui = {
     "/2048": { name: "2048", blurb: "タイルをスライドして合わせ、2048を目指します。" },
   },
   guideGame: {
-    "/": "ソリティア", "/spider-solitaire": "スパイダーソリティア", "/freecell": "フリーセル", "/pyramid-solitaire": "ピラミッド",
+    "/": "ソリティア", "/spider-solitaire": "スパイダーソリティア", "/freecell": "フリーセル", "/pyramid-solitaire": "ピラミッド", "/tripeaks-solitaire": "トライピークス",
     "/spades": "スペード", "/hearts": "ハーツ", "/mahjong": "麻雀ソリティア",
   },
   guides: {
@@ -65,6 +66,7 @@ export const ja: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "スパイダーソリティアの遊び方", blurb: "2組のトランプと10列。1・2・4スートの違いも解説します。" },
     "/guides/how-to-play-freecell": { title: "フリーセルの遊び方", blurb: "フリーセルの使い方、まとめて動かす方法、最初の一手からの計画。" },
     "/guides/how-to-play-pyramid-solitaire": { title: "ピラミッドの遊び方", blurb: "合計13のペア、山札と捨て札、頂上まで崩す方法。" },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "トライピークスの遊び方", blurb: "1つ上か下のカードの出し方、3つのピーク、KとAのつなぎ方、長い連続の作り方。" },
     "/guides/how-to-play-spades": { title: "スペードの遊び方", blurb: "パートナーとのビッド、0のビッド（ニル）、得点とバッグ。" },
     "/guides/how-to-play-hearts": { title: "ハーツの遊び方", blurb: "カードのパス、スペードのQ、ハートブレイク、シュート・ザ・ムーン。" },
     "/guides/how-to-play-mahjong": { title: "麻雀ソリティアの遊び方", blurb: "自由な牌、牌の種類、風牌と三元牌、盤面を空にする方法。" },
@@ -89,6 +91,10 @@ export const ja: Ui = {
     "pyramid-layout": {
       alt: "28枚のピラミッド、山札、捨て札、取り除いたカードの置き場に名前を付けたピラミッドの盤面",
       caption: "ピラミッドの盤面：28枚のピラミッドと、左上の山札と捨て札。取り除いたペアは別の山に置かれます。",
+    },
+    "tripeaks-layout": {
+      alt: "裏向きのカードの3つのピーク、表向き10枚の一番下の段、山札と捨て札に名前を付けたトライピークスの盤面",
+      caption: "トライピークスの盤面：裏向き18枚の3つのピークと、その下の表向き10枚の段。山札と捨て札はさらに下にあります。",
     },
   },
   table: {
@@ -191,6 +197,7 @@ export const ja: Ui = {
     winsMatch: (name) => `${name}の勝ちです。`,
     pts: (n) => `${n}点`,
   },
+  wrap: { label: "KとA", on: "K–A接続：あり", off: "K–A接続：なし" },
   contact: {
     name: "お名前", optional: "（任意）", message: "メッセージ", send: "送信する", sending: "送信中…",
     sent: "メッセージを送信しました。", thanks: "ご連絡ありがとうございます。", error: "申し訳ありません。メッセージを送信できませんでした。もう一度お試しください。",

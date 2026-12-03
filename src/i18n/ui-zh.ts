@@ -53,6 +53,7 @@ export const zh: Ui = {
     "/freecell-2-cells": { name: "空当接龙 2 空当", blurb: "两个空当：真正考验规划能力。" },
     "/freecell-1-cell": { name: "空当接龙 1 空当", blurb: "只有一个空当：高手专用。" },
     "/pyramid-solitaire": { name: "金字塔纸牌", blurb: "把相加等于 13 的两张牌配成一对。" },
+    "/tripeaks-solitaire": { name: "三峰纸牌", blurb: "出大 1 或小 1 的牌，清空三座山峰。" },
     "/spades": { name: "黑桃王", blurb: "和搭档一起叫墩。黑桃永远是主牌。" },
     "/hearts": { name: "红心大战", blurb: "躲开红心和黑桃 Q，或者全收。" },
     "/mahjong": { name: "麻将连连看", blurb: "把没被挡住的相同麻将牌两两消掉。" },
@@ -61,7 +62,7 @@ export const zh: Ui = {
     "/2048": { name: "2048", blurb: "滑动合并方块，拼出 2048。" },
   },
   guideGame: {
-    "/": "纸牌接龙", "/spider-solitaire": "蜘蛛纸牌", "/freecell": "空当接龙", "/pyramid-solitaire": "金字塔纸牌",
+    "/": "纸牌接龙", "/spider-solitaire": "蜘蛛纸牌", "/freecell": "空当接龙", "/pyramid-solitaire": "金字塔纸牌", "/tripeaks-solitaire": "三峰纸牌",
     "/spades": "黑桃王", "/hearts": "红心大战", "/mahjong": "麻将连连看",
   },
   guides: {
@@ -69,6 +70,7 @@ export const zh: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "蜘蛛纸牌怎么玩", blurb: "两副牌、十列，以及单色、双色和四色有什么不同。" },
     "/guides/how-to-play-freecell": { title: "空当接龙怎么玩", blurb: "空当的用法、整串移动，以及从第一步开始规划胜利。" },
     "/guides/how-to-play-pyramid-solitaire": { title: "金字塔纸牌怎么玩", blurb: "相加等于 13 的牌对、牌堆和翻牌堆，以及怎样清到塔顶。" },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "三峰纸牌怎么玩", blurb: "按大 1 或小 1 出牌、三座山峰、K 和 A 相连，以及怎样连出长串。" },
     "/guides/how-to-play-spades": { title: "黑桃王怎么玩", blurb: "和搭档叫牌、叫 0 墩（Nil）、计分和超墩。" },
     "/guides/how-to-play-hearts": { title: "红心大战怎么玩", blurb: "传牌、黑桃 Q、破红心和全收。" },
     "/guides/how-to-play-mahjong": { title: "麻将连连看怎么玩", blurb: "可拿的牌、牌的种类、风牌和箭牌，以及怎样清空牌面。" },
@@ -93,6 +95,10 @@ export const zh: Ui = {
     "pyramid-layout": {
       alt: "金字塔纸牌牌桌，标出了 28 张牌的金字塔、牌堆、翻牌堆和弃牌堆",
       caption: "金字塔纸牌的牌桌：28 张牌的金字塔，左上是牌堆和翻牌堆，消掉的牌对放进弃牌堆。",
+    },
+    "tripeaks-layout": {
+      alt: "三峰纸牌牌桌，标出了背面朝上的三座山峰、最下面一排 10 张明牌、牌堆和翻牌堆",
+      caption: "三峰纸牌的牌桌：18 张背面朝上的牌组成三座山峰，下面压着一排 10 张明牌，牌堆和翻牌堆在下方。",
     },
   },
   table: {
@@ -195,6 +201,7 @@ export const zh: Ui = {
     winsMatch: (name) => `${name}赢得了比赛。`,
     pts: (n) => `${n} 分`,
   },
+  wrap: { label: "K 和 A", on: "K–A 相连：开", off: "K–A 相连：关" },
   contact: {
     name: "名字", optional: "（选填）", message: "留言", send: "发送留言", sending: "发送中…",
     sent: "留言已发送。", thanks: "谢谢你的来信。", error: "抱歉，留言没能发出去。请再试一次。",

@@ -907,7 +907,7 @@ export const de: Content = {
           </tbody>
         </table>
         <p>
-          Du magst Paare bilden? Probier <Link href={p("/mahjong")}>Mahjong Solitär</Link>.
+          Du magst Paare bilden? Probier <Link href={p("/mahjong")}>Mahjong Solitär</Link>. Lieber etwas Schnelleres mit Gipfeln aus Karten? Spiel <Link href={p("/tripeaks-solitaire")}>TriPeaks Solitär</Link>, bei dem du drei Gipfel abräumst, immer eine Karte höher oder tiefer.
         </p>
       </>
     ),
@@ -1231,7 +1231,7 @@ export const de: Content = {
   "/all-games": {
     title: "Alle Spiele – Patiencen und Kartenspiele",
     description:
-      "Alle kostenlosen Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, Spades, Hearts und Mahjong. Ohne Download und Anmeldung.",
+      "Alle Gratis-Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, TriPeaks, Spades, Hearts und Mahjong. Ohne Download.",
     h1: "Alle Spiele",
     lede: "Alle Spiele sind kostenlos und laufen im Browser, ohne Download und ohne Anmeldung.",
   },

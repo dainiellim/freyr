@@ -110,7 +110,9 @@ export default function Page() {
         </tbody>
       </table>
       <p>
-        Like matching pairs? Try <Link href="/mahjong">Mahjong Solitaire</Link>.
+        Like matching pairs? Try <Link href="/mahjong">Mahjong Solitaire</Link>. Prefer a faster game on a pyramid
+        layout? Play <Link href="/tripeaks-solitaire">TriPeaks Solitaire</Link>, where you clear three peaks one card
+        higher or lower.
       </p>
     </GamePage>
   );

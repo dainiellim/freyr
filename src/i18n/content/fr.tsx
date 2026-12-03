@@ -913,7 +913,7 @@ export const fr: Content = {
           </tbody>
         </table>
         <p>
-          Vous aimez associer ? Essayez le <Link href={p("/mahjong")}>Mahjong Solitaire</Link>.
+          Vous aimez associer ? Essayez le <Link href={p("/mahjong")}>Mahjong Solitaire</Link>. Envie d'un jeu plus rapide en forme de pics ? Jouez au <Link href={p("/tripeaks-solitaire")}>Solitaire TriPeaks</Link>, où l'on vide trois pics une carte au-dessus ou en dessous.
         </p>
       </>
     ),
@@ -1238,7 +1238,7 @@ export const fr: Content = {
   "/all-games": {
     title: "Tous les jeux – Solitaires et cartes gratuits",
     description:
-      "Tous les jeux gratuits de Zolitaire : Solitaire 1 et 3 cartes, Spider, FreeCell, Pyramide, Spades, Dame de pique et Mahjong. Sans téléchargement.",
+      "Tous les jeux gratuits de Zolitaire : Solitaire 1 et 3 cartes, Spider, FreeCell, Pyramide, TriPeaks, Spades, Dame de pique et Mahjong, sans inscription.",
     h1: "Tous les jeux",
     lede: "Tous les jeux sont gratuits et se jouent dans le navigateur, sans téléchargement ni inscription.",
   },
