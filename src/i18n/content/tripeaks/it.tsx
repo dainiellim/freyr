@@ -108,7 +108,7 @@ export const itTriPeaks: Content = {
           cambiano con il nome: carte di un punto superiore o inferiore e tre picchi da liberare.
         </p>
         <p>
-          È parente stretto del Solitario Golf, che usa la stessa regola «uno sopra o uno sotto» con sette colonne invece
+          È parente stretto del <Link href={p("/golf-solitaire")}>Solitario Golf</Link>, che usa la stessa regola «uno sopra o uno sotto» con sette colonne invece
           dei picchi, e del <Link href={p("/pyramid-solitaire")}>Solitario Piramide</Link>, che ha anche lui una piramide
           di carte ma si gioca togliendo coppie che sommano 13.
         </p>
@@ -143,6 +143,7 @@ export const itTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "Come giocare al Solitario TriPeaks (Tri Peaks)",
     description:
       "Impara a giocare al Solitario TriPeaks (Tri Peaks): i tre picchi, le carte di un punto superiore o inferiore, Re e Asso, il mazzo e le strategie per vincere.",
@@ -264,7 +265,7 @@ export const itTriPeaks: Content = {
         <p>
           Robert Hogue ha inventato il TriPeaks nel 1989, e grazie a Windows il gioco è arrivato a un pubblico enorme. Oggi
           fa parte della raccolta di solitari di Microsoft, insieme a Klondike, Spider, FreeCell e Piramide. Appartiene alla
-          stessa famiglia del Solitario Golf, che usa la stessa regola «uno sopra o uno sotto» con sette colonne scoperte.
+          stessa famiglia del <Link href={p("/golf-solitaire")}>Solitario Golf</Link>, che usa la stessa regola «uno sopra o uno sotto» con sette colonne scoperte.
         </p>
 
         <h2>Altri giochi da provare</h2>

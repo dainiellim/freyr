@@ -56,6 +56,9 @@ export const cs: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 volná pole", blurb: "Dvě volná pole: skutečná zkouška plánování." },
     "/freecell-1-cell": { name: "FreeCell 1 volné pole", blurb: "Jen jedno volné pole: FreeCell pro experty." },
     "/pyramid-solitaire": { name: "Pyramida", blurb: "Spojuj dvojice karet, které dají dohromady 13." },
+    "/tripeaks-solitaire": { name: "TriPeaks", blurb: "Rozeber tři vrcholy kartami o jedna výš nebo níž." },
+    "/golf-solitaire": { name: "Golf Solitaire", blurb: "Vyčisti sedm sloupců, karta o jedna výš nebo níž." },
+    "/putt-putt-solitaire": { name: "Putt Putt Solitaire", blurb: "Golf, ve kterém se spojují král a eso." },
     "/spades": { name: "Spades", blurb: "Hlášení štychů ve dvojici. Piky jsou vždy trumf." },
     "/hearts": { name: "Srdce", blurb: "Vyhýbej se srdcím a pikové dámě, nebo seber všechno." },
     "/mahjong": { name: "Mahjong", blurb: "Vyčisti hrací plochu, dvojici po dvojici." },
@@ -64,7 +67,7 @@ export const cs: Ui = {
     "/2048": { name: "2048", blurb: "Posouvej a spojuj kostky až do 2048." },
   },
   guideGame: {
-    "/": "Solitaire", "/spider-solitaire": "Pavouk", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramida",
+    "/": "Solitaire", "/spider-solitaire": "Pavouk", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramida", "/tripeaks-solitaire": "TriPeaks", "/golf-solitaire": "Golf Solitaire",
     "/spades": "Spades", "/hearts": "Srdce", "/mahjong": "Mahjong",
   },
   guides: {
@@ -72,6 +75,8 @@ export const cs: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Jak hrát Pavouka", blurb: "Dva balíčky, deset sloupců a rozdíl mezi hrou na 1, 2 a 4 barvy." },
     "/guides/how-to-play-freecell": { title: "Jak hrát FreeCell", blurb: "Volná pole, přesouvání postupek a plánování výhry od prvního tahu." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Jak hrát Pyramidu", blurb: "Dvojice se součtem 13, balíček a odhazovací hromádka a jak rozebrat pyramidu až na vrchol." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Jak hrát TriPeaks", blurb: "Karty o jedna výš nebo níž, tři vrcholy, král a eso a dlouhé postupky." },
+    "/guides/how-to-play-golf-solitaire": { title: "Jak hrát Golf Solitaire", blurb: "O jedna výš nebo níž, sedm otevřených sloupců, Putt Putt a skóre jako v golfu." },
     "/guides/how-to-play-spades": { title: "Jak hrát Spades", blurb: "Hlášení se spoluhráčem, nula (Nil), bodování a přebytky." },
     "/guides/how-to-play-hearts": { title: "Jak hrát Srdce", blurb: "Posílání karet, piková dáma, otevření srdcí a sebrání všech bodů." },
     "/guides/how-to-play-mahjong": { title: "Jak hrát Mahjong", blurb: "Volné kameny, barvy, větry a draci a jak vyčistit celou plochu." },
@@ -92,6 +97,14 @@ export const cs: Ui = {
     "freecell-layout": {
       alt: "Stůl FreeCell s popisky: čtyři volná pole, čtyři domečky a osm sloupců",
       caption: "Stůl FreeCell: čtyři volná pole vlevo nahoře, čtyři domečky vpravo nahoře a všech 52 karet lícem nahoru v osmi sloupcích.",
+    },
+    "golf-layout": {
+      alt: "Stůl Golf Solitaire s popisky: sedm sloupců po pěti otočených kartách, balíček a odhazovací hromádka",
+      caption: "Stůl Golf Solitaire: sedm sloupců po pěti kartách, všechny lícem nahoru, pod nimi balíček a odhazovací hromádka.",
+    },
+    "tripeaks-layout": {
+      alt: "Stůl TriPeaks s popisky: tři vrcholy karet lícem dolů, spodní řada deseti otočených karet, balíček a odhazovací hromádka",
+      caption: "Stůl TriPeaks: tři vrcholy z 18 karet lícem dolů nad řadou deseti otočených, pod nimi balíček a odhazovací hromádka.",
     },
     "pyramid-layout": {
       alt: "Stůl Pyramidy s popisky: pyramida z 28 karet, balíček, odhazovací hromádka a odebrané dvojice",
@@ -199,4 +212,6 @@ export const cs: Ui = {
     name: "Jméno", optional: "(nepovinné)", message: "Zpráva", send: "Odeslat zprávu", sending: "Odesílání…",
     sent: "Zpráva odeslána.", thanks: "Díky za zprávu.", error: "Zprávu se nepodařilo odeslat. Zkus to znovu.",
   },
+  golf: { title: "Golf", label: "Pravidla Golfu", classic: "Golf", puttPutt: "Putt Putt", left: "Zbývá" },
+  wrap: { label: "Král a eso", on: "Král–eso: ano", off: "Král–eso: ne" },
 };

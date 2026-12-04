@@ -54,6 +54,9 @@ export const zhTw: Ui = {
     "/freecell-2-cells": { name: "新接龍 2 暫存格", blurb: "兩個暫存格：真正考驗規劃能力。" },
     "/freecell-1-cell": { name: "新接龍 1 暫存格", blurb: "只有一個暫存格：高手專用。" },
     "/pyramid-solitaire": { name: "金字塔接龍", blurb: "把加起來等於 13 的兩張牌配成一對。" },
+    "/tripeaks-solitaire": { name: "三峰接龍", blurb: "出大 1 或小 1 的牌，清光三座山峰。" },
+    "/golf-solitaire": { name: "高爾夫接龍", blurb: "出大 1 或小 1 的牌，清光七列翻開的牌。" },
+    "/putt-putt-solitaire": { name: "Putt Putt 接龍", blurb: "K 和 A 相連的簡單版高爾夫接龍。" },
     "/spades": { name: "黑桃王", blurb: "和搭檔一起叫墩。黑桃永遠是王牌。" },
     "/hearts": { name: "傷心小棧", blurb: "躲開紅心和黑桃 Q，或者全收。" },
     "/mahjong": { name: "麻將連連看", blurb: "把沒被擋住的相同麻將牌兩兩消掉。" },
@@ -62,7 +65,7 @@ export const zhTw: Ui = {
     "/2048": { name: "2048", blurb: "滑動合併方塊，拼出 2048。" },
   },
   guideGame: {
-    "/": "接龍", "/spider-solitaire": "蜘蛛接龍", "/freecell": "新接龍", "/pyramid-solitaire": "金字塔接龍",
+    "/": "接龍", "/spider-solitaire": "蜘蛛接龍", "/freecell": "新接龍", "/pyramid-solitaire": "金字塔接龍", "/tripeaks-solitaire": "三峰接龍", "/golf-solitaire": "高爾夫接龍",
     "/spades": "黑桃王", "/hearts": "傷心小棧", "/mahjong": "麻將連連看",
   },
   guides: {
@@ -70,6 +73,8 @@ export const zhTw: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "蜘蛛接龍怎麼玩", blurb: "兩副牌、十列，以及單色、雙色和四色有什麼不同。" },
     "/guides/how-to-play-freecell": { title: "新接龍怎麼玩", blurb: "暫存格的用法、整串移動，以及從第一步開始規劃勝利。" },
     "/guides/how-to-play-pyramid-solitaire": { title: "金字塔接龍怎麼玩", blurb: "加起來等於 13 的牌對、牌堆和翻牌堆，以及怎麼清到塔頂。" },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "三峰接龍怎麼玩", blurb: "按大 1 或小 1 出牌、三座山峰、K 和 A 相連，還有怎麼連出長串。" },
+    "/guides/how-to-play-golf-solitaire": { title: "高爾夫接龍怎麼玩", blurb: "按大 1 或小 1 出牌、七列翻開的牌、Putt Putt 規則，還有像高爾夫一樣算分。" },
     "/guides/how-to-play-spades": { title: "黑桃王怎麼玩", blurb: "和搭檔叫牌、叫 0 墩（Nil）、計分和超墩。" },
     "/guides/how-to-play-hearts": { title: "傷心小棧怎麼玩", blurb: "傳牌、黑桃 Q、破紅心和全收。" },
     "/guides/how-to-play-mahjong": { title: "麻將連連看怎麼玩", blurb: "可拿的牌、牌的種類、風牌和三元牌，以及怎麼清空牌面。" },
@@ -90,6 +95,14 @@ export const zhTw: Ui = {
     "freecell-layout": {
       alt: "新接龍牌桌，標出了四個暫存格、四個收牌區和八個牌列",
       caption: "新接龍的牌桌：左上是四個暫存格，右上是四個收牌區，52 張牌全部正面朝上分成八列。",
+    },
+    "tripeaks-layout": {
+      alt: "三峰接龍牌桌，標出了背面朝上的三座山峰、最下面一排 10 張翻開的牌、牌堆和翻牌堆",
+      caption: "三峰接龍的牌桌：18 張背面朝上的牌組成三座山峰，下面壓著一排 10 張翻開的牌，牌堆和翻牌堆在下方。",
+    },
+    "golf-layout": {
+      alt: "高爾夫接龍牌桌，標出了七列、每列五張正面朝上的牌，以及牌堆和翻牌堆",
+      caption: "高爾夫接龍的牌桌：七列、每列五張，全部正面朝上，牌堆和翻牌堆在下方。",
     },
     "pyramid-layout": {
       alt: "金字塔接龍牌桌，標出了 28 張牌的金字塔、牌堆、翻牌堆和棄牌堆",
@@ -200,4 +213,6 @@ export const zhTw: Ui = {
     name: "名字", optional: "（選填）", message: "留言", send: "送出留言", sending: "傳送中…",
     sent: "留言已送出。", thanks: "謝謝你的來信。", error: "抱歉，留言沒能送出。請再試一次。",
   },
+  wrap: { label: "K 和 A", on: "K–A 相連：開", off: "K–A 相連：關" },
+  golf: { title: "高爾夫", label: "高爾夫規則", classic: "高爾夫", puttPutt: "Putt Putt", left: "剩餘" },
 };

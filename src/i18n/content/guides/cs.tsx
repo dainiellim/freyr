@@ -14,7 +14,7 @@ export const csGuides: Content = {
   "/guides": {
     title: "Návody: pravidla solitaire a karetních her",
     description:
-      "Návody krok za krokem k solitaire, Pavoukovi, FreeCell, Pyramidě, Spades, Srdcím a Mahjongu: rozložení karet, pravidla, bodování a strategie pro víc výher.",
+      "Návody krok za krokem k solitaire, Pavoukovi, FreeCell, Pyramidě, TriPeaks, Golfu, Spades, Srdcím a Mahjongu: rozložení, pravidla, bodování a strategie.",
     h1: "Jak hrát: návody",
     lede: "Pravidla, rozložení karet, bodování a strategie pro každou hru na Zolitaire, od prvního rozdání po další výhry.",
   },

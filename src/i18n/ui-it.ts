@@ -45,6 +45,8 @@ export const it: Ui = {
     "/freecell-1-cell": { name: "FreeCell 1 cella", blurb: "Una sola cella libera: FreeCell per esperti." },
     "/pyramid-solitaire": { name: "Solitario Piramide", blurb: "Abbina le carte che sommano 13." },
     "/tripeaks-solitaire": { name: "Solitario TriPeaks", blurb: "Libera tre picchi con carte di un punto superiore o inferiore." },
+    "/golf-solitaire": { name: "Solitario Golf", blurb: "Svuota sette colonne, una carta sopra o sotto." },
+    "/putt-putt-solitaire": { name: "Solitario Putt Putt", blurb: "Il Golf in cui Re e Asso sono collegati." },
     "/spades": { name: "Spades", blurb: "Dichiara le prese con il compagno. Picche è sempre briscola." },
     "/hearts": { name: "Cuori", blurb: "Evita i cuori e la Donna di picche, oppure prendili tutti." },
     "/mahjong": { name: "Mahjong", blurb: "Abbina le tessere libere e svuota il tavolo." },
@@ -53,7 +55,7 @@ export const it: Ui = {
     "/2048": { name: "2048", blurb: "Fai scorrere e unisci le tessere fino a 2048." },
   },
   guideGame: {
-    "/": "Solitario", "/spider-solitaire": "Solitario Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitario Piramide", "/tripeaks-solitaire": "Solitario TriPeaks",
+    "/": "Solitario", "/spider-solitaire": "Solitario Spider", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitario Piramide", "/tripeaks-solitaire": "Solitario TriPeaks", "/golf-solitaire": "Solitario Golf",
     "/spades": "Spades", "/hearts": "Cuori", "/mahjong": "Mahjong Solitario",
   },
   guides: {
@@ -62,6 +64,7 @@ export const it: Ui = {
     "/guides/how-to-play-freecell": { title: "Come giocare a FreeCell", blurb: "Le celle libere, spostare le scale e preparare la vittoria dalla prima mossa." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Come giocare a Solitario Piramide", blurb: "Le coppie che fanno 13, mazzo e scarti, e come liberare la cima." },
     "/guides/how-to-play-tripeaks-solitaire": { title: "Come giocare a Solitario TriPeaks", blurb: "Carte di un punto superiore o inferiore, i tre picchi, Re e Asso e le sequenze lunghe." },
+    "/guides/how-to-play-golf-solitaire": { title: "Come giocare al Solitario Golf", blurb: "Una carta sopra o sotto, sette colonne scoperte, il Putt Putt e il punteggio del golf." },
     "/guides/how-to-play-spades": { title: "Come giocare a Spades", blurb: "Dichiarare con il compagno, la dichiarazione 0 (Nil), il punteggio e le prese in più." },
     "/guides/how-to-play-hearts": { title: "Come giocare a Cuori (Hearts)", blurb: "Il passaggio delle carte, la Donna di picche, rompere i cuori e fare cappotto." },
     "/guides/how-to-play-mahjong": { title: "Come giocare a Mahjong Solitario", blurb: "Tessere libere, i semi, i venti e i draghi, e come svuotare il tavolo." },
@@ -86,6 +89,10 @@ export const it: Ui = {
     "pyramid-layout": {
       alt: "Tavolo del Solitario Piramide con la piramide di 28 carte, mazzo, scarti e pila delle coppie tolte indicati",
       caption: "Il tavolo del Solitario Piramide: una piramide di 28 carte, con mazzo e scarti in alto a sinistra e le coppie tolte a parte.",
+    },
+    "golf-layout": {
+      alt: "Tavolo del Solitario Golf con sette colonne di cinque carte scoperte, il mazzo e gli scarti indicati",
+      caption: "Il tavolo del Solitario Golf: sette colonne di cinque carte, tutte scoperte, con mazzo e scarti sotto.",
     },
     "tripeaks-layout": {
       alt: "Tavolo del Solitario TriPeaks con i tre picchi di carte coperte, la fila in basso di dieci carte scoperte, il mazzo e gli scarti indicati",
@@ -189,6 +196,7 @@ export const it: Ui = {
     winsMatch: (name) => `${name} vince la partita.`,
     pts: (n) => `${n} ${n === 1 ? "pt" : "pt"}`,
   },
+  golf: { title: "Golf", label: "Regole del Golf", classic: "Golf", puttPutt: "Putt Putt", left: "Rimaste" },
   wrap: { label: "Re e Asso", on: "Re–Asso: sì", off: "Re–Asso: no" },
   contact: {
     name: "Nome", optional: "(facoltativo)", message: "Messaggio", send: "Invia messaggio", sending: "Invio in corso…",

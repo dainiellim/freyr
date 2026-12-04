@@ -1231,7 +1231,7 @@ export const de: Content = {
   "/all-games": {
     title: "Alle Spiele – Patiencen und Kartenspiele",
     description:
-      "Alle Gratis-Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, TriPeaks, Spades, Hearts und Mahjong. Ohne Download.",
+      "Alle Gratis-Spiele von Zolitaire: Solitär mit 1 und 3 Karten, Spider, FreeCell, Pyramide, TriPeaks, Golf, Spades, Hearts und Mahjong. Ohne Download.",
     h1: "Alle Spiele",
     lede: "Alle Spiele sind kostenlos und laufen im Browser, ohne Download und ohne Anmeldung.",
   },

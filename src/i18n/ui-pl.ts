@@ -49,6 +49,9 @@ export const pl: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 komórki", blurb: "Dwie wolne komórki: prawdziwy test planowania." },
     "/freecell-1-cell": { name: "FreeCell 1 komórka", blurb: "Tylko jedna wolna komórka: FreeCell dla ekspertów." },
     "/pyramid-solitaire": { name: "Pasjans Piramida", blurb: "Łącz w pary karty, które razem dają 13." },
+    "/tripeaks-solitaire": { name: "Pasjans TriPeaks", blurb: "Rozbierz trzy szczyty kartami o jeden wyżej lub niżej." },
+    "/golf-solitaire": { name: "Pasjans Golf", blurb: "Opróżnij siedem kolumn, karta o jeden wyżej lub niżej." },
+    "/putt-putt-solitaire": { name: "Pasjans Putt Putt", blurb: "Golf, w którym król i as się łączą." },
     "/spades": { name: "Spades", blurb: "Deklaruj lewy razem z partnerem. Piki są zawsze atutem." },
     "/hearts": { name: "Kierki", blurb: "Unikaj kierów i damy pik albo zbierz wszystko naraz." },
     "/mahjong": { name: "Mahjong", blurb: "Oczyść planszę, para po parze." },
@@ -57,7 +60,7 @@ export const pl: Ui = {
     "/2048": { name: "2048", blurb: "Przesuwaj i łącz kafelki aż do 2048." },
   },
   guideGame: {
-    "/": "Pasjans", "/spider-solitaire": "Pasjans Pająk", "/freecell": "FreeCell", "/pyramid-solitaire": "Pasjans Piramida",
+    "/": "Pasjans", "/spider-solitaire": "Pasjans Pająk", "/freecell": "FreeCell", "/pyramid-solitaire": "Pasjans Piramida", "/tripeaks-solitaire": "Pasjans TriPeaks", "/golf-solitaire": "Pasjans Golf",
     "/spades": "Spades", "/hearts": "Kierki", "/mahjong": "Mahjong",
   },
   guides: {
@@ -65,6 +68,8 @@ export const pl: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Jak grać w Pasjansa Pająka", blurb: "Dwie talie, dziesięć kolumn i różnica między grą na 1, 2 i 4 kolory." },
     "/guides/how-to-play-freecell": { title: "Jak grać we FreeCell", blurb: "Wolne komórki, przenoszenie sekwencji i planowanie wygranej od pierwszego ruchu." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Jak grać w Pasjansa Piramidę", blurb: "Pary dające 13, talia i karty odkryte oraz jak rozebrać piramidę do samego szczytu." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Jak grać w Pasjansa TriPeaks", blurb: "Karty o jeden wyżej lub niżej, trzy szczyty, król i as oraz długie sekwencje." },
+    "/guides/how-to-play-golf-solitaire": { title: "Jak grać w Pasjansa Golf", blurb: "Karta o jeden wyżej lub niżej, siedem odkrytych kolumn, Putt Putt i punktacja jak w golfie." },
     "/guides/how-to-play-spades": { title: "Jak grać w Spades", blurb: "Deklaracje z partnerem, deklaracja 0 (Nil), punktacja i nadróbki." },
     "/guides/how-to-play-hearts": { title: "Jak grać w Kierki", blurb: "Oddawanie kart, dama pik, otwarcie kierów i zebranie wszystkich punktów." },
     "/guides/how-to-play-mahjong": { title: "Jak grać w Mahjong", blurb: "Wolne kamienie, kolory, wiatry i smoki oraz jak oczyścić planszę." },
@@ -85,6 +90,14 @@ export const pl: Ui = {
     "freecell-layout": {
       alt: "Stół FreeCell z podpisami: cztery wolne komórki, cztery stosy końcowe i osiem kolumn",
       caption: "Stół FreeCell: cztery wolne komórki w lewym górnym rogu, cztery stosy końcowe w prawym górnym rogu i wszystkie 52 karty odkryte w ośmiu kolumnach.",
+    },
+    "golf-layout": {
+      alt: "Stół Pasjansa Golf z opisami: siedem kolumn po pięć odkrytych kart, talia i karty odkryte",
+      caption: "Stół Pasjansa Golf: siedem kolumn po pięć kart, wszystkie odkryte, a pod nimi talia i karty odkryte.",
+    },
+    "tripeaks-layout": {
+      alt: "Stół Pasjansa TriPeaks z opisami: trzy szczyty zakrytych kart, dolny rząd dziesięciu odkrytych kart, talia i karty odkryte",
+      caption: "Stół TriPeaks: trzy szczyty z 18 zakrytych kart nad rzędem dziesięciu odkrytych, a pod nimi talia i karty odkryte.",
     },
     "pyramid-layout": {
       alt: "Stół Pasjansa Piramidy z podpisami: piramida z 28 kart, talia, karty odkryte i stos usuniętych par",
@@ -192,4 +205,6 @@ export const pl: Ui = {
     name: "Imię", optional: "(opcjonalnie)", message: "Wiadomość", send: "Wyślij wiadomość", sending: "Wysyłanie…",
     sent: "Wiadomość wysłana.", thanks: "Dziękujemy za wiadomość.", error: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
   },
+  golf: { title: "Golf", label: "Zasady Golfa", classic: "Golf", puttPutt: "Putt Putt", left: "Zostało" },
+  wrap: { label: "Król i as", on: "Król–as: tak", off: "Król–as: nie" },
 };

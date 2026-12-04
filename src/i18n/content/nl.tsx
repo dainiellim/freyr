@@ -902,7 +902,7 @@ export const nl: Content = {
           </tbody>
         </table>
         <p>
-          Hou je van paren maken? Probeer <Link href={p("/mahjong")}>Mahjong</Link>.
+          Hou je van paren maken? Probeer <Link href={p("/mahjong")}>Mahjong</Link>. Zin in iets snellers? Speel <Link href={p("/tripeaks-solitaire")}>TriPeaks Patience</Link>: leg kaarten één hoger of lager en ruim drie pieken op.
         </p>
       </>
     ),
@@ -1222,7 +1222,7 @@ export const nl: Content = {
   "/all-games": {
     title: "Alle spellen – patience en kaartspellen",
     description:
-      "Alle gratis spellen van Zolitaire: patience met 1 en 3 kaarten, Spider, FreeCell, Piramide, Spades, Hartenjagen en Mahjong. Zonder download en zonder account.",
+      "Alle gratis spellen van Zolitaire: patience met 1 en 3 kaarten, Spider, FreeCell, Piramide, TriPeaks, Golf, Spades, Hartenjagen en Mahjong. Zonder download.",
     h1: "Alle spellen",
     lede: "Alle spellen zijn gratis en werken in je browser, zonder download en zonder account.",
   },

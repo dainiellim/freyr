@@ -1223,7 +1223,7 @@ export const pt: Content = {
   "/all-games": {
     title: "Todos os jogos – Paciências e cartas grátis",
     description:
-      "Todos os jogos grátis do Zolitaire: Paciência 1 e 3 cartas, Spider, FreeCell, Pirâmide, TriPeaks, Spades, Copas e Mahjong. Sem download e sem cadastro.",
+      "Todos os jogos grátis do Zolitaire: Paciência 1 e 3 cartas, Spider, FreeCell, Pirâmide, TriPeaks, Golf, Spades, Copas e Mahjong. Sem download nem cadastro.",
     h1: "Todos os jogos",
     lede: "Todos os jogos são grátis e rodam no navegador, sem download e sem cadastro.",
   },

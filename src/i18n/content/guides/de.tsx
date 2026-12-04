@@ -13,7 +13,7 @@ export const deGuides: Content = {
   "/guides": {
     title: "Spielanleitungen für Kartenspiele",
     description:
-      "Schritt-für-Schritt-Anleitungen für Solitär, Spider, FreeCell, Pyramide, TriPeaks, Spades, Hearts und Mahjong: Aufbau, Regeln, Wertung, Strategie.",
+      "Schritt-für-Schritt-Anleitungen für Solitär, Spider, FreeCell, Pyramide, TriPeaks, Golf, Spades, Hearts und Mahjong: Aufbau, Regeln, Strategie.",
     h1: "So wird gespielt: Anleitungen",
     lede: "Regeln, Aufbau, Wertung und Strategie für jedes Spiel auf Zolitaire, vom ersten Austeilen bis zu mehr Siegen.",
   },

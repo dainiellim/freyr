@@ -899,7 +899,7 @@ export const no: Content = {
           </tbody>
         </table>
         <p>
-          Liker du å finne par? Prøv <Link href={p("/mahjong")}>Mahjong</Link>.
+          Liker du å finne par? Prøv <Link href={p("/mahjong")}>Mahjong</Link>. Lyst på noe raskere? Spill <Link href={p("/tripeaks-solitaire")}>TriPeaks-kabal</Link>: legg kort én høyere eller lavere og rydd tre topper.
         </p>
       </>
     ),
@@ -1216,7 +1216,7 @@ export const no: Content = {
   "/all-games": {
     title: "Alle spill – kabaler og kortspill",
     description:
-      "Alle gratis spill på Zolitaire: kabal med 1 og 3 kort, Edderkoppkabal, FreeCell, Pyramidekabal, Spades, Hjerter og Mahjong. Uten nedlasting og konto.",
+      "Gratis spill på Zolitaire: kabal med 1 og 3 kort, Edderkoppkabal, FreeCell, Pyramidekabal, TriPeaks, Golfkabal, Spades, Hjerter og Mahjong. Uten nedlasting.",
     h1: "Alle spill",
     lede: "Alle spillene er gratis og kjører i nettleseren, uten nedlasting og uten konto.",
   },

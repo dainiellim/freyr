@@ -48,6 +48,9 @@ export const nl: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 cellen", blurb: "Twee vrije cellen: een echte test van je planning." },
     "/freecell-1-cell": { name: "FreeCell 1 cel", blurb: "Maar één vrije cel: FreeCell voor experts." },
     "/pyramid-solitaire": { name: "Piramide Patience", blurb: "Maak paren die samen 13 zijn." },
+    "/tripeaks-solitaire": { name: "TriPeaks Patience", blurb: "Ruim drie pieken op met kaarten één hoger of lager." },
+    "/golf-solitaire": { name: "Golf Patience", blurb: "Maak zeven kolommen leeg, één kaart hoger of lager." },
+    "/putt-putt-solitaire": { name: "Putt Putt Patience", blurb: "Golf waarin heer en aas aansluiten." },
     "/spades": { name: "Spades", blurb: "Bied slagen samen met je partner. Schoppen is altijd troef." },
     "/hearts": { name: "Hartenjagen", blurb: "Ontloop de harten en de schoppenvrouw, of pak ze allemaal." },
     "/mahjong": { name: "Mahjong", blurb: "Maak het bord leeg, paar voor paar." },
@@ -56,7 +59,7 @@ export const nl: Ui = {
     "/2048": { name: "2048", blurb: "Schuif en combineer tegels tot 2048." },
   },
   guideGame: {
-    "/": "Patience", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Piramide Patience",
+    "/": "Patience", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Piramide Patience", "/tripeaks-solitaire": "TriPeaks Patience", "/golf-solitaire": "Golf Patience",
     "/spades": "Spades", "/hearts": "Hartenjagen", "/mahjong": "Mahjong",
   },
   guides: {
@@ -64,6 +67,8 @@ export const nl: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Zo speel je Spider Solitaire", blurb: "Twee spellen kaarten, tien kolommen en het verschil tussen 1, 2 en 4 kleuren." },
     "/guides/how-to-play-freecell": { title: "Zo speel je FreeCell", blurb: "Vrije cellen, reeksen verplaatsen en je winst plannen vanaf de eerste zet." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Zo speel je Piramide Patience", blurb: "Paren van 13, de stapel en de aflegstapel en hoe je de piramide tot de top afbreekt." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Zo speel je TriPeaks Patience", blurb: "Kaarten één hoger of lager, de drie pieken, heer en aas en lange reeksen." },
+    "/guides/how-to-play-golf-solitaire": { title: "Zo speel je Golf Patience", blurb: "Eén hoger of lager, zeven open kolommen, Putt Putt en scoren zoals bij golf." },
     "/guides/how-to-play-spades": { title: "Zo speel je Spades", blurb: "Bieden met je partner, het bod 0 (Nil), de puntentelling en overslagen." },
     "/guides/how-to-play-hearts": { title: "Zo speel je Hartenjagen", blurb: "Kaarten doorgeven, de schoppenvrouw, harten breken en alle punten pakken." },
     "/guides/how-to-play-mahjong": { title: "Zo speel je Mahjong", blurb: "Vrije stenen, de kleuren, winden en draken en hoe je het bord leegmaakt." },
@@ -84,6 +89,14 @@ export const nl: Ui = {
     "freecell-layout": {
       alt: "FreeCell-tafel met vier vrije cellen, vier eindstapels en acht kolommen, met labels",
       caption: "De FreeCell-tafel: vier vrije cellen linksboven, vier eindstapels rechtsboven en alle 52 kaarten open in acht kolommen.",
+    },
+    "golf-layout": {
+      alt: "Tafel van Golf Patience met zeven kolommen van vijf open kaarten, de stapel en de aflegstapel aangegeven",
+      caption: "De tafel van Golf Patience: zeven kolommen van vijf kaarten, allemaal open, met de stapel en de aflegstapel eronder.",
+    },
+    "tripeaks-layout": {
+      alt: "Tafel van TriPeaks Patience met de drie pieken van dichte kaarten, de onderste rij van tien open kaarten, de stapel en de aflegstapel aangegeven",
+      caption: "De tafel van TriPeaks: drie pieken van 18 dichte kaarten boven een rij van tien open kaarten, met de stapel en de aflegstapel eronder.",
     },
     "pyramid-layout": {
       alt: "Piramide Patience-tafel met de piramide van 28 kaarten, de stapel, de aflegstapel en de weggelegde paren, met labels",
@@ -192,4 +205,6 @@ export const nl: Ui = {
     name: "Naam", optional: "(optioneel)", message: "Bericht", send: "Bericht versturen", sending: "Versturen…",
     sent: "Bericht verstuurd.", thanks: "Bedankt voor je bericht.", error: "Je bericht kon niet worden verstuurd. Probeer het nog eens.",
   },
+  golf: { title: "Golf", label: "Regels van Golf", classic: "Golf", puttPutt: "Putt Putt", left: "Kaarten over" },
+  wrap: { label: "Heer en aas", on: "Heer–aas: aan", off: "Heer–aas: uit" },
 };

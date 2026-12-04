@@ -97,7 +97,7 @@ export const koTriPeaks: Content = {
           모두 같은 게임이에요. 트라이픽스는 1989년 Robert Hogue가 만들었고, Windows를 통해 수백만 명에게 알려졌으며, 지금은 Microsoft 솔리테어 컬렉션에도 들어 있어요. Tri Peaks나 Tri-Peaks로 쓰기도 하고, 카드가 쌓인 세 탑의 모양 때문에 Three Peaks, Triple Peaks, Tri Towers라고도 불러요. 이름이 달라도 규칙은 같아요. 하나 크거나 작은 카드를 내서 세 봉우리를 치우면 돼요.
         </p>
         <p>
-          가까운 게임으로는 같은 ‘하나 크거나 작게’ 규칙을 봉우리 대신 일곱 줄로 즐기는 골프 솔리테어와, 마찬가지로 카드를 피라미드 모양으로 쌓지만 합이 13인 짝을 치우는 <Link href={p("/pyramid-solitaire")}>피라미드 솔리테어</Link>가 있어요.
+          가까운 게임으로는 같은 ‘하나 크거나 작게’ 규칙을 봉우리 대신 일곱 줄로 즐기는 <Link href={p("/golf-solitaire")}>골프 솔리테어</Link>와, 마찬가지로 카드를 피라미드 모양으로 쌓지만 합이 13인 짝을 치우는 <Link href={p("/pyramid-solitaire")}>피라미드 솔리테어</Link>가 있어요.
         </p>
 
         <h2>K–A 연결: 켬과 끔</h2>
@@ -125,6 +125,7 @@ export const koTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "트라이픽스 솔리테어 하는 법과 규칙",
     description:
       "트라이픽스(Tri Peaks) 하는 법을 알려 드려요. 세 봉우리 배치, 하나 크거나 작은 카드 내기, K와 A 연결, 덱 쓰는 법과 이기는 공략까지 정리했어요.",
@@ -232,7 +233,7 @@ export const koTriPeaks: Content = {
 
         <h2>트라이픽스의 역사</h2>
         <p>
-          트라이픽스는 1989년 Robert Hogue가 만들었고, Windows를 통해 아주 많은 사람에게 알려졌어요. 지금은 클론다이크, 스파이더, 프리셀, 피라미드와 함께 Microsoft 솔리테어 컬렉션에 들어 있어요. 같은 ‘하나 크거나 작게’ 규칙을 앞면 일곱 줄로 즐기는 골프 솔리테어와 같은 가족이에요.
+          트라이픽스는 1989년 Robert Hogue가 만들었고, Windows를 통해 아주 많은 사람에게 알려졌어요. 지금은 클론다이크, 스파이더, 프리셀, 피라미드와 함께 Microsoft 솔리테어 컬렉션에 들어 있어요. 같은 ‘하나 크거나 작게’ 규칙을 앞면 일곱 줄로 즐기는 <Link href={p("/golf-solitaire")}>골프 솔리테어</Link>와 같은 가족이에요.
         </p>
 
         <h2>다른 게임도 해 보세요</h2>

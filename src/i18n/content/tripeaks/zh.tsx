@@ -97,7 +97,7 @@ export const zhTriPeaks: Content = {
           都是同一个游戏。三峰纸牌由 Robert Hogue 在 1989 年发明，借着 Windows 传到了数以百万计的玩家手里，现在也是微软纸牌合集里的游戏之一。它也写作 Tri Peaks 或 Tri-Peaks，中文还叫三峰接龙，英文因为三座牌塔的样子又叫 Three Peaks、Triple Peaks 或 Tri Towers。名字不同，规则一样：按大 1 或小 1 出牌，清空三座山峰。
         </p>
         <p>
-          和它最接近的有高尔夫纸牌，用的也是“大 1 或小 1”的规则，只是把山峰换成了七列；还有<Link href={p("/pyramid-solitaire")}>金字塔纸牌</Link>，同样把牌排成金字塔，但玩法是把相加等于 13 的两张牌配对消掉。
+          和它最接近的有<Link href={p("/golf-solitaire")}>高尔夫纸牌</Link>，用的也是“大 1 或小 1”的规则，只是把山峰换成了七列；还有<Link href={p("/pyramid-solitaire")}>金字塔纸牌</Link>，同样把牌排成金字塔，但玩法是把相加等于 13 的两张牌配对消掉。
         </p>
 
         <h2>K–A 相连：开还是关</h2>
@@ -125,6 +125,7 @@ export const zhTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "三峰纸牌怎么玩：规则和技巧",
     description:
       "三峰纸牌（Tri Peaks）怎么玩：三座山峰怎么发牌、怎样出大 1 或小 1的牌、K 和 A 能否相连、牌堆怎么用，以及多赢几局的技巧。",
@@ -232,7 +233,7 @@ export const zhTriPeaks: Content = {
 
         <h2>三峰纸牌的由来</h2>
         <p>
-          三峰纸牌由 Robert Hogue 在 1989 年发明，借着 Windows 被大量玩家认识。现在它和纸牌接龙（Klondike）、蜘蛛纸牌、空当接龙、金字塔纸牌一起收录在微软纸牌合集里。它和高尔夫纸牌是一家人，高尔夫纸牌用的也是“大 1 或小 1”的规则，只是摆成七列明牌。
+          三峰纸牌由 Robert Hogue 在 1989 年发明，借着 Windows 被大量玩家认识。现在它和纸牌接龙（Klondike）、蜘蛛纸牌、空当接龙、金字塔纸牌一起收录在微软纸牌合集里。它和<Link href={p("/golf-solitaire")}>高尔夫纸牌</Link>是一家人，高尔夫纸牌用的也是“大 1 或小 1”的规则，只是摆成七列明牌。
         </p>
 
         <h2>再试试别的游戏</h2>

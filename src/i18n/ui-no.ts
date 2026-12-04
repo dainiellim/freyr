@@ -52,6 +52,9 @@ export const no: Ui = {
     "/freecell-2-cells": { name: "FreeCell 2 celler", blurb: "To ledige celler: en ekte test av planleggingen." },
     "/freecell-1-cell": { name: "FreeCell 1 celle", blurb: "Bare én ledig celle: FreeCell for eksperter." },
     "/pyramid-solitaire": { name: "Pyramidekabal", blurb: "Legg sammen par av kort som blir 13." },
+    "/tripeaks-solitaire": { name: "TriPeaks-kabal", blurb: "Rydd tre topper med kort én høyere eller lavere." },
+    "/golf-solitaire": { name: "Golfkabal", blurb: "Tøm sju kolonner, ett kort opp eller ned." },
+    "/putt-putt-solitaire": { name: "Putt Putt-kabal", blurb: "Golf der konge og ess henger sammen." },
     "/spades": { name: "Spades", blurb: "By på stikk sammen med makkeren. Spar er alltid trumf." },
     "/hearts": { name: "Hjerter", blurb: "Unngå hjerter og spar dame, eller ta alt." },
     "/mahjong": { name: "Mahjong", blurb: "Rydd brettet, ett par om gangen." },
@@ -60,7 +63,7 @@ export const no: Ui = {
     "/2048": { name: "2048", blurb: "Skyv og slå sammen brikkene til 2048." },
   },
   guideGame: {
-    "/": "Kabal", "/spider-solitaire": "Edderkoppkabal", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramidekabal",
+    "/": "Kabal", "/spider-solitaire": "Edderkoppkabal", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramidekabal", "/tripeaks-solitaire": "TriPeaks-kabal", "/golf-solitaire": "Golfkabal",
     "/spades": "Spades", "/hearts": "Hjerter", "/mahjong": "Mahjong",
   },
   guides: {
@@ -68,6 +71,8 @@ export const no: Ui = {
     "/guides/how-to-play-spider-solitaire": { title: "Slik spiller du Edderkoppkabal", blurb: "To kortstokker, ti kolonner og forskjellen på 1, 2 og 4 farger." },
     "/guides/how-to-play-freecell": { title: "Slik spiller du FreeCell", blurb: "Ledige celler, flytting av rekker og planlegging av seieren fra første trekk." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Slik spiller du Pyramidekabal", blurb: "Par som blir 13, bunken og kastebunken, og hvordan du rydder pyramiden helt til toppen." },
+    "/guides/how-to-play-tripeaks-solitaire": { title: "Slik spiller du TriPeaks-kabal", blurb: "Kort én høyere eller lavere, de tre toppene, konge og ess og lange rekker." },
+    "/guides/how-to-play-golf-solitaire": { title: "Slik spiller du Golfkabal", blurb: "Én opp eller ned, sju åpne kolonner, Putt Putt og poeng som i golf." },
     "/guides/how-to-play-spades": { title: "Slik spiller du Spades", blurb: "Bud med makkeren, null (Nil), poengberegning og overstikk." },
     "/guides/how-to-play-hearts": { title: "Slik spiller du Hjerter", blurb: "Utveksling av kort, spar dame, når hjerter er brutt og å ta alle poengene." },
     "/guides/how-to-play-mahjong": { title: "Slik spiller du Mahjong", blurb: "Frie brikker, farger, vinder og drager, og hvordan du rydder brettet." },
@@ -88,6 +93,14 @@ export const no: Ui = {
     "freecell-layout": {
       alt: "FreeCell-bordet med merkelapper: fire ledige celler, fire grunnbunker og åtte kolonner",
       caption: "FreeCell-bordet: fire ledige celler øverst til venstre, fire grunnbunker øverst til høyre og alle 52 kort med billedsiden opp i åtte kolonner.",
+    },
+    "golf-layout": {
+      alt: "Golfkabal med merkelapper: sju kolonner med fem åpne kort, bunken og kastebunken",
+      caption: "Golfkabalen: sju kolonner med fem kort, alle åpne, med bunken og kastebunken under.",
+    },
+    "tripeaks-layout": {
+      alt: "TriPeaks-kabal med merkelapper: tre topper med skjulte kort, nederste rad med ti åpne kort, bunken og kastebunken",
+      caption: "TriPeaks-kabalen: tre topper med 18 skjulte kort over en rad med ti åpne, med bunken og kastebunken under.",
     },
     "pyramid-layout": {
       alt: "Pyramidekabal med merkelapper: pyramiden på 28 kort, bunken, kastebunken og fjernede par",
@@ -195,4 +208,6 @@ export const no: Ui = {
     name: "Navn", optional: "(valgfritt)", message: "Melding", send: "Send melding", sending: "Sender…",
     sent: "Meldingen er sendt.", thanks: "Takk for meldingen.", error: "Kunne ikke sende meldingen. Prøv igjen.",
   },
+  golf: { title: "Golf", label: "Regler for Golf", classic: "Golf", puttPutt: "Putt Putt", left: "Kort igjen" },
+  wrap: { label: "Konge og ess", on: "Konge–ess: på", off: "Konge–ess: av" },
 };

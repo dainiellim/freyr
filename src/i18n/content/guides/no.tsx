@@ -14,7 +14,7 @@ export const noGuides: Content = {
   "/guides": {
     title: "Veiledninger: regler for kabal og kortspill",
     description:
-      "Steg-for-steg-veiledninger til kabal, Edderkoppkabal, FreeCell, Pyramidekabal, Spades, Hjerter og Mahjong: opplegging, regler, poeng og strategi.",
+      "Veiledninger til kabal, Edderkoppkabal, FreeCell, Pyramidekabal, TriPeaks, Golfkabal, Spades, Hjerter og Mahjong: opplegging, regler, poeng og strategi.",
     h1: "Slik spiller du: veiledninger",
     lede: "Regler, opplegging, poengberegning og strategi for hvert spill på Zolitaire, fra første utdeling til neste seier.",
   },

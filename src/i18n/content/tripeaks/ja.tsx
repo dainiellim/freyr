@@ -97,7 +97,7 @@ export const jaTriPeaks: Content = {
           どれも同じゲームです。トライピークスは1989年に Robert Hogue が考案し、Windows を通じて何百万人ものプレイヤーに広まりました。今では Microsoft のソリティアコレクションにも入っています。Tri Peaks や Tri-Peaks と書かれることもあり、カードの3つの塔の形から Three Peaks、Triple Peaks、Tri Towers とも呼ばれます。名前が違ってもルールは同じで、1つ上か1つ下のカードを出して3つのピークを崩します。
         </p>
         <p>
-          近い仲間には、同じ「1つ上か1つ下」のルールをピークではなく7列で遊ぶゴルフと、同じくカードをピラミッド形に並べ、合計13になるペアを取り除く<Link href={p("/pyramid-solitaire")}>ピラミッド</Link>があります。
+          近い仲間には、同じ「1つ上か1つ下」のルールをピークではなく7列で遊ぶ<Link href={p("/golf-solitaire")}>ゴルフ</Link>と、同じくカードをピラミッド形に並べ、合計13になるペアを取り除く<Link href={p("/pyramid-solitaire")}>ピラミッド</Link>があります。
         </p>
 
         <h2>K–A接続：ありとなし</h2>
@@ -125,6 +125,7 @@ export const jaTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "トライピークスの遊び方｜ルールとコツ",
     description:
       "トライピークス（Tri Peaks）の遊び方を解説。3つのピークの並べ方、1つ上か下のカードの出し方、K と A のつなぎ方、山札の使い方と勝つための攻略法。",
@@ -232,7 +233,7 @@ export const jaTriPeaks: Content = {
 
         <h2>トライピークスの歴史</h2>
         <p>
-          1989年に Robert Hogue が考案したトライピークスは、Windows をきっかけに広く知られるようになりました。今では Microsoft のソリティアコレクションに、クロンダイク、スパイダー、フリーセル、ピラミッドと並んで入っています。同じ「1つ上か1つ下」のルールを表向きの7列で遊ぶゴルフと同じ仲間です。
+          1989年に Robert Hogue が考案したトライピークスは、Windows をきっかけに広く知られるようになりました。今では Microsoft のソリティアコレクションに、クロンダイク、スパイダー、フリーセル、ピラミッドと並んで入っています。同じ「1つ上か1つ下」のルールを表向きの7列で遊ぶ<Link href={p("/golf-solitaire")}>ゴルフ ソリティア</Link>と同じ仲間です。
         </p>
 
         <h2>ほかのゲームも遊んでみる</h2>

@@ -108,7 +108,7 @@ export const frTriPeaks: Content = {
           les « trois pics ». Les règles ne changent pas avec le nom : une carte au-dessus ou en dessous, trois pics à vider.
         </p>
         <p>
-          C'est un proche cousin du Solitaire Golf, qui applique la même règle « un de plus ou un de moins » sur sept
+          C'est un proche cousin du <Link href={p("/golf-solitaire")}>Solitaire Golf</Link>, qui applique la même règle « un de plus ou un de moins » sur sept
           colonnes au lieu de pics, et du <Link href={p("/pyramid-solitaire")}>Solitaire Pyramide</Link>, qui a lui aussi
           une pyramide de cartes mais où l'on retire des paires qui font 13.
         </p>
@@ -143,6 +143,7 @@ export const frTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "Règles du Solitaire TriPeaks (Tri Peaks)",
     description:
       "Apprenez à jouer au Solitaire TriPeaks (Tri Peaks) : les trois pics, une carte au-dessus ou en dessous, le Roi et l'As, la pioche et nos stratégies.",
@@ -268,7 +269,7 @@ export const frTriPeaks: Content = {
         <p>
           Robert Hogue a inventé le TriPeaks en 1989, et Windows l'a fait découvrir à un très large public. Il fait
           aujourd'hui partie de la collection de solitaires de Microsoft, aux côtés du Klondike, du Spider, du FreeCell et
-          de la Pyramide. Il appartient à la même famille que le Solitaire Golf, qui applique la même règle « un de plus ou
+          de la Pyramide. Il appartient à la même famille que le <Link href={p("/golf-solitaire")}>Solitaire Golf</Link>, qui applique la même règle « un de plus ou
           un de moins » sur sept colonnes visibles.
         </p>
 

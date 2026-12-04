@@ -813,7 +813,7 @@ export const zhTw: Content = {
           </tbody>
         </table>
         <p>
-          喜歡配對？試試<Link href={p("/mahjong")}>麻將連連看</Link>。
+          喜歡配對？試試<Link href={p("/mahjong")}>麻將連連看</Link>。想玩節奏更快的，就來一局<Link href={p("/tripeaks-solitaire")}>三峰接龍</Link>：出大 1 或小 1 的牌，清光三座山峰。
         </p>
       </>
     ),
@@ -1113,7 +1113,7 @@ export const zhTw: Content = {
   "/all-games": {
     title: "全部遊戲：免費接龍和撲克牌遊戲",
     description:
-      "Zolitaire 的全部免費遊戲：接龍（翻 1 張和翻 3 張）、蜘蛛接龍、新接龍、金字塔接龍、黑桃王、傷心小棧和麻將連連看。在瀏覽器裡直接玩，不用註冊。",
+      "Zolitaire 的全部免費遊戲：接龍（翻 1 張和翻 3 張）、蜘蛛接龍、新接龍、金字塔接龍、三峰接龍、高爾夫接龍、黑桃王、傷心小棧和麻將連連看，不用註冊。",
     h1: "全部遊戲",
     lede: "所有遊戲都免費，在瀏覽器裡直接玩，不用下載，不用註冊。",
   },

@@ -109,7 +109,7 @@ export const deTriPeaks: Content = {
           Die Regeln ändern sich mit dem Namen nicht: eine Karte höher oder tiefer, drei Gipfel zum Abräumen.
         </p>
         <p>
-          Eng verwandt ist Golf Solitär, das dieselbe Regel „eins höher oder tiefer“ mit sieben Spalten statt Gipfeln
+          Eng verwandt ist <Link href={p("/golf-solitaire")}>Golf Solitär</Link>, das dieselbe Regel „eins höher oder tiefer“ mit sieben Spalten statt Gipfeln
           nutzt, und <Link href={p("/pyramid-solitaire")}>Pyramide Solitär</Link>, das ebenfalls eine Pyramide aus Karten
           hat, aber mit Paaren gespielt wird, die zusammen 13 ergeben.
         </p>
@@ -144,6 +144,7 @@ export const deTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "TriPeaks Solitär Regeln & Anleitung (Tri Peaks)",
     description:
       "Lerne TriPeaks Solitär (Tri Peaks): die drei Gipfel, eine Karte höher oder tiefer, König und Ass, der Talon und Strategien für lange Reihen.",
@@ -269,7 +270,7 @@ export const deTriPeaks: Content = {
         <p>
           Robert Hogue hat TriPeaks 1989 erfunden, und über Windows erreichte das Spiel ein riesiges Publikum. Heute gehört
           es zur Solitär-Sammlung von Microsoft, neben Klondike, Spider, FreeCell und Pyramide. Es gehört zur selben
-          Familie wie Golf Solitär, das dieselbe Regel „eins höher oder tiefer“ mit sieben offenen Spalten nutzt.
+          Familie wie <Link href={p("/golf-solitaire")}>Golf Solitär</Link>, das dieselbe Regel „eins höher oder tiefer“ mit sieben offenen Spalten nutzt.
         </p>
 
         <h2>Weitere Spiele zum Ausprobieren</h2>

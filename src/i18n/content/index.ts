@@ -34,25 +34,43 @@ import { itTriPeaks } from "./tripeaks/it";
 import { jaTriPeaks } from "./tripeaks/ja";
 import { koTriPeaks } from "./tripeaks/ko";
 import { zhTriPeaks } from "./tripeaks/zh";
+import { esGolf } from "./golf/es";
+import { ptGolf } from "./golf/pt";
+import { deGolf } from "./golf/de";
+import { frGolf } from "./golf/fr";
+import { itGolf } from "./golf/it";
+import { jaGolf } from "./golf/ja";
+import { koGolf } from "./golf/ko";
+import { zhGolf } from "./golf/zh";
+import { zhTwGolf } from "./golf/zh-tw";
+import { zhTwTriPeaks } from "./tripeaks/zh-tw";
+import { plTriPeaks } from "./tripeaks/pl";
+import { plGolf } from "./golf/pl";
+import { nlTriPeaks } from "./tripeaks/nl";
+import { nlGolf } from "./golf/nl";
+import { csTriPeaks } from "./tripeaks/cs";
+import { csGolf } from "./golf/cs";
+import { noTriPeaks } from "./tripeaks/no";
+import { noGolf } from "./golf/no";
 
 /**
  * Every translated page, by language. A language's pages go in i18n/content/<code>.tsx and are
  * added here; the language goes live when it's also added to LIVE in i18n/locales.ts.
  */
 export const CONTENT: Record<Translation, Content> = {
-  es: { ...es, ...esGuides, ...esTriPeaks },
-  pt: { ...pt, ...ptGuides, ...ptTriPeaks },
-  de: { ...de, ...deGuides, ...deTriPeaks },
-  fr: { ...fr, ...frGuides, ...frTriPeaks },
-  it: { ...it, ...itGuides, ...itTriPeaks },
-  ja: { ...ja, ...jaGuides, ...jaTriPeaks },
-  ko: { ...ko, ...koGuides, ...koTriPeaks },
-  zh: { ...zh, ...zhGuides, ...zhTriPeaks },
-  "zh-tw": { ...zhTw, ...zhTwGuides },
-  pl: { ...pl, ...plGuides },
-  nl: { ...nl, ...nlGuides },
-  cs: { ...cs, ...csGuides },
-  no: { ...no, ...noGuides },
+  es: { ...es, ...esGuides, ...esTriPeaks, ...esGolf },
+  pt: { ...pt, ...ptGuides, ...ptTriPeaks, ...ptGolf },
+  de: { ...de, ...deGuides, ...deTriPeaks, ...deGolf },
+  fr: { ...fr, ...frGuides, ...frTriPeaks, ...frGolf },
+  it: { ...it, ...itGuides, ...itTriPeaks, ...itGolf },
+  ja: { ...ja, ...jaGuides, ...jaTriPeaks, ...jaGolf },
+  ko: { ...ko, ...koGuides, ...koTriPeaks, ...koGolf },
+  zh: { ...zh, ...zhGuides, ...zhTriPeaks, ...zhGolf },
+  "zh-tw": { ...zhTw, ...zhTwGuides, ...zhTwTriPeaks, ...zhTwGolf },
+  pl: { ...pl, ...plGuides, ...plTriPeaks, ...plGolf },
+  nl: { ...nl, ...nlGuides, ...nlTriPeaks, ...nlGolf },
+  cs: { ...cs, ...csGuides, ...csTriPeaks, ...csGolf },
+  no: { ...no, ...noGuides, ...noTriPeaks, ...noGolf },
 };
 
 /**

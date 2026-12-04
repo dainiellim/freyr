@@ -47,6 +47,8 @@ export const fr: Ui = {
     "/freecell-1-cell": { name: "FreeCell 1 cellule", blurb: "Une seule cellule libre : le FreeCell des experts." },
     "/pyramid-solitaire": { name: "Solitaire Pyramide", blurb: "Associez les cartes dont la somme fait 13." },
     "/tripeaks-solitaire": { name: "Solitaire TriPeaks", blurb: "Videz trois pics, une carte au-dessus ou en dessous." },
+    "/golf-solitaire": { name: "Solitaire Golf", blurb: "Videz sept colonnes, une carte au-dessus ou en dessous." },
+    "/putt-putt-solitaire": { name: "Solitaire Putt Putt", blurb: "Le Golf où le Roi et l'As s'enchaînent." },
     "/spades": { name: "Spades", blurb: "Annoncez vos plis avec un partenaire. Pique est toujours atout." },
     "/hearts": { name: "Dame de pique", blurb: "Évitez les cœurs et la Dame de pique, ou prenez tout." },
     "/mahjong": { name: "Mahjong", blurb: "Associez les tuiles libres par paires pour vider le plateau." },
@@ -55,7 +57,7 @@ export const fr: Ui = {
     "/2048": { name: "2048", blurb: "Faites glisser et fusionnez les tuiles jusqu'à 2048." },
   },
   guideGame: {
-    "/": "Solitaire", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitaire Pyramide", "/tripeaks-solitaire": "Solitaire TriPeaks",
+    "/": "Solitaire", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Solitaire Pyramide", "/tripeaks-solitaire": "Solitaire TriPeaks", "/golf-solitaire": "Solitaire Golf",
     "/spades": "Spades", "/hearts": "Dame de pique", "/mahjong": "Mahjong Solitaire",
   },
   guides: {
@@ -64,6 +66,7 @@ export const fr: Ui = {
     "/guides/how-to-play-freecell": { title: "Comment jouer au FreeCell", blurb: "Les cellules libres, déplacer des suites et préparer la victoire dès le premier coup." },
     "/guides/how-to-play-pyramid-solitaire": { title: "Comment jouer au Solitaire Pyramide", blurb: "Les paires qui font 13, la pioche et la défausse, et dégager le sommet." },
     "/guides/how-to-play-tripeaks-solitaire": { title: "Comment jouer au Solitaire TriPeaks", blurb: "Une carte au-dessus ou en dessous, les trois pics, le Roi et l'As, et les longues suites." },
+    "/guides/how-to-play-golf-solitaire": { title: "Comment jouer au Solitaire Golf", blurb: "Une carte au-dessus ou en dessous, sept colonnes ouvertes, le Putt Putt et le score façon golf." },
     "/guides/how-to-play-spades": { title: "Comment jouer au Spades", blurb: "Annoncer avec son partenaire, l'annonce 0 (Nil), le décompte et les plis en trop." },
     "/guides/how-to-play-hearts": { title: "Comment jouer à la Dame de pique (Hearts)", blurb: "Le passage de cartes, la Dame de pique, ouvrir les cœurs et le grand chelem." },
     "/guides/how-to-play-mahjong": { title: "Comment jouer au Mahjong Solitaire", blurb: "Les tuiles libres, les familles, les vents et les dragons, et vider le plateau." },
@@ -92,6 +95,10 @@ export const fr: Ui = {
     "tripeaks-layout": {
       alt: "Table du Solitaire TriPeaks avec les trois pics de cartes face cachée, la rangée du bas de dix cartes visibles, la pioche et la défausse légendées",
       caption: "La table du TriPeaks : trois pics de 18 cartes face cachée au-dessus d'une rangée de dix cartes visibles, avec la pioche et la défausse en dessous.",
+    },
+    "golf-layout": {
+      alt: "Table du Solitaire Golf avec sept colonnes de cinq cartes face visible, la pioche et la défausse indiquées",
+      caption: "La table du Solitaire Golf : sept colonnes de cinq cartes, toutes face visible, avec la pioche et la défausse en dessous.",
     },
   },
   table: {
@@ -192,6 +199,7 @@ export const fr: Ui = {
     pts: (n) => `${n} ${n === 1 ? "pt" : "pts"}`,
   },
   wrap: { label: "Roi et As", on: "Roi–As : oui", off: "Roi–As : non" },
+  golf: { title: "Golf", label: "Règles du Golf", classic: "Golf", puttPutt: "Putt Putt", left: "Restantes" },
   contact: {
     name: "Nom", optional: "(facultatif)", message: "Message", send: "Envoyer le message", sending: "Envoi…",
     sent: "Message envoyé.", thanks: "Merci de nous avoir écrit.", error: "Désolé, le message n'a pas pu être envoyé. Veuillez réessayer.",

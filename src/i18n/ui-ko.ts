@@ -68,6 +68,8 @@ export const ko: Ui = {
     "/freecell-1-cell": { name: "프리셀 1칸", blurb: "임시 칸 하나. 고수를 위한 프리셀." },
     "/pyramid-solitaire": { name: "피라미드", blurb: "합이 13인 카드 두 장을 짝지어요." },
     "/tripeaks-solitaire": { name: "트라이픽스", blurb: "하나 크거나 작은 카드로 세 봉우리를 치워요." },
+    "/golf-solitaire": { name: "골프 솔리테어", blurb: "하나 크거나 작은 카드로 일곱 줄을 치워요." },
+    "/putt-putt-solitaire": { name: "퍼트퍼트 솔리테어", blurb: "K와 A가 이어지는 쉬운 골프." },
     "/spades": { name: "스페이드", blurb: "파트너와 트릭 수를 비드해요. 스페이드는 언제나 으뜸패." },
     "/hearts": { name: "하트", blurb: "하트와 스페이드 Q를 피하거나, 전부 가져오는 문샷." },
     "/mahjong": { name: "마작 솔리테어", blurb: "열린 패를 두 개씩 짝지어 판을 비우세요." },
@@ -76,7 +78,7 @@ export const ko: Ui = {
     "/2048": { name: "2048", blurb: "타일을 밀고 합쳐서 2048을 만드세요." },
   },
   guideGame: {
-    "/": "솔리테어", "/spider-solitaire": "스파이더 카드놀이", "/freecell": "프리셀", "/pyramid-solitaire": "피라미드", "/tripeaks-solitaire": "트라이픽스",
+    "/": "솔리테어", "/spider-solitaire": "스파이더 카드놀이", "/freecell": "프리셀", "/pyramid-solitaire": "피라미드", "/tripeaks-solitaire": "트라이픽스", "/golf-solitaire": "골프 솔리테어",
     "/spades": "스페이드", "/hearts": "하트", "/mahjong": "마작 솔리테어",
   },
   guides: {
@@ -85,6 +87,7 @@ export const ko: Ui = {
     "/guides/how-to-play-freecell": { title: "프리셀 하는 법", blurb: "임시 칸, 여러 장 옮기기, 첫 수부터 승리를 계획하는 법." },
     "/guides/how-to-play-pyramid-solitaire": { title: "피라미드 하는 법", blurb: "합이 13인 짝, 덱과 넘긴 카드, 꼭대기까지 치우는 법." },
     "/guides/how-to-play-tripeaks-solitaire": { title: "트라이픽스 하는 법", blurb: "하나 크거나 작은 카드 내기, 세 봉우리, K와 A 연결, 길게 이어 내는 법." },
+    "/guides/how-to-play-golf-solitaire": { title: "골프 솔리테어 하는 법", blurb: "하나 크거나 작은 카드, 앞면 일곱 줄, 퍼트퍼트, 골프처럼 세는 점수." },
     "/guides/how-to-play-spades": { title: "스페이드 하는 법", blurb: "파트너와 비드하기, 0 비드(닐), 점수와 초과 트릭." },
     "/guides/how-to-play-hearts": { title: "하트 하는 법", blurb: "카드 넘기기, 스페이드 Q, 하트 깨기, 문샷." },
     "/guides/how-to-play-mahjong": { title: "마작 솔리테어 하는 법", blurb: "열린 패, 패의 종류, 바람패와 삼원패, 판을 비우는 법." },
@@ -109,6 +112,10 @@ export const ko: Ui = {
     "pyramid-layout": {
       alt: "28장 피라미드, 덱, 넘긴 카드, 치운 카드 더미에 이름을 붙인 피라미드 판",
       caption: "피라미드 판: 28장짜리 피라미드, 왼쪽 위의 덱과 넘긴 카드, 그리고 치운 짝을 모아 두는 더미가 있어요.",
+    },
+    "golf-layout": {
+      alt: "앞면 카드 다섯 장씩 일곱 줄과, 덱과 넘긴 카드에 이름을 붙인 골프 솔리테어 판",
+      caption: "골프 솔리테어 판: 모두 앞면인 다섯 장씩 일곱 줄이 있고, 그 아래에 덱과 넘긴 카드가 있어요.",
     },
     "tripeaks-layout": {
       alt: "뒷면 카드로 된 세 봉우리, 앞면 10장으로 된 맨 아랫줄, 덱과 넘긴 카드에 이름을 붙인 트라이픽스 판",
@@ -215,6 +222,7 @@ export const ko: Ui = {
     winsMatch: (name) => `${name}의 승리예요.`,
     pts: (n) => `${n}점`,
   },
+  golf: { title: "골프", label: "골프 규칙", classic: "골프", puttPutt: "퍼트퍼트", left: "남은 카드" },
   wrap: { label: "K와 A", on: "K–A 연결: 켬", off: "K–A 연결: 끔" },
   contact: {
     name: "이름", optional: "(선택)", message: "메시지", send: "메시지 보내기", sending: "보내는 중…",

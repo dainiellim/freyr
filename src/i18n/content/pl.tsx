@@ -903,7 +903,7 @@ export const pl: Content = {
           </tbody>
         </table>
         <p>
-          Lubisz łączyć w pary? Spróbuj <Link href={p("/mahjong")}>Mahjonga</Link>.
+          Lubisz łączyć w pary? Spróbuj <Link href={p("/mahjong")}>Mahjonga</Link>. Wolisz coś szybszego? Zagraj w <Link href={p("/tripeaks-solitaire")}>Pasjansa TriPeaks</Link>: odkładaj karty o jeden wyżej lub niżej i rozbierz trzy szczyty.
         </p>
       </>
     ),
@@ -1224,7 +1224,7 @@ export const pl: Content = {
   "/all-games": {
     title: "Wszystkie gry – pasjanse i gry karciane",
     description:
-      "Wszystkie darmowe gry Zolitaire: pasjans z dobieraniem po 1 i 3 karty, Pająk, FreeCell, Piramida, Spades, Kierki i Mahjong. Bez pobierania i bez rejestracji.",
+      "Darmowe gry Zolitaire: pasjans po 1 i 3 karty, Pająk, FreeCell, Piramida, TriPeaks, Golf, Spades, Kierki i Mahjong. Bez pobierania i rejestracji.",
     h1: "Wszystkie gry",
     lede: "Wszystkie gry są darmowe i działają w przeglądarce, bez pobierania i bez rejestracji.",
   },

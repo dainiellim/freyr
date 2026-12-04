@@ -13,7 +13,7 @@ export const nlGuides: Content = {
   "/guides": {
     title: "Spelregels en uitleg voor kaartspellen",
     description:
-      "Stap-voor-stap uitleg voor Patience, Spider, FreeCell, Piramide, Spades, Hartenjagen en Mahjong: opstelling, regels, puntentelling en strategie.",
+      "Stap-voor-stap uitleg voor Patience, Spider, FreeCell, Piramide, TriPeaks, Golf, Spades, Hartenjagen en Mahjong: opstelling, regels, punten en strategie.",
     h1: "Zo speel je: uitleg en spelregels",
     lede: "Regels, opstelling, puntentelling en strategie voor elk spel op Zolitaire, van de eerste deling tot vaker winnen.",
   },

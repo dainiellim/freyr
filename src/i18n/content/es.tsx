@@ -1223,7 +1223,7 @@ export const es: Content = {
   "/all-games": {
     title: "Todos los juegos – Solitarios y cartas gratis",
     description:
-      "Todos los juegos gratis de Zolitaire: Solitario de 1 y 3 cartas, Spider, FreeCell, Pirámide, TriPeaks, Spades, Corazones y Mahjong. Sin descargas.",
+      "Todos los juegos gratis de Zolitaire: Solitario de 1 y 3 cartas, Spider, FreeCell, Pirámide, TriPeaks, Golf, Spades, Corazones y Mahjong. Sin descargas.",
     h1: "Todos los juegos",
     lede: "Todos los juegos son gratis y se juegan en el navegador, sin descargas y sin registro.",
   },

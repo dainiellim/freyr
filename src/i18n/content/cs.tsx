@@ -899,7 +899,7 @@ export const cs: Content = {
           </tbody>
         </table>
         <p>
-          Baví tě hledat dvojice? Zkus <Link href={p("/mahjong")}>Mahjong</Link>.
+          Baví tě hledat dvojice? Zkus <Link href={p("/mahjong")}>Mahjong</Link>. Chceš něco rychlejšího? Zahraj si <Link href={p("/tripeaks-solitaire")}>TriPeaks</Link>: dávej karty o jedna výš nebo níž a rozeber tři vrcholy.
         </p>
       </>
     ),
@@ -1216,7 +1216,7 @@ export const cs: Content = {
   "/all-games": {
     title: "Všechny hry – solitaire a karetní hry",
     description:
-      "Všechny hry Zolitaire zdarma: solitaire s otáčením po 1 a 3 kartách, Pavouk, FreeCell, Pyramida, Spades, Srdce a Mahjong. Bez stahování a bez registrace.",
+      "Všechny hry Zolitaire zdarma: solitaire po 1 a 3 kartách, Pavouk, FreeCell, Pyramida, TriPeaks, Golf, Spades, Srdce a Mahjong. Bez stahování a registrace.",
     h1: "Všechny hry",
     lede: "Všechny hry jsou zdarma a běží v prohlížeči, bez stahování a bez registrace.",
   },

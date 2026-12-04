@@ -15,7 +15,7 @@ export const ptGuides: Content = {
   "/guides": {
     title: "Como jogar: guias de jogos de cartas",
     description:
-      "Guias passo a passo de Paciência, Spider, FreeCell, Pirâmide, TriPeaks, Spades, Copas e Mahjong: preparação, regras, pontuação e estratégia.",
+      "Guias passo a passo de Paciência, Spider, FreeCell, Pirâmide, TriPeaks, Golf, Spades, Copas e Mahjong: preparação, regras, pontuação e estratégia.",
     h1: "Como jogar: guias",
     lede: "Regras, preparação, pontuação e estratégia de todos os jogos do Zolitaire, da primeira distribuição até ganhar mais vezes.",
   },

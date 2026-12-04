@@ -1238,7 +1238,7 @@ export const fr: Content = {
   "/all-games": {
     title: "Tous les jeux – Solitaires et cartes gratuits",
     description:
-      "Tous les jeux gratuits de Zolitaire : Solitaire 1 et 3 cartes, Spider, FreeCell, Pyramide, TriPeaks, Spades, Dame de pique et Mahjong, sans inscription.",
+      "Tous les jeux gratuits de Zolitaire : Solitaire 1 et 3 cartes, Spider, FreeCell, Pyramide, TriPeaks, Golf, Spades, Dame de pique et Mahjong, sans inscription.",
     h1: "Tous les jeux",
     lede: "Tous les jeux sont gratuits et se jouent dans le navigateur, sans téléchargement ni inscription.",
   },

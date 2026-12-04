@@ -108,7 +108,7 @@ export const ptTriPeaks: Content = {
           não mudam com o nome: uma carta acima ou abaixo e três picos para limpar.
         </p>
         <p>
-          É parente próximo da Paciência Golf, que usa a mesma regra de uma carta acima ou abaixo com sete colunas em vez
+          É parente próximo da <Link href={p("/golf-solitaire")}>Paciência Golf</Link>, que usa a mesma regra de uma carta acima ou abaixo com sete colunas em vez
           de picos, e da <Link href={p("/pyramid-solitaire")}>Paciência Pirâmide</Link>, que também tem uma pirâmide de
           cartas, mas se joga tirando pares que somam 13.
         </p>
@@ -143,6 +143,7 @@ export const ptTriPeaks: Content = {
   },
 
   "/guides/how-to-play-tripeaks-solitaire": {
+    published: "2026-12-03",
     title: "Como jogar Paciência TriPeaks: regras e dicas",
     description:
       "Aprenda a jogar Paciência TriPeaks (Tri Peaks): os três picos, cartas uma acima ou abaixo, Rei e Ás, o monte e estratégias para vencer mais jogos.",
@@ -267,8 +268,7 @@ export const ptTriPeaks: Content = {
         <h2>De onde vem o TriPeaks</h2>
         <p>
           O TriPeaks foi criado por Robert Hogue em 1989 e chegou a um público enorme pelo Windows. Hoje faz parte da
-          coleção de paciências da Microsoft, ao lado de Klondike, Spider, FreeCell e Pirâmide. É da mesma família da
-          Paciência Golf, que usa a mesma regra de uma carta acima ou abaixo com sete colunas abertas.
+          coleção de paciências da Microsoft, ao lado de Klondike, Spider, FreeCell e Pirâmide. É da mesma família da <Link href={p("/golf-solitaire")}>Paciência Golf</Link>, que usa a mesma regra de uma carta acima ou abaixo com sete colunas abertas.
         </p>
 
         <h2>Outros jogos para experimentar</h2>

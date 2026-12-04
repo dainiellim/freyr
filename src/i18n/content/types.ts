@@ -15,6 +15,8 @@ export interface PageText {
   /** All Games and the Guides page: the line under the h1. */
   lede?: string;
   faq?: Faq[];
+  /** Guides: when this translation went up (YYYY-MM-DD), for the Article's datePublished. */
+  published?: string;
   /** The article (game pages, guides) or the whole page (About, Privacy, Terms). */
   body?: ReactNode;
 }

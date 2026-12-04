@@ -14,7 +14,7 @@ export const plGuides: Content = {
   "/guides": {
     title: "Poradniki: zasady pasjansów i gier karcianych",
     description:
-      "Poradniki krok po kroku do pasjansa, Pająka, FreeCell, Piramidy, Spades, Kierek i Mahjonga: rozkład kart, zasady, punktacja i strategia na więcej wygranych.",
+      "Poradniki krok po kroku do pasjansa, Pająka, FreeCell, Piramidy, TriPeaks, Golfa, Spades, Kierek i Mahjonga: rozkład kart, zasady, punktacja i strategia.",
     h1: "Jak grać: poradniki",
     lede: "Zasady, rozkład kart, punktacja i strategia dla każdej gry w Zolitaire, od pierwszego rozdania po kolejne wygrane.",
   },
