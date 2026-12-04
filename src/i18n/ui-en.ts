@@ -59,6 +59,8 @@ export const en = {
     "/freecell-1-cell": { name: "FreeCell 1 Cell", blurb: "One free cell: FreeCell for experts." },
     "/pyramid-solitaire": { name: "Pyramid Solitaire", blurb: "Pair cards that add up to 13." },
     "/tripeaks-solitaire": { name: "TriPeaks Solitaire", blurb: "Clear three peaks, one card higher or lower." },
+    "/golf-solitaire": { name: "Golf Solitaire", blurb: "Clear seven columns, one card higher or lower." },
+    "/putt-putt-solitaire": { name: "Putt Putt Solitaire", blurb: "Golf where Kings and Aces connect." },
     "/spades": { name: "Spades", blurb: "Bid your tricks with a partner. Spades are always trump." },
     "/hearts": { name: "Hearts", blurb: "Avoid hearts and the Queen of Spades, or shoot the moon." },
     "/mahjong": { name: "Mahjong", blurb: "Match pairs of free tiles to clear the board." },
@@ -69,7 +71,7 @@ export const en = {
   /** The game a guide is about, as the guide names it: "How to play Solitaire". */
   guideGame: {
     "/": "Solitaire", "/spider-solitaire": "Spider Solitaire", "/freecell": "FreeCell", "/pyramid-solitaire": "Pyramid Solitaire",
-    "/tripeaks-solitaire": "TriPeaks Solitaire", "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitaire",
+    "/tripeaks-solitaire": "TriPeaks Solitaire", "/golf-solitaire": "Golf Solitaire", "/spades": "Spades", "/hearts": "Hearts", "/mahjong": "Mahjong Solitaire",
   } as Record<string, string>,
   guides: {
     "/guides/how-to-play-solitaire": { title: "How to play Solitaire (Klondike)", blurb: "Setup, every rule, Turn 1 vs Turn 3 and strategies that win more games." },
@@ -77,6 +79,7 @@ export const en = {
     "/guides/how-to-play-freecell": { title: "How to play FreeCell", blurb: "Free cells, moving runs, and planning a win from the first move." },
     "/guides/how-to-play-pyramid-solitaire": { title: "How to play Pyramid Solitaire", blurb: "Pairs that add up to 13, the stock and waste, and clearing the top." },
     "/guides/how-to-play-tripeaks-solitaire": { title: "How to play TriPeaks Solitaire", blurb: "One card up or down, the three peaks, King–Ace wrap and building long runs." },
+    "/guides/how-to-play-golf-solitaire": { title: "How to play Golf Solitaire", blurb: "One card up or down, seven open columns, Putt Putt and scoring like golf." },
     "/guides/how-to-play-spades": { title: "How to play Spades", blurb: "Bidding with your partner, bidding 0 (Nil), scoring and bags." },
     "/guides/how-to-play-hearts": { title: "How to play Hearts", blurb: "Passing, the Queen of Spades, breaking hearts and shooting the moon." },
     "/guides/how-to-play-mahjong": { title: "How to play Mahjong Solitaire", blurb: "Free tiles, the tile suits, winds and dragons, and clearing the board." },
@@ -105,6 +108,10 @@ export const en = {
     "tripeaks-layout": {
       alt: "TriPeaks Solitaire table with the three peaks of face-down cards, the bottom row of ten face-up cards, the stock and the waste labelled",
       caption: "The TriPeaks table: three peaks of 18 face-down cards over a row of ten face up, with the stock and the waste below.",
+    },
+    "golf-layout": {
+      alt: "Golf Solitaire table with seven face-up columns of five cards, the stock and the waste labelled",
+      caption: "The Golf Solitaire table: seven columns of five cards, all face up, with the stock and the waste below.",
     },
   } as Record<string, Figure>,
   table: {
@@ -207,6 +214,7 @@ export const en = {
   },
   /** TriPeaks' King–Ace setting. Optional: only the languages TriPeaks is translated into have it. */
   wrap: { label: "King and Ace", on: "K–A wrap on", off: "K–A wrap off" },
+  golf: { title: "Golf", label: "Golf rules", classic: "Golf", puttPutt: "Putt Putt", left: "Cards left" },
   contact: {
     name: "Name", optional: "(optional)", message: "Message", send: "Send message", sending: "Sending…",
     sent: "Message sent.", thanks: "Thank you for writing in.", error: "Sorry, the message couldn't be sent. Please try again.",
@@ -214,4 +222,4 @@ export const en = {
 };
 
 /** The shape every language's interface text follows. */
-export type Ui = Omit<typeof en, "wrap"> & { wrap?: typeof en.wrap };
+export type Ui = Omit<typeof en, "wrap" | "golf"> & { wrap?: typeof en.wrap; golf?: typeof en.golf };

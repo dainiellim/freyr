@@ -3,7 +3,7 @@ import { alternates, openGraph } from "@/i18n/locales";
 import { GuideHub } from "@/components/GameLists";
 
 const DESCRIPTION =
-  "Step-by-step guides to Solitaire, Spider, FreeCell, Pyramid, TriPeaks, Spades, Hearts and Mahjong: setup, rules, scoring and strategy.";
+  "Step-by-step guides to Solitaire, Spider, FreeCell, Pyramid, TriPeaks, Golf, Spades, Hearts and Mahjong: setup, rules, scoring and strategy.";
 
 export const metadata: Metadata = {
   title: "How to Play: Card Game Guides",

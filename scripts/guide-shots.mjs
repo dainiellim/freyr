@@ -84,6 +84,15 @@ const SHOTS = [
       { label: "Waste", select: ['[data-pile="waste"]'] },
     ],
   },
+  {
+    name: "golf-layout",
+    path: "/golf-solitaire?deal=7",
+    areas: [
+      { label: "7 columns of 5, all face up", select: Array.from({ length: 7 }, (_, i) => `[data-pile="t${i}"]`) },
+      { label: "Stock", select: ['[data-pile="stock"]'] },
+      { label: "Waste", select: ['[data-pile="waste"]'] },
+    ],
+  },
 ];
 
 async function clickPile(page, pile) {

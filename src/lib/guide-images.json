@@ -22,5 +22,9 @@
   "tripeaks-layout": {
     "width": 1091,
     "height": 518
+  },
+  "golf-layout": {
+    "width": 1027,
+    "height": 621
   }
 }

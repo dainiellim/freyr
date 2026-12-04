@@ -9,6 +9,7 @@ import Spider from "@/games/spider/Spider";
 import FreeCell from "@/games/freecell/FreeCell";
 import Pyramid from "@/games/pyramid/Pyramid";
 import TriPeaks from "@/games/tripeaks/TriPeaks";
+import Golf from "@/games/golf/Golf";
 import Spades from "@/games/spades/Spades";
 import Hearts from "@/games/hearts/Hearts";
 import Mahjong from "@/games/mahjong/Mahjong";
@@ -42,6 +43,8 @@ const TABLES: Record<string, (locale: Translation) => ReactNode> = {
   "/freecell-1-cell": () => <FreeCell cells={1} />,
   "/pyramid-solitaire": () => <Pyramid />,
   "/tripeaks-solitaire": () => <TriPeaks />,
+  "/golf-solitaire": () => <Golf wrap={false} />,
+  "/putt-putt-solitaire": () => <Golf wrap />,
   "/spades": () => <Spades />,
   "/hearts": () => <Hearts />,
   "/mahjong": () => <Mahjong />,

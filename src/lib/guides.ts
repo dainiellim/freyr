@@ -31,6 +31,10 @@ export const GUIDES = {
     alt: "TriPeaks Solitaire table with the three peaks of face-down cards, the bottom row of ten face-up cards, the stock and the waste labelled",
     caption: "The TriPeaks table: three peaks of 18 face-down cards over a row of ten face up, with the stock and the waste below.",
   },
+  "golf-layout": {
+    alt: "Golf Solitaire table with seven face-up columns of five cards, the stock and the waste labelled",
+    caption: "The Golf Solitaire table: seven columns of five cards, all face up, with the stock and the waste below.",
+  },
 } as const;
 
 export type GuideName = keyof typeof GUIDES;

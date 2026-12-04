@@ -109,7 +109,7 @@ export default function Page() {
         cards. The rules don&apos;t change with the name: one card up or down, three peaks to clear.
       </p>
       <p>
-        TriPeaks is a close cousin of Golf Solitaire, which uses the same one-up-or-down rule on seven columns instead of
+        TriPeaks is a close cousin of <Link href="/golf-solitaire">Golf Solitaire</Link>, which uses the same one-up-or-down rule on seven columns instead of
         peaks, and of <Link href="/pyramid-solitaire">Pyramid Solitaire</Link>, which has a similar pyramid of cards but
         removes pairs that add up to 13.
       </p>

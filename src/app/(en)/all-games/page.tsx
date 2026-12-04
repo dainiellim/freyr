@@ -4,7 +4,7 @@ import { AllGames } from "@/components/GameLists";
 
 export const metadata: Metadata = {
   title: "All Games – Free Solitaire, Card Games and Mahjong",
-  description: "Every free game on Zolitaire: Solitaire Turn 1 and Turn 3, Spider, FreeCell, Pyramid, TriPeaks, Spades, Hearts and Mahjong. No download, no sign-up.",
+  description: "Every free game on Zolitaire: Solitaire Turn 1 and Turn 3, Spider, FreeCell, Pyramid, TriPeaks, Golf, Spades, Hearts and Mahjong. No download or sign-up.",
   alternates: alternates("en", "/all-games"),
 };
 

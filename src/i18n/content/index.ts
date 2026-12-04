@@ -61,8 +61,8 @@ export const CONTENT: Record<Translation, Content> = {
  */
 export const PATHS = [
   "/", "/solitaire-turn-3", "/spider-solitaire", "/spider-solitaire-2-suits", "/spider-solitaire-4-suits",
-  "/freecell", "/freecell-3-cells", "/freecell-2-cells", "/freecell-1-cell", "/pyramid-solitaire", "/tripeaks-solitaire", "/spades", "/hearts", "/mahjong",
+  "/freecell", "/freecell-3-cells", "/freecell-2-cells", "/freecell-1-cell", "/pyramid-solitaire", "/tripeaks-solitaire", "/golf-solitaire", "/putt-putt-solitaire", "/spades", "/hearts", "/mahjong",
   "/guides", "/guides/how-to-play-solitaire", "/guides/how-to-play-spider-solitaire", "/guides/how-to-play-freecell",
-  "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-tripeaks-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
+  "/guides/how-to-play-pyramid-solitaire", "/guides/how-to-play-tripeaks-solitaire", "/guides/how-to-play-golf-solitaire", "/guides/how-to-play-spades", "/guides/how-to-play-hearts", "/guides/how-to-play-mahjong",
   "/all-games", "/about", "/privacy", "/terms",
 ];

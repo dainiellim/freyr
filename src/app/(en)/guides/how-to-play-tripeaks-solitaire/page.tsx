@@ -140,7 +140,7 @@ export default function Page() {
       <p>
         TriPeaks was created by Robert Hogue in 1989 and reached a huge audience through Windows. Today it&apos;s one of
         the games in Microsoft&apos;s solitaire collection, next to Klondike, Spider, FreeCell and Pyramid. It belongs to
-        the same family as Golf Solitaire, which uses the same one-up-or-down rule on seven open columns.
+        the same family as <Link href="/golf-solitaire">Golf Solitaire</Link>, which uses the same one-up-or-down rule on seven open columns.
       </p>
 
       <h2>Other games to try</h2>
