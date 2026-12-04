@@ -160,7 +160,14 @@ button { font: inherit; }
   font-size: 13px; color: #cfe3d6; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .game-felt.no-stats { padding-bottom: 12px; }
-.game-stats b { color: #fff; font-weight: 700; margin-left: 3px; }
+.game-stats b { color: #fff; font-weight: 700; margin-left: 4px; flex: none; }
+/* Quick fix for narrow phones: when the counters don't fit, labels shorten to "Movimi…"; numbers stay whole. */
+.game-foot { width: max-content; max-width: calc(100% - 12px); }
+.game-foot .scroll-cue { flex: none; }
+.game-stats { min-width: 0; overflow: hidden; }
+.game-stats > span { display: flex; align-items: baseline; min-width: 0; flex-shrink: 0; }
+.game-stats > span.stat-long { flex-shrink: 1; }
+.stat-label { overflow: hidden; text-overflow: ellipsis; min-width: 2.2em; }
 /* The table sits on the left; the ad column takes the right (solitaired's layout). */
 .board { max-width: 1400px; }
 .ad-rail { display: none; }
@@ -213,7 +220,12 @@ button { font: inherit; }
 }
 /* On the narrowest phones, a fifth counter (Mahjong's Undos) doesn't fit beside How to play. */
 @media (max-width: 420px) {
-  .game-stats span:nth-child(n + 5) { display: none; }
+  .game-stats > span:nth-child(n + 5) { display: none; }
+  /* Tighter spacing so longer labels ("Movimientos", "Cartas restantes") fit in full. */
+  .game-stats { font-size: 11.5px; }
+  .game-stats b { margin-left: 3px; }
+  .game-foot { gap: 4px; }
+  .game-foot .scroll-cue { padding: 6px 9px; }
 }
 .scroll-cue.in-corner { position: absolute; right: 12px; bottom: 8px; z-index: 1450; }
 .scroll-cue:hover { color: #fff; background: rgba(0,0,0,.5); }
@@ -242,6 +254,9 @@ button { font: inherit; }
   .switch-label { display: none; }
   .game-stats { gap: 12px; padding: 5px 12px; }
 }
+/* After the 640px rule, so the tighter phone spacing wins. */
+@media (max-width: 600px) { .game-stats { gap: 7px; padding: 6px 9px; } }
+@media (max-width: 420px) { .game-stats { gap: 6px; padding: 6px 8px; } }
 
 /* ---------- Below the fold: the article ---------- */
 .article { max-width: 780px; margin: 0 auto; padding: 40px 20px 56px; }

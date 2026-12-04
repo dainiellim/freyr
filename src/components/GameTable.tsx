@@ -125,6 +125,9 @@ interface Props {
 }
 
 /** Full-screen table: game bar (title, tabs, buttons, status) over the felt. The article starts below it. */
+/** On narrow phones, long counter labels ("Movimientos") give way first and shorten to "Movim…"; short ones keep their room. */
+const statClass = (label: string) => (label.length >= 8 ? "stat-long" : undefined);
+
 export default function GameTable({
   title, tabs, deal, moves, seconds, won, onNewGame, onRestart, onUndo, canUndo, extra, hint, stuck, notice, counters = [], cardBacks = true, statsPill = true, characters, children,
 }: Props) {
@@ -194,10 +197,10 @@ export default function GameTable({
         {statsPill ? (
           <div className="game-foot">
           <div className="game-stats" data-testid="status">
-            <span>{t.moves} <b>{moves}</b></span>
-            <span>{t.time} <b>{formatTime(seconds)}</b></span>
+            <span className={statClass(t.moves)}><span className="stat-label">{t.moves}</span> <b>{moves}</b></span>
+            <span className={statClass(t.time)}><span className="stat-label">{t.time}</span> <b>{formatTime(seconds)}</b></span>
             {counters.map((c) => (
-              <span key={c.label}>{c.label} <b>{c.value}</b></span>
+              <span key={c.label} className={statClass(c.label)}><span className="stat-label">{c.label}</span> <b>{c.value}</b></span>
             ))}
           </div>
           <a className="scroll-cue" href="#how-to-play" aria-label={t.howToPlay}><span className="cue-text">{t.howToPlay}</span> <DownArrow /></a>
