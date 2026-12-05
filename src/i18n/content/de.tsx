@@ -1247,8 +1247,7 @@ export const de: Content = {
           <div>
             <p>
               Zolitaire ist eine Website für kostenlose Patiencen und Kartenspiele, gebaut um eine Idee herum: Das Spiel
-              kommt zuerst. Jede Seite öffnet sich mit einem Tisch im Vollbild, bereit zum Spielen, ohne Download, ohne
-              Konto und ohne Pop-ups. Fang mit <Link href={p("/")}>Solitär</Link> an oder sieh dir{" "}
+              kommt zuerst. Jede Seite öffnet direkt das Spiel, bereit zum Spielen. Fang mit <Link href={p("/")}>Solitär</Link> an oder sieh dir{" "}
               <Link href={p("/all-games")}>alle Spiele</Link> an.
             </p>
             <p>
@@ -1261,6 +1260,19 @@ export const de: Content = {
               aufgewachsen sind, und für jeden, der eine ruhige, realistische Partie einer grellen, überladenen vorzieht.
               Klare Karten, ein gemächliches Tempo und nichts, was dich vom nächsten Zug ablenkt.
             </p>
+
+            <h2>Unsere Vision</h2>
+            <p>
+              Ein Spiel zu starten soll keinerlei Aufwand kosten. Du öffnest die Website und spielst schon: keine
+              Anmeldung, kein Download, kein Menü, durch das du dich erst klicken musst. Die Karten werden ausgeteilt,
+              sobald die Seite geladen ist.
+            </p>
+            <p>
+              Viele Spiele-Websites stellen Hürden zwischen dich und das Spiel: Konto anlegen, App installieren, Modus
+              wählen, Pop-up schließen. Diese Hürden lassen wir weg. Alles, was nicht zum Spiel gehört, bleibt aus dem
+              Weg, damit du nur an die Karten und deinen nächsten Zug denken musst. Einfach öffnen und spielen.
+            </p>
+
             <p>Ähnliche Websites sind die folgenden:</p>
 
             <h2>Die Websites</h2>

@@ -1239,8 +1239,7 @@ export const pt: Content = {
           <div>
             <p>
               O Zolitaire é um site de paciências e jogos de cartas grátis construído em torno de uma ideia: o jogo vem
-              primeiro. Cada página abre com uma mesa em tela cheia, pronta para jogar, sem download, sem conta e sem
-              pop-ups. Comece pela <Link href={p("/")}>Paciência</Link> ou veja{" "}
+              primeiro. Cada página abre direto no jogo, pronto para jogar. Comece pela <Link href={p("/")}>Paciência</Link> ou veja{" "}
               <Link href={p("/all-games")}>todos os jogos</Link>.
             </p>
             <p>
@@ -1253,6 +1252,18 @@ export const pt: Content = {
               prefira uma partida tranquila e realista a uma chamativa e carregada. Cartas nítidas, um ritmo calmo e nada
               que distraia você da próxima jogada.
             </p>
+
+            <h2>Nossa visão</h2>
+            <p>
+              Começar uma partida não deve dar trabalho nenhum. Você abre o site e já está jogando: sem cadastro, sem
+              download e sem nenhum menu para atravessar antes. As cartas são distribuídas assim que a página carrega.
+            </p>
+            <p>
+              Muitos sites de jogos colocam etapas entre você e o jogo: criar uma conta, instalar um app, escolher um
+              modo, fechar um pop-up. Nós deixamos essas etapas de fora. Tudo o que não é o jogo fica fora do caminho,
+              para que você só precise pensar nas cartas e na sua próxima jogada. É só abrir e jogar.
+            </p>
+
             <p>Outros sites parecidos são estes:</p>
 
             <h2>Os sites</h2>

@@ -1240,8 +1240,7 @@ export const pl: Content = {
           <div>
             <p>
               Zolitaire to serwis z darmowymi pasjansami i grami karcianymi, zbudowany wokół jednej idei: najpierw gra.
-              Każda strona otwiera się stołem na cały ekran, gotowym do gry, bez pobierania, bez konta i bez wyskakujących
-              okienek. Zacznij od <Link href={p("/")}>pasjansa</Link> albo zobacz{" "}
+              Każda strona od razu otwiera grę, gotową do rozgrywki. Zacznij od <Link href={p("/")}>pasjansa</Link> albo zobacz{" "}
               <Link href={p("/all-games")}>wszystkie gry</Link>.
             </p>
             <p>
@@ -1254,6 +1253,19 @@ export const pl: Content = {
               każdym, kto woli spokojną, realistyczną partię od krzykliwej i przeładowanej. Wyraźne karty, niespieszne
               tempo i nic, co odciąga uwagę od następnego ruchu.
             </p>
+
+            <h2>Nasza wizja</h2>
+            <p>
+              Rozpoczęcie gry nie powinno wymagać żadnego wysiłku. Otwierasz stronę i już grasz: bez rejestracji, bez
+              pobierania, bez menu, przez które trzeba najpierw przejść. Karty zostają rozdane, gdy tylko strona się
+              załaduje.
+            </p>
+            <p>
+              Wiele serwisów z grami stawia między tobą a grą kolejne przeszkody: załóż konto, zainstaluj aplikację,
+              wybierz tryb, zamknij wyskakujące okienko. My je pomijamy. Wszystko, co nie jest grą, schodzi na bok, więc
+              myślisz tylko o kartach i swoim następnym ruchu. Po prostu otwórz i graj.
+            </p>
+
             <p>Podobne serwisy to:</p>
 
             <h2>Serwisy</h2>

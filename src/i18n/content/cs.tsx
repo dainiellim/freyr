@@ -1232,8 +1232,7 @@ export const cs: Content = {
           <div>
             <p>
               Zolitaire je web se solitaire a karetními hrami zdarma, postavený na jediné myšlence: hra je na prvním
-              místě. Každá stránka se otevře stolem přes celou obrazovku, připraveným ke hře, bez stahování, bez účtu a
-              bez vyskakovacích oken. Začni <Link href={p("/")}>solitairem</Link> nebo se podívej na{" "}
+              místě. Každá stránka tě pustí rovnou do hry. Začni <Link href={p("/")}>solitairem</Link> nebo se podívej na{" "}
               <Link href={p("/all-games")}>všechny hry</Link>.
             </p>
             <p>
@@ -1245,6 +1244,18 @@ export const cs: Content = {
               kdo dává přednost klidné, realistické partii před křiklavou a přeplácanou. Zřetelné karty, nespěchavé tempo a
               nic, co odvádí pozornost od dalšího tahu.
             </p>
+
+            <h2>Naše vize</h2>
+            <p>
+              Dostat se ke hře by nemělo stát žádnou námahu. Otevřeš web a už hraješ: žádná registrace, žádné stahování,
+              žádné menu, kterým musíš nejdřív projít. Karty jsou rozdané hned, jak se stránka načte.
+            </p>
+            <p>
+              Spousta herních webů staví mezi tebe a hru další kroky: založit účet, nainstalovat aplikaci, vybrat režim,
+              zavřít vyskakovací okno. My je vynecháváme. Všechno, co není hra, zůstává stranou, takže myslíš jen na
+              karty a svůj další tah. Prostě otevři a hraj.
+            </p>
+
             <p>Podobné weby jsou:</p>
 
             <h2>Weby</h2>

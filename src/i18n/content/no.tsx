@@ -1231,8 +1231,7 @@ export const no: Content = {
         <div className="about-columns">
           <div>
             <p>
-              Zolitaire er et nettsted med gratis kabaler og kortspill, bygget rundt én idé: spillet kommer først. Hver
-              side åpner med et bord i fullskjerm, klart til å spille, uten nedlasting, uten konto og uten popup-vinduer.
+              Zolitaire er et nettsted med gratis kabaler og kortspill, bygget rundt én idé: spillet kommer først. Hver side åpner rett i spillet, klart til å spille.
               Begynn med <Link href={p("/")}>kabal</Link> eller se <Link href={p("/all-games")}>alle spillene</Link>.
             </p>
             <p>
@@ -1244,6 +1243,19 @@ export const no: Content = {
               foretrekker et rolig, realistisk spill fremfor et skrikende og overlesset. Tydelige kort, et rolig tempo og
               ingenting som tar oppmerksomheten bort fra neste trekk.
             </p>
+
+            <h2>Vår visjon</h2>
+            <p>
+              Å komme i gang med et spill skal ikke kreve noen innsats. Du åpner nettstedet og spiller allerede: ingen
+              registrering, ingen nedlasting, ingen meny du må gjennom først. Kortene deles ut i det øyeblikket siden
+              lastes.
+            </p>
+            <p>
+              Mange spillnettsteder legger lag mellom deg og spillet: opprette en konto, installere en app, velge en
+              modus, lukke et popup-vindu. Vi dropper de lagene. Alt som ikke er spillet, holdes unna, så du bare
+              trenger å tenke på kortene og det neste trekket ditt. Bare åpne og spill.
+            </p>
+
             <p>Lignende nettsteder er:</p>
 
             <h2>Nettsteder</h2>

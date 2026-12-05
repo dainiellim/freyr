@@ -1254,8 +1254,7 @@ export const fr: Content = {
           <div>
             <p>
               Zolitaire est un site de solitaires et de jeux de cartes gratuits construit autour d’une idée : le jeu
-              passe en premier. Chaque page s’ouvre sur une table en plein écran, prête à jouer, sans téléchargement,
-              sans compte et sans fenêtres surgissantes. Commencez par le <Link href={p("/")}>Solitaire</Link> ou
+              passe en premier. Chaque page s’ouvre directement sur le jeu, prêt à jouer. Commencez par le <Link href={p("/")}>Solitaire</Link> ou
               parcourez <Link href={p("/all-games")}>tous les jeux</Link>.
             </p>
             <p>
@@ -1268,6 +1267,20 @@ export const fr: Content = {
               ceux qui préfèrent une partie calme et réaliste à une partie tape-à-l’œil et surchargée. Des cartes
               lisibles, un rythme posé et rien pour vous distraire du prochain coup.
             </p>
+
+            <h2>Notre vision</h2>
+            <p>
+              Lancer une partie ne devrait demander aucun effort. Vous ouvrez le site et vous jouez déjà : pas
+              d’inscription, pas de téléchargement, pas de menu à traverser d’abord. Les cartes sont distribuées dès que
+              la page se charge.
+            </p>
+            <p>
+              Beaucoup de sites de jeux placent des étapes entre vous et le jeu : créer un compte, installer une
+              application, choisir un mode, fermer une fenêtre surgissante. Nous laissons ces étapes de côté. Tout ce
+              qui n’est pas le jeu reste en retrait, pour que vous n’ayez à penser qu’aux cartes et à votre prochain
+              coup. Il suffit d’ouvrir et de jouer.
+            </p>
+
             <p>Voici d’autres sites du même genre :</p>
 
             <h2>Les sites</h2>

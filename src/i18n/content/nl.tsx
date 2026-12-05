@@ -1238,8 +1238,7 @@ export const nl: Content = {
           <div>
             <p>
               Zolitaire is een website met gratis patience en kaartspellen, gebouwd rond één idee: het spel komt eerst.
-              Elke pagina opent met een tafel over het hele scherm, klaar om te spelen, zonder download, zonder account
-              en zonder pop-ups. Begin met <Link href={p("/")}>Patience</Link> of bekijk{" "}
+              Elke pagina opent meteen in het spel, klaar om te spelen. Begin met <Link href={p("/")}>Patience</Link> of bekijk{" "}
               <Link href={p("/all-games")}>alle spellen</Link>.
             </p>
             <p>
@@ -1252,6 +1251,19 @@ export const nl: Content = {
               iedereen die een rustig, realistisch potje verkiest boven een fel, druk spel. Duidelijke kaarten, een
               rustig tempo en niets wat je afleidt van je volgende zet.
             </p>
+
+            <h2>Onze visie</h2>
+            <p>
+              Aan een spel beginnen hoort geen moeite te kosten. Je opent de website en je speelt al: geen account
+              aanmaken, geen download, geen menu om eerst doorheen te klikken. De kaarten worden gedeeld zodra de pagina
+              geladen is.
+            </p>
+            <p>
+              Veel spelletjessites zetten drempels tussen jou en het spel: een account aanmaken, een app installeren,
+              een modus kiezen, een pop-up wegklikken. Die drempels laten we weg. Alles wat niet het spel is, blijft uit
+              de weg, zodat je alleen aan de kaarten en je volgende zet hoeft te denken. Gewoon openen en spelen.
+            </p>
+
             <p>Vergelijkbare websites zijn:</p>
 
             <h2>De websites</h2>

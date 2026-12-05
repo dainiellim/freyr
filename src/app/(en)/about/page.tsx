@@ -21,9 +21,10 @@ export default function About() {
         <div>
           <p>
             Zolitaire is a free solitaire and card game site built around one idea: the game comes first. Every page
-            opens on a full-screen table, ready to play, with no download, no account and no pop-ups. Start with{" "}
+            opens straight into the game, ready to play. Start with{" "}
             <Link href="/">Solitaire</Link>, or see <Link href="/all-games">all games</Link>.
           </p>
+
           <p>
             We want it to feel like playing with a real deck of cards, not an arcade or computer game. The table is
             green felt, and the card faces are traditional. Everything
@@ -34,6 +35,18 @@ export default function About() {
             who prefers a calm, realistic game to a bright, busy one. Clear cards, a steady pace and nothing to distract
             you from the next move.
           </p>
+
+          <h2>Our Vision</h2>
+          <p>
+            Getting to a game should take no effort at all. Open the site and you&apos;re already playing: no sign-up, no
+            download, no menu to get through first. The cards are dealt the moment the page loads.
+          </p>
+          <p>
+            Many game sites put layers between you and the game: create an account, install an app, pick a mode, close a
+            pop-up. We leave those layers out. Anything that isn&apos;t the game stays out of the way, so the cards and
+            your next move are all you need to think about. Just open it and play.
+          </p>
+
           <p>Other similar works are the following:</p>
 
           <h2>The Sites</h2>
