@@ -217,6 +217,8 @@ and the same fact on sibling pages are expected; see "Allowed exceptions" in sec
 
 ## 8. Spam flags to avoid
 
+For a full SEO audit, also work through [SEO spam criteria](seo-spam-criteria.md).
+
 **Must**
 - **Keyword density:** the primary keyword at roughly 1–3% of words (count each word of a two-word
   keyword). Over 4% gets rewritten, unless a case in "Allowed exceptions" below explains it.
