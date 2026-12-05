@@ -1256,7 +1256,7 @@ export const cs: Content = {
               karty a svůj další tah. Prostě otevři a hraj.
             </p>
 
-            <p>Podobné weby jsou:</p>
+            <p>Jestli tě baví Zolitaire, možná tě zaujmou i naše další weby s hrami zdarma:</p>
 
             <h2>Weby</h2>
             <ul>

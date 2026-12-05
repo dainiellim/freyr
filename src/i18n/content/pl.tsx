@@ -1266,7 +1266,7 @@ export const pl: Content = {
               myślisz tylko o kartach i swoim następnym ruchu. Po prostu otwórz i graj.
             </p>
 
-            <p>Podobne serwisy to:</p>
+            <p>Jeśli lubisz Zolitaire, mogą ci się spodobać także nasze inne serwisy z darmowymi grami:</p>
 
             <h2>Serwisy</h2>
             <ul>

@@ -1264,7 +1264,7 @@ export const it: Content = {
               disparte, così devi pensare solo alle carte e alla tua prossima mossa. Basta aprire e giocare.
             </p>
 
-            <p>Altri siti simili sono i seguenti:</p>
+            <p>Se ti piace Zolitaire, potrebbero piacerti anche i nostri altri siti di giochi gratis:</p>
 
             <h2>I siti</h2>
             <ul>

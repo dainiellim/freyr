@@ -1264,7 +1264,7 @@ export const es: Content = {
               lado, para que solo tengas que pensar en las cartas y en tu próxima jugada. Solo ábrelo y juega.
             </p>
 
-            <p>Otros sitios parecidos son los siguientes:</p>
+            <p>Si te gusta Zolitaire, quizá también disfrutes de nuestros otros sitios de juegos gratis:</p>
 
             <h2>Los sitios</h2>
             <ul>

@@ -1273,7 +1273,7 @@ export const de: Content = {
               Weg, damit du nur an die Karten und deinen nächsten Zug denken musst. Einfach öffnen und spielen.
             </p>
 
-            <p>Ähnliche Websites sind die folgenden:</p>
+            <p>Wenn dir Zolitaire gefällt, gefallen dir vielleicht auch unsere anderen kostenlosen Spiele-Websites:</p>
 
             <h2>Die Websites</h2>
             <ul>

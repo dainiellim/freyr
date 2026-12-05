@@ -1281,7 +1281,7 @@ export const fr: Content = {
               coup. Il suffit d’ouvrir et de jouer.
             </p>
 
-            <p>Voici d’autres sites du même genre :</p>
+            <p>Si vous aimez Zolitaire, nos autres sites de jeux gratuits pourraient aussi vous plaire :</p>
 
             <h2>Les sites</h2>
             <ul>

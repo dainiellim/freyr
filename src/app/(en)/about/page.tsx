@@ -47,7 +47,7 @@ export default function About() {
             your next move are all you need to think about. Just open it and play.
           </p>
 
-          <p>Other similar works are the following:</p>
+          <p>If you like Zolitaire, you might enjoy our other free game sites:</p>
 
           <h2>The Sites</h2>
           <ul>

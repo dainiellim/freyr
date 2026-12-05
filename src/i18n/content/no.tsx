@@ -1256,7 +1256,7 @@ export const no: Content = {
               trenger å tenke på kortene og det neste trekket ditt. Bare åpne og spill.
             </p>
 
-            <p>Lignende nettsteder er:</p>
+            <p>Liker du Zolitaire, kan du også like de andre gratis spillnettstedene våre:</p>
 
             <h2>Nettsteder</h2>
             <ul>

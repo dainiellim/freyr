@@ -1264,7 +1264,7 @@ export const nl: Content = {
               de weg, zodat je alleen aan de kaarten en je volgende zet hoeft te denken. Gewoon openen en spelen.
             </p>
 
-            <p>Vergelijkbare websites zijn:</p>
+            <p>Vind je Zolitaire leuk, dan vind je onze andere gratis spelletjessites misschien ook leuk:</p>
 
             <h2>De websites</h2>
             <ul>
